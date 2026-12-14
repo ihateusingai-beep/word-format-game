@@ -568,6 +568,185 @@
         .mute-btn.off { background: #64748b; }
         header { position: relative; }
 
+
+        /* v1.4 UX: bigger touch, stronger select, progress, anim */
+        :root { --bg-main: #dbeafe; --card-bg: #ffffff; --text-main: #0f172a; }
+        .instruction-box {
+            font-size: 1.18rem !important;
+            font-weight: 900 !important;
+            color: #1e3a8a !important;
+            background: #fff7ed !important;
+            border-left: 8px solid #ea580c !important;
+            padding: 0.55rem 0.8rem !important;
+        }
+        .instruction-box .hi { color: #b91c1c; background: #fef08a; padding: 0 0.25rem; border-radius: 6px; }
+        .tb-btn {
+            min-width: 52px !important;
+            min-height: 52px !important;
+            font-size: 1.15rem !important;
+            border-width: 3px !important;
+            border-radius: 12px !important;
+            margin: 0.1rem;
+        }
+        .color-swatch {
+            width: 48px !important;
+            height: 48px !important;
+            border-width: 3px !important;
+        }
+        .choice-btn {
+            min-height: 56px !important;
+            font-size: 1.12rem !important;
+            gap: 0.55rem !important;
+            border-width: 4px !important;
+            padding: 0.55rem 0.6rem !important;
+        }
+        .choice-letter {
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            font-size: 1.3rem !important;
+        }
+        .btn-action { min-height: 52px !important; font-size: 1.12rem !important; padding: 0.65rem 1.2rem !important; }
+        .text-block {
+            border-width: 3px !important;
+            padding: 0.4rem 0.55rem !important;
+            min-height: 48px;
+        }
+        .text-block.selected {
+            border: 4px solid #4f46e5 !important;
+            background: #e0e7ff !important;
+            box-shadow: 0 0 0 4px rgba(79,70,229,0.35), 0 0 18px rgba(79,70,229,0.45) !important;
+            animation: selectPulse 1.1s ease-in-out infinite;
+        }
+        @keyframes selectPulse {
+            0%,100% { box-shadow: 0 0 0 4px rgba(79,70,229,0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(79,70,229,0.15), 0 0 22px rgba(79,70,229,0.55); }
+        }
+        .doc-canvas.flash-ok { animation: flashOk 0.55s ease; }
+        .doc-canvas.flash-bad { animation: flashBad 0.55s ease; }
+        @keyframes flashOk {
+            0%,100% { outline: 0 solid #16a34a; }
+            40% { outline: 6px solid #16a34a; background: #dcfce7; }
+        }
+        @keyframes flashBad {
+            0%,100% { transform: translateX(0); outline: 0; }
+            20%,60% { transform: translateX(-6px); outline: 5px solid #dc2626; }
+            40%,80% { transform: translateX(6px); outline: 5px solid #dc2626; }
+        }
+        .feedback-banner.success { animation: bounceIn 0.45s ease; }
+        .feedback-banner.error { animation: shakeX 0.45s ease; }
+        @keyframes bounceIn {
+            0% { transform: scale(0.9); opacity: 0.5; }
+            60% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shakeX {
+            0%,100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .progress-wrap {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .progress-bar {
+            height: 14px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #64748b;
+        }
+        .progress-bar > i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #22c55e);
+            width: 0%;
+            transition: width 0.35s ease;
+        }
+        .progress-icons {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+        }
+        .prog-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.28rem 0.55rem;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.88rem;
+            background: #e2e8f0;
+            color: #334155;
+            border: 2px solid #94a3b8;
+            min-height: 36px;
+        }
+        .prog-step .ico { font-size: 1.15rem; }
+        .prog-step.done { background: #d1fae5; color: #065f46; border-color: #34d399; }
+        .prog-step.now { background: #dbeafe; color: #1d4ed8; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); animation: pulse 1.5s infinite; }
+        .task-tools {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            margin-top: 0.35rem;
+            flex-shrink: 0;
+        }
+        .task-tools .btn-action { flex: 1; min-width: 110px; }
+        .choice-btn.hint-flash {
+            animation: hintFlash 0.8s ease 3;
+            border-color: #f59e0b !important;
+            background: #fef3c7 !important;
+        }
+        @keyframes hintFlash {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(245,158,11,0.35); }
+        }
+        .poster-deco {
+            position: absolute;
+            font-size: 1.8rem;
+            pointer-events: none;
+            opacity: 0.9;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
+        }
+        .doc-canvas.poster-mode { position: relative; }
+        .teacher-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 0.4rem;
+            flex-shrink: 0;
+        }
+        .skill-pick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            justify-content: center;
+            margin-top: 0.5rem;
+            padding: 0.45rem;
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+        }
+        .skill-pick label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.4rem 0.65rem;
+            background: #fff;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            min-height: 48px;
+            cursor: pointer;
+        }
+        .skill-pick input { width: 22px; height: 22px; }
+        .skill-pick label.on { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
+        .tier-note { font-size: 0.95rem; color: #334155; font-weight: 700; margin-top: 0.2rem; }
+
         footer {
             height: var(--footer-h);
             width: 100%;
@@ -663,7 +842,8 @@
         <div class="status-bar" id="statusBar" style="display:none;">
             <div class="current-tier-display" id="tierDisplay">難度：初組</div>
             <div class="stars-container" id="starsDisplay">☆☆☆</div>
-            <button class="btn-action sec" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:40px;" onclick="resetToHome()">重新選擇組別</button>
+            <button class="btn-action" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:44px;background:#f59e0b;" onclick="showHint()">提示</button>
+            <button class="btn-action sec" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:44px;" onclick="resetToHome()">重新選擇組別</button>
         </div>
 
         <!-- STEP 0: Tier -->
@@ -673,7 +853,7 @@
                 <div class="btn-tier" onclick="selectTier(1)">
                     <span class="badge">初組</span>
                     <span class="tier-title">大細 · 粗斜底線</span>
-                    <span class="tier-desc">改文字大小<br>設定粗體／斜體／底線</span>
+                    <span class="tier-desc">改文字大小<br>粗／斜／底線（分步）</span>
                 </div>
                 <div class="btn-tier" onclick="selectTier(2)">
                     <span class="badge" style="background:#059669;">中組</span>
@@ -686,12 +866,29 @@
                     <span class="tier-desc">置中／向左／向右<br>完成新年海報</span>
                 </div>
             </div>
+            <p class="tier-note">老師可自訂練習項目（可唔跟組別）</p>
+            <div class="skill-pick" id="skillPick">
+                <label class="on"><input type="checkbox" data-skill="size" checked> 字級</label>
+                <label><input type="checkbox" data-skill="color"> 顏色</label>
+                <label class="on"><input type="checkbox" data-skill="bold" checked> 粗體</label>
+                <label class="on"><input type="checkbox" data-skill="italic" checked> 斜體</label>
+                <label class="on"><input type="checkbox" data-skill="underline" checked> 底線</label>
+                <label><input type="checkbox" data-skill="font"> 字樣</label>
+                <label><input type="checkbox" data-skill="align"> 對齊</label>
+            </div>
+            <div class="teacher-row">
+                <button type="button" class="btn-action sec" onclick="startCustomPath()">用上面勾選開始</button>
+                <button type="button" class="btn-action gold" onclick="runTeacherDemo()">老師示範</button>
+            </div>
         </div>
 
         <!-- LEARN MODULE -->
         <div class="card module-panel" id="learnPanel">
             <div class="instruction-box" id="learnInstruction">任務：選文字，再改格式</div>
-            <div class="step-chips" id="stepChips"></div>
+            <div class="progress-wrap">
+                <div class="progress-bar" aria-hidden="true"><i id="progressFill"></i></div>
+                <div class="progress-icons" id="stepChips"></div>
+            </div>
             <div class="work-area">
                 <div class="sim-window">
                     <div class="sim-titlebar">
@@ -771,7 +968,7 @@
         </div>
     </div>
 
-    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.3-tts-yue</footer>
+    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.4-ux</footer>
     <div id="cert-print-root" aria-hidden="true"></div>
 
     <script>
@@ -874,41 +1071,44 @@
         var tierConfigs = {
             1: {
                 name: '初組',
-                steps: ['size', 'styleBIU', 'boss'],
+                steps: ['size', 'bold', 'italic', 'underline', 'boss'],
                 needColor: false,
                 needFont: false,
                 needAlign: false,
-                bossNeed: { size: true, biu: true, color: false, font: false, align: false }
+                bossNeed: { size: true, biu: true, color: false, font: false, align: false, titleRed: false, titleCenter: false }
             },
             2: {
                 name: '中組',
-                steps: ['size', 'color', 'styleBIU', 'font', 'boss'],
+                steps: ['size', 'color', 'bold', 'italic', 'underline', 'font', 'boss'],
                 needColor: true,
                 needFont: true,
                 needAlign: false,
-                bossNeed: { size: true, biu: true, color: true, font: true, align: false }
+                bossNeed: { size: true, biu: true, color: true, font: true, align: false, titleRed: true, titleCenter: false }
             },
             3: {
                 name: '高組',
-                steps: ['size', 'color', 'styleBIU', 'font', 'align', 'boss'],
+                steps: ['size', 'color', 'bold', 'italic', 'underline', 'font', 'align', 'boss'],
                 needColor: true,
                 needFont: true,
                 needAlign: true,
-                bossNeed: { size: true, biu: true, color: true, font: true, align: true }
+                bossNeed: { size: true, biu: true, color: true, font: true, align: true, titleRed: true, titleCenter: true }
             }
         };
 
+        var FREE_MISTAKES = 2;
         var state = {
             tier: 1,
             mistakes: 0,
+            rawWrong: 0,
             stepIndex: 0,
             steps: [],
             selectedId: null,
-            mode: 'learn', // learn | boss
+            mode: 'learn',
             blocks: {},
             bossBlocks: {},
             taskDone: false,
-            styleTargets: { bold: false, italic: false, underline: false }
+            demoRunning: false,
+            customSkills: null
         };
 
         function $(id) { return document.getElementById(id); }
@@ -929,14 +1129,17 @@
         function updateStars() {
             var m = state.mistakes;
             var stars = m === 0 ? '★★★' : (m <= 2 ? '★★☆' : '★☆☆');
-            $('starsDisplay').textContent = stars + '（錯 ' + m + '）';
+            var freeLeft = Math.max(0, FREE_MISTAKES - state.rawWrong);
+            var extra = freeLeft > 0 ? ' · 寬限剩' + freeLeft : '';
+            $('starsDisplay').textContent = stars + '（錯 ' + m + extra + '）';
         }
 
         function feedback(elId, ok, msg) {
             var el = $(elId);
             el.className = 'feedback-banner ' + (ok ? 'success' : 'error');
             el.textContent = msg;
-            // delay so choice letter TTS finishes first
+            flashCanvas(ok);
+            playSfx(ok ? 'ok' : 'bad');
             if (msg) speakLater(msg, 650);
         }
 
@@ -944,6 +1147,57 @@
             var el = $(elId);
             el.className = 'feedback-banner';
             el.textContent = '';
+        }
+
+        function flashCanvas(ok) {
+            var id = state.mode === 'boss' ? 'bossCanvas' : 'docCanvas';
+            var c = $(id);
+            if (!c) return;
+            c.classList.remove('flash-ok', 'flash-bad');
+            void c.offsetWidth;
+            c.classList.add(ok ? 'flash-ok' : 'flash-bad');
+            setTimeout(function () { c.classList.remove('flash-ok', 'flash-bad'); }, 600);
+        }
+
+        var _audioCtx = null;
+        function playSfx(kind) {
+            if (!soundOn) return;
+            try {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!_audioCtx) _audioCtx = new AC();
+                var ctx = _audioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+                var o = ctx.createOscillator();
+                var g = ctx.createGain();
+                o.connect(g); g.connect(ctx.destination);
+                var now = ctx.currentTime;
+                if (kind === 'ok') {
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(523, now);
+                    o.frequency.setValueAtTime(784, now + 0.08);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+                    o.start(now); o.stop(now + 0.3);
+                } else {
+                    o.type = 'square';
+                    o.frequency.setValueAtTime(180, now);
+                    o.frequency.linearRampToValueAtTime(120, now + 0.18);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+                    o.start(now); o.stop(now + 0.24);
+                }
+            } catch (e) {}
+        }
+
+        function registerWrong() {
+            state.rawWrong++;
+            if (state.rawWrong > FREE_MISTAKES) {
+                state.mistakes++;
+            }
+            updateStars();
         }
 
         function defaultBlockStyle() {
@@ -1004,6 +1258,29 @@
             };
         }
 
+        function addPosterDecos(canvas) {
+            if (!canvas || state.mode !== 'boss') return;
+            var decos = [
+                { t: '\uD83E\uDDE7', top: '6px', left: '8px' },
+                { t: '\uD83C\uDFEE', top: '6px', right: '10px' },
+                { t: '\u798F', bottom: '8px', left: '12px', fs: '1.5rem', color: '#b91c1c' },
+                { t: '\uD83C\uDF38', bottom: '8px', right: '12px' }
+            ];
+            decos.forEach(function (d) {
+                var el = document.createElement('div');
+                el.className = 'poster-deco';
+                el.textContent = d.t;
+                if (d.top) el.style.top = d.top;
+                if (d.bottom) el.style.bottom = d.bottom;
+                if (d.left) el.style.left = d.left;
+                if (d.right) el.style.right = d.right;
+                if (d.fs) el.style.fontSize = d.fs;
+                if (d.color) el.style.color = d.color;
+                el.style.fontWeight = '900';
+                canvas.appendChild(el);
+            });
+        }
+
         function applyStyleToEl(el, style) {
             var sz = SIZE_MAP[style.size] || SIZE_MAP.medium;
             var col = COLORS.find(function (c) { return c.id === style.color; }) || COLORS[0];
@@ -1058,29 +1335,39 @@
                 div.onclick = function () { selectBlock(b.id); };
                 canvas.appendChild(div);
             });
+            addPosterDecos(canvas);
         }
 
         function stepMeta(step) {
             var map = {
-                size: '字級',
-                color: '顏色',
-                styleBIU: '粗斜底線',
-                font: '字樣',
-                align: '對齊',
-                boss: '海報'
+                size: { t: '字級', ico: 'A' },
+                color: { t: '顏色', ico: 'C' },
+                bold: { t: '粗體', ico: 'B' },
+                italic: { t: '斜體', ico: 'I' },
+                underline: { t: '底線', ico: 'U' },
+                styleBIU: { t: '樣式', ico: 'S' },
+                font: { t: '字樣', ico: 'F' },
+                align: { t: '對齊', ico: '=' },
+                boss: { t: '海報', ico: 'P' }
             };
-            return map[step] || step;
+            return map[step] || { t: step, ico: '*' };
         }
 
         function renderStepChips() {
             var box = $('stepChips');
+            if (!box) return;
             box.innerHTML = '';
+            var total = Math.max(state.steps.length, 1);
+            var pct = Math.min(100, Math.round((state.stepIndex / total) * 100));
+            var fill = $('progressFill');
+            if (fill) fill.style.width = pct + '%';
             state.steps.forEach(function (s, i) {
+                var meta = stepMeta(s);
                 var chip = document.createElement('span');
-                chip.className = 'step-chip';
+                chip.className = 'prog-step';
                 if (i < state.stepIndex) chip.classList.add('done');
                 else if (i === state.stepIndex) chip.classList.add('now');
-                chip.textContent = (i + 1) + '. ' + stepMeta(s);
+                chip.innerHTML = '<span class="ico">' + meta.ico + '</span><span>' + meta.t + '</span>';
                 box.appendChild(chip);
             });
         }
@@ -1092,35 +1379,59 @@
         function toolEnabled(kind) {
             var step = currentStep();
             if (state.mode === 'boss') {
-                var cfg = tierConfigs[state.tier];
+                var cfg = getActiveNeed();
                 if (kind === 'size') return true;
-                if (kind === 'color') return cfg.needColor;
-                if (kind === 'biu') return true;
-                if (kind === 'font') return cfg.needFont;
-                if (kind === 'align') return cfg.needAlign;
+                if (kind === 'color') return !!cfg.needColor;
+                if (kind === 'biu' || kind === 'bold' || kind === 'italic' || kind === 'underline') return true;
+                if (kind === 'font') return !!cfg.needFont;
+                if (kind === 'align') return !!cfg.needAlign;
                 return false;
             }
             if (step === 'size') return kind === 'size';
             if (step === 'color') return kind === 'color';
+            if (step === 'bold') return kind === 'biu' || kind === 'bold';
+            if (step === 'italic') return kind === 'biu' || kind === 'italic';
+            if (step === 'underline') return kind === 'biu' || kind === 'underline';
             if (step === 'styleBIU') return kind === 'biu';
             if (step === 'font') return kind === 'font';
             if (step === 'align') return kind === 'align';
             return false;
         }
 
+        function getActiveNeed() {
+            if (state.customSkills) {
+                return {
+                    needColor: state.customSkills.indexOf('color') >= 0,
+                    needFont: state.customSkills.indexOf('font') >= 0,
+                    needAlign: state.customSkills.indexOf('align') >= 0,
+                    bossNeed: {
+                        size: state.customSkills.indexOf('size') >= 0,
+                        biu: ['bold','italic','underline'].some(function (k) { return state.customSkills.indexOf(k) >= 0; }),
+                        color: state.customSkills.indexOf('color') >= 0,
+                        font: state.customSkills.indexOf('font') >= 0,
+                        align: state.customSkills.indexOf('align') >= 0,
+                        titleRed: state.customSkills.indexOf('color') >= 0,
+                        titleCenter: state.customSkills.indexOf('align') >= 0
+                    }
+                };
+            }
+            var c = tierConfigs[state.tier] || tierConfigs[1];
+            return { needColor: c.needColor, needFont: c.needFont, needAlign: c.needAlign, bossNeed: c.bossNeed };
+        }
+
         function renderToolbar() {
             var bar = $(state.mode === 'boss' ? 'bossToolbar' : 'toolbar');
             var sel = getSelected();
             var st = sel ? sel.style : defaultBlockStyle();
-            var cfg = tierConfigs[state.tier];
+            var cfg = getActiveNeed();
             var html = '';
             var step = state.mode === 'learn' ? currentStep() : null;
-            // learn: only current-step tools (save height). boss: tier tools.
+            var need = cfg;
             var showSize = state.mode === 'boss' || step === 'size';
-            var showColor = (state.mode === 'boss' && cfg.needColor) || step === 'color';
-            var showBiu = state.mode === 'boss' || step === 'styleBIU';
-            var showFont = (state.mode === 'boss' && cfg.needFont) || step === 'font';
-            var showAlign = (state.mode === 'boss' && cfg.needAlign) || step === 'align';
+            var showColor = (state.mode === 'boss' && need.needColor) || step === 'color';
+            var showBiu = state.mode === 'boss' || step === 'styleBIU' || step === 'bold' || step === 'italic' || step === 'underline';
+            var showFont = (state.mode === 'boss' && need.needFont) || step === 'font';
+            var showAlign = (state.mode === 'boss' && need.needAlign) || step === 'align';
 
             if (showSize) {
                 html += '<div class="tb-group"><span class="tb-label">字級</span>';
@@ -1183,27 +1494,49 @@
             var sel = getSelected();
             if (!sel) {
                 feedback(state.mode === 'boss' ? 'bossFeedback' : 'learnFeedback', false, '請先點選一段文字！');
-                state.mistakes++;
-                updateStars();
+                registerWrong();
                 return;
             }
 
             if (state.mode === 'learn') {
                 var step = currentStep();
                 if (step === 'size' && act === 'size') {
-                    // free apply then confirm via task choices preferred; still allow toolbar
                     sel.style.size = val;
                     renderDoc();
                     renderToolbar();
+                    if (sel.id === 'title' && val === 'large') {
+                        feedback('learnFeedback', true, '做得好！標題已改成大字。');
+                        advanceAfter(700);
+                    }
                     return;
                 }
                 if (step === 'color' && act === 'color') {
                     sel.style.color = val;
                     renderDoc();
                     renderToolbar();
+                    if (sel.id === 'title' && val === 'red') {
+                        feedback('learnFeedback', true, '好嘢！標題變成紅色。');
+                        advanceAfter(700);
+                    }
                     return;
                 }
-                if (step === 'styleBIU' && (act === 'bold' || act === 'italic' || act === 'underline')) {
+                if ((step === 'bold' || step === 'italic' || step === 'underline' || step === 'styleBIU') &&
+                    (act === 'bold' || act === 'italic' || act === 'underline')) {
+                    if (step === 'bold' || step === 'italic' || step === 'underline') {
+                        if (act !== step) {
+                            feedback('learnFeedback', false, '而家只改「' + stepMeta(step).t + '」。');
+                            registerWrong();
+                            return;
+                        }
+                        sel.style[act] = true;
+                        renderDoc();
+                        renderToolbar();
+                        if (sel.id === 'title' && sel.style[act]) {
+                            feedback('learnFeedback', true, '完成！已設定' + stepMeta(step).t + '。');
+                            advanceAfter(700);
+                        }
+                        return;
+                    }
                     sel.style[act] = !sel.style[act];
                     renderDoc();
                     renderToolbar();
@@ -1214,22 +1547,27 @@
                     sel.style.font = val;
                     renderDoc();
                     renderToolbar();
+                    if (sel.id === 'title' && val === 'serif') {
+                        feedback('learnFeedback', true, '完成！標題已用楷體。');
+                        advanceAfter(700);
+                    }
                     return;
                 }
                 if (step === 'align' && act === 'align') {
                     sel.style.align = val;
                     renderDoc();
                     renderToolbar();
+                    if (sel.id === 'title' && val === 'center') {
+                        feedback('learnFeedback', true, '完成！標題已置中。');
+                        advanceAfter(700);
+                    }
                     return;
                 }
-                // wrong tool for step
-                feedback('learnFeedback', false, '現在請用任務區的正確步驟。');
-                state.mistakes++;
-                updateStars();
+                feedback('learnFeedback', false, '而家請用任務區／工具列做呢一步。');
+                registerWrong();
                 return;
             }
 
-            // boss free form within tier tools
             if (act === 'size') sel.style.size = val;
             else if (act === 'color') sel.style.color = val;
             else if (act === 'font') sel.style.font = val;
@@ -1240,6 +1578,7 @@
             renderToolbar();
             updateBossChecklist();
             clearFeedback('bossFeedback');
+            playSfx('ok');
         }
 
         function shuffle(arr) {
@@ -1254,192 +1593,131 @@
         function renderTaskPanel() {
             var panel = $('taskPanel');
             var step = currentStep();
-            var sel = getSelected();
             state.taskDone = false;
+            if (!step || step === 'boss') { panel.innerHTML = ''; return; }
+
+            function requireTitle() {
+                var s = getSelected();
+                if (!s || s.id !== 'title') {
+                    feedback('learnFeedback', false, '請先點選「標題」文字！');
+                    registerWrong();
+                    return null;
+                }
+                return s;
+            }
+
+            function mcBlock(titleHtml, opts, applyOk) {
+                panel.innerHTML = '<h4>' + titleHtml + '</h4><div class="choice-grid" id="taskChoices"></div>' +
+                    '<div class="task-tools">' +
+                    '<button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">提示</button>' +
+                    '</div>';
+                fillChoices(opts, function (opt) {
+                    var s = requireTitle();
+                    if (!s) return;
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '再試一次，可撳「提示」。');
+                        registerWrong();
+                        return;
+                    }
+                    applyOk(s, opt);
+                    renderDoc();
+                    renderToolbar();
+                });
+                var q = ($('learnInstruction').textContent || '').replace(/<[^>]+>/g, '');
+                readQuestionAndAnswersOnce(q, opts.map(function (o) { return o.label; }));
+            }
 
             if (step === 'size') {
-                $('learnInstruction').textContent = '任務 1：點選「標題」，把文字改成「大」';
+                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，把文字改成<span class="hi">大</span>（可用工具列或選項）';
                 var opts = shuffle([
                     { id: 'large', label: '大', ok: true },
                     { id: 'small', label: '小', ok: false },
                     { id: 'medium', label: '中', ok: false },
                     { id: 'xlarge', label: '特大', ok: false }
                 ]);
-                panel.innerHTML = '<h4>1. 先點畫布「標題」　2. 選擇正確字級</h4><div class="choice-grid" id="taskChoices"></div>';
-                fillChoices(opts, function (opt) {
-                    if (!sel || sel.id !== 'title') {
-                        feedback('learnFeedback', false, '請先點選「標題」文字！');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    if (!opt.ok) {
-                        feedback('learnFeedback', false, '唔係呢個字級，請選「大」。');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    sel.style.size = 'large';
-                    renderDoc();
-                    renderToolbar();
+                mcBlock('選擇正確字級（即時會變大細）', opts, function (s) {
+                    s.style.size = 'large';
                     feedback('learnFeedback', true, '做得好！標題已改成大字。');
                     advanceAfter(700);
                 });
-                readQuestionAndAnswersOnce('任務：點選標題，把文字改成大。選項有', opts.map(function (o) { return o.label; }));
                 return;
             }
 
             if (step === 'color') {
-                $('learnInstruction').textContent = '任務 2：點選「標題」，把文字改成紅色';
+                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，改成<span class="hi">紅色</span>';
                 var cops = shuffle([
                     { id: 'red', label: '紅色', ok: true },
                     { id: 'black', label: '黑色', ok: false },
                     { id: 'green', label: '綠色', ok: false },
                     { id: 'gold', label: '金色', ok: false }
                 ]);
-                panel.innerHTML = '<h4>選擇文字顏色（palette）</h4><div class="choice-grid" id="taskChoices"></div>';
-                fillChoices(cops, function (opt) {
-                    if (!sel || sel.id !== 'title') {
-                        feedback('learnFeedback', false, '請先點選「標題」文字！');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    if (!opt.ok) {
-                        feedback('learnFeedback', false, '顏色唔啱，請選紅色。');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    sel.style.color = 'red';
-                    renderDoc();
-                    renderToolbar();
+                mcBlock('選擇文字顏色', cops, function (s) {
+                    s.style.color = 'red';
                     feedback('learnFeedback', true, '好嘢！標題變成紅色。');
                     advanceAfter(700);
                 });
-                readQuestionAndAnswersOnce('任務：點選標題，把文字改成紅色。選項有', cops.map(function (o) { return o.label; }));
                 return;
             }
 
-            if (step === 'styleBIU') {
-                // require bold + underline on title (italic optional demo via toolbar too)
-                state.styleTargets = { bold: false, italic: false, underline: false };
-                $('learnInstruction').textContent = '任務：為「標題」設定粗體、斜體、底線（三個都要開）';
-                panel.innerHTML = '<h4>點下面掣，為已選文字開關格式</h4><div class="choice-grid cols-3" id="taskChoices"></div><div class="checklist" id="biuCheck" style="margin-top:0.5rem;"></div><div class="action-row"><button class="btn-action ok" id="btnBiuNext" type="button" disabled>✅ 完成粗斜底線</button></div>';
-                var biuOpts = [
-                    { id: 'bold', label: '粗體 B' },
-                    { id: 'italic', label: '斜體 I' },
-                    { id: 'underline', label: '底線 U' }
-                ];
-                var box = $('taskChoices');
-                biuOpts.forEach(function (o, idx) {
-                    var btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.className = 'choice-btn';
-                    btn.innerHTML = '<span class="choice-letter">' + LETTERS[idx] + '</span><span>' + o.label + '</span>';
-                    btn.onclick = function () {
-                        var s = getSelected();
-                        if (!s || s.id !== 'title') {
-                            feedback('learnFeedback', false, '請先點選「標題」！');
-                            state.mistakes++;
-                            updateStars();
-                            return;
-                        }
-                        s.style[o.id] = !s.style[o.id];
-                        renderDoc();
-                        renderToolbar();
-                        updateBiuCheck();
-                        clearFeedback('learnFeedback');
-                    };
-                    box.appendChild(btn);
-                });
-                $('btnBiuNext').onclick = function () {
-                    var s = getSelected() || state.blocks.title;
-                    if (!(s.style.bold && s.style.italic && s.style.underline)) {
-                        feedback('learnFeedback', false, '粗體、斜體、底線都要打開！');
-                        state.mistakes++;
-                        updateStars();
+            if (step === 'bold' || step === 'italic' || step === 'underline') {
+                var lab = stepMeta(step).t;
+                $('learnInstruction').innerHTML = '任務：只設定<span class="hi">' + lab + '</span>（撳工具列或下面掣）';
+                panel.innerHTML = '<h4>為「標題」打開「' + lab + '」</h4>' +
+                    '<div class="choice-grid" id="taskChoices"></div>' +
+                    '<div class="task-tools"><button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">提示</button></div>';
+                var only = shuffle([
+                    { id: step, label: lab, ok: true },
+                    { id: 'x', label: '唔改', ok: false },
+                    { id: 'y', label: '其他', ok: false },
+                    { id: 'z', label: '取消', ok: false }
+                ]);
+                fillChoices(only, function (opt) {
+                    var s = requireTitle();
+                    if (!s) return;
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '請打開「' + lab + '」。');
+                        registerWrong();
                         return;
                     }
-                    feedback('learnFeedback', true, '完成！已設定粗體、斜體、底線。');
+                    s.style[step] = true;
+                    renderDoc();
+                    renderToolbar();
+                    feedback('learnFeedback', true, '完成！已設定' + lab + '。');
                     advanceAfter(700);
-                };
-                // BIU choice buttons speak label
-                box.querySelectorAll('.choice-btn').forEach(function (btn, idx) {
-                    var old = btn.onclick;
-                    btn.addEventListener('click', function () {
-                        var labs = ['粗體', '斜體', '底線'];
-                        speak(LETTERS[idx] + '，' + labs[idx]);
-                    });
                 });
-                updateBiuCheck();
-                readQuestionAndAnswersOnce('任務：為標題設定粗體、斜體、底線，三個都要開。選項有', ['粗體', '斜體', '底線']);
+                readQuestionAndAnswersOnce('任務：為標題設定' + lab, only.map(function (o) { return o.label; }));
                 return;
             }
 
             if (step === 'font') {
-                $('learnInstruction').textContent = '任務：把「標題」字樣改成楷體';
+                $('learnInstruction').innerHTML = '任務：把<span class="hi">標題</span>字樣改成<span class="hi">楷體</span>';
                 var fops = shuffle([
                     { id: 'serif', label: '楷體', ok: true },
                     { id: 'sans', label: '黑體', ok: false },
-                    { id: 'round', label: '圓體', ok: false }
+                    { id: 'round', label: '圓體', ok: false },
+                    { id: 'sans2', label: '預設', ok: false }
                 ]);
-                // pad to 4 with distractor
-                fops.push({ id: 'sans2', label: '預設', ok: false, mapTo: 'sans' });
-                panel.innerHTML = '<h4>選擇文字樣式</h4><div class="choice-grid" id="taskChoices"></div>';
-                var fontOpts = fops.slice(0, 4);
-                fillChoices(fontOpts, function (opt) {
-                    if (!sel || sel.id !== 'title') {
-                        feedback('learnFeedback', false, '請先點選「標題」！');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    if (!opt.ok) {
-                        feedback('learnFeedback', false, '請選「楷體」。');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    sel.style.font = 'serif';
-                    renderDoc();
-                    renderToolbar();
+                mcBlock('選擇文字樣式', fops, function (s) {
+                    s.style.font = 'serif';
                     feedback('learnFeedback', true, '完成！標題已用楷體。');
                     advanceAfter(700);
                 });
-                readQuestionAndAnswersOnce('任務：把標題字樣改成楷體。選項有', fontOpts.map(function (o) { return o.label; }));
                 return;
             }
 
             if (step === 'align') {
-                $('learnInstruction').textContent = '任務：把「標題」設定為置中';
+                $('learnInstruction').innerHTML = '任務：把<span class="hi">標題</span>設定為<span class="hi">置中</span>';
                 var aops = shuffle([
                     { id: 'center', label: '置中', ok: true },
                     { id: 'left', label: '向左對齊', ok: false },
                     { id: 'right', label: '向右對齊', ok: false },
-                    { id: 'left2', label: '左邊', ok: false, mapTo: 'left' }
+                    { id: 'left2', label: '左邊', ok: false }
                 ]);
-                panel.innerHTML = '<h4>選擇對齊方式</h4><div class="choice-grid" id="taskChoices"></div>';
-                fillChoices(aops, function (opt) {
-                    if (!sel || sel.id !== 'title') {
-                        feedback('learnFeedback', false, '請先點選「標題」！');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    if (!opt.ok) {
-                        feedback('learnFeedback', false, '請選「置中」。');
-                        state.mistakes++;
-                        updateStars();
-                        return;
-                    }
-                    sel.style.align = 'center';
-                    renderDoc();
-                    renderToolbar();
+                mcBlock('選擇對齊方式', aops, function (s) {
+                    s.style.align = 'center';
                     feedback('learnFeedback', true, '完成！標題已置中。');
                     advanceAfter(700);
                 });
-                readQuestionAndAnswersOnce('任務：把標題設定為置中。選項有', aops.map(function (o) { return o.label; }));
             }
         }
 
@@ -1463,12 +1741,14 @@
         }
 
         function fillChoices(opts, onPick) {
+            state._lastOpts = opts;
             var box = $('taskChoices');
             box.innerHTML = '';
             opts.forEach(function (opt, idx) {
                 var btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'choice-btn' + (opt.ok ? ' pulse-hint' : '');
+                btn.className = 'choice-btn';
+                btn.setAttribute('data-ok', opt.ok ? '1' : '0');
                 btn.innerHTML = '<span class="choice-letter">' + LETTERS[idx % 4] + '</span><span>' + opt.label + '</span>';
                 btn.onclick = function () {
                     box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
@@ -1479,6 +1759,28 @@
                 box.appendChild(btn);
             });
         }
+
+        window.showHint = function () {
+            if (state.mode !== 'learn') {
+                speak('海報請跟右邊清單改格式。');
+                return;
+            }
+            var box = $('taskChoices');
+            if (!box) return;
+            var okBtn = box.querySelector('.choice-btn[data-ok="1"]');
+            if (okBtn) {
+                box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('hint-flash', 'pulse-hint'); });
+                okBtn.classList.add('hint-flash', 'pulse-hint');
+                speak('提示：揀 ' + (okBtn.textContent || '').replace(/\s+/g, ' '));
+            } else {
+                var bar = $('toolbar');
+                if (bar) {
+                    var pulse = bar.querySelector('.tb-btn, .color-swatch');
+                    if (pulse) pulse.classList.add('pulse-hint');
+                }
+                speak('提示：用上面工具列，改標題。');
+            }
+        };
 
         function readQuestionAndAnswersOnce(questionText, answerLabels) {
             if (!soundOn) return;
@@ -1514,7 +1816,7 @@
             // carry some learn styles as starting point lightly
             state.selectedId = 'title';
             showPanel('bossPanel');
-            $('bossInstruction').textContent = 'Boss：製作農曆新年海報（按清單完成格式）';
+            $('bossInstruction').innerHTML = 'Boss：新年海報範本已備好。請改<span class="hi">標題</span>格式，跟右邊清單。';
             clearFeedback('bossFeedback');
             renderDoc();
             renderToolbar();
@@ -1545,14 +1847,14 @@
         }
 
         function updateBossChecklist() {
-            var need = tierConfigs[state.tier].bossNeed;
-            var st = bossStats();
+            var need = getActiveNeed().bossNeed;
+            var title = state.bossBlocks.title.style;
             var items = [];
-            if (need.size) items.push({ ok: st.hasLarge, t: '有大字標題' });
-            if (need.biu) items.push({ ok: st.hasBiu, t: '有粗／斜／底線' });
-            if (need.color) items.push({ ok: st.hasColor, t: '有改顏色' });
-            if (need.font) items.push({ ok: st.hasFont, t: '有改字樣' });
-            if (need.align) items.push({ ok: st.hasAlign, t: '有改對齊' });
+            if (need.size) items.push({ ok: title.size === 'large' || title.size === 'xlarge', t: '標題要「大」' });
+            if (need.titleRed) items.push({ ok: title.color === 'red', t: '標題要「紅色」' });
+            if (need.biu) items.push({ ok: !!(title.bold || title.italic || title.underline), t: '標題有粗／斜／底線' });
+            if (need.font) items.push({ ok: title.font && title.font !== 'sans', t: '標題改字樣' });
+            if (need.titleCenter || need.align) items.push({ ok: title.align === 'center', t: '標題要「置中」' });
 
             var box = $('bossChecklist');
             box.innerHTML = '';
@@ -1561,14 +1863,18 @@
                 if (!it.ok) all = false;
                 var sp = document.createElement('span');
                 sp.className = 'check-item' + (it.ok ? ' ok' : '');
-                sp.textContent = (it.ok ? '✓ ' : '○ ') + it.t;
+                sp.textContent = (it.ok ? 'OK ' : '. ') + it.t;
                 box.appendChild(sp);
             });
             $('btnBossDone').disabled = !all;
             if (all) {
-                feedback('bossFeedback', true, '海報條件已齊！可以去展示。');
+                if (!$('btnBossDone').dataset.ready) {
+                    $('btnBossDone').dataset.ready = '1';
+                    feedback('bossFeedback', true, '海報條件已齊！可以去展示。');
+                }
                 $('btnBossDone').classList.add('pulse-hint');
             } else {
+                $('btnBossDone').dataset.ready = '';
                 $('btnBossDone').classList.remove('pulse-hint');
             }
         }
@@ -1577,8 +1883,7 @@
             updateBossChecklist();
             if ($('btnBossDone').disabled) {
                 feedback('bossFeedback', false, '請先完成海報條件。');
-                state.mistakes++;
-                updateStars();
+                registerWrong();
                 return;
             }
             goToShowcase();
@@ -1611,7 +1916,7 @@
             $('endMedal').textContent = medal;
             $('endTitle').textContent = title;
             $('endName').textContent = name;
-            $('endDetail').textContent = tierConfigs[state.tier].name + ' · 已掌握文書格式（大細／顏色／樣式等）';
+            $('endDetail').textContent = ($('tierDisplay').textContent.replace('難度：','') || '練習') + ' · 已掌握文書格式';
             showPanel('victoryPanel');
             speakLater(title + '。' + name + '，已掌握文書格式。', 350);
         };
@@ -1630,19 +1935,21 @@
             window.print();
         };
 
-        window.selectTier = function (tier) {
+        function beginLearn(label, steps) {
             stopSpeak();
-            state.tier = tier;
             state.mistakes = 0;
+            state.rawWrong = 0;
             state.stepIndex = 0;
-            state.steps = tierConfigs[tier].steps.slice();
+            state.steps = steps.slice();
+            if (state.steps[state.steps.length - 1] !== 'boss') state.steps.push('boss');
             state.blocks = makeLearnBlocks();
             state.bossBlocks = makeBossBlocks();
             state.selectedId = 'title';
             state.mode = 'learn';
             state.taskDone = false;
+            state.demoRunning = false;
             $('statusBar').style.display = 'flex';
-            $('tierDisplay').textContent = '難度：' + tierConfigs[tier].name;
+            $('tierDisplay').textContent = '難度：' + label;
             updateStars();
             showPanel('learnPanel');
             clearFeedback('learnFeedback');
@@ -1650,12 +1957,83 @@
             renderDoc();
             renderToolbar();
             renderTaskPanel();
-            speakLater(tierConfigs[tier].name + '，開始學習文書格式。', 200);
+            speakLater(label + '，開始學習文書格式。', 200);
+        }
+
+        window.selectTier = function (tier) {
+            state.tier = tier;
+            state.customSkills = null;
+            syncSkillPickToTier(tier);
+            beginLearn(tierConfigs[tier].name, tierConfigs[tier].steps);
+        };
+
+        function syncSkillPickToTier(tier) {
+            var map = {
+                1: ['size','bold','italic','underline'],
+                2: ['size','color','bold','italic','underline','font'],
+                3: ['size','color','bold','italic','underline','font','align']
+            };
+            var want = map[tier] || map[1];
+            document.querySelectorAll('#skillPick input[data-skill]').forEach(function (inp) {
+                inp.checked = want.indexOf(inp.getAttribute('data-skill')) >= 0;
+                inp.parentElement.classList.toggle('on', inp.checked);
+            });
+        }
+
+        window.startCustomPath = function () {
+            var skills = [];
+            document.querySelectorAll('#skillPick input[data-skill]').forEach(function (inp) {
+                if (inp.checked) skills.push(inp.getAttribute('data-skill'));
+            });
+            if (!skills.length) {
+                speak('請至少勾選一項。');
+                return;
+            }
+            state.tier = 1;
+            state.customSkills = skills;
+            var order = ['size','color','bold','italic','underline','font','align'];
+            var steps = order.filter(function (k) { return skills.indexOf(k) >= 0; });
+            beginLearn('自訂練習', steps);
+        };
+
+        document.addEventListener('change', function (e) {
+            var el = e.target;
+            if (el && el.matches && el.matches('#skillPick input[data-skill]')) {
+                el.parentElement.classList.toggle('on', el.checked);
+            }
+        });
+
+        window.runTeacherDemo = function () {
+            state.customSkills = null;
+            state.tier = 1;
+            beginLearn('老師示範', ['size', 'bold', 'italic', 'underline', 'boss']);
+            state.demoRunning = true;
+            speakLater('老師示範：請睇住標題同工具列。', 300);
+            var actions = [
+                function () { state.selectedId = 'title'; renderDoc(); renderToolbar(); },
+                function () { state.blocks.title.style.size = 'large'; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：字級改大'); },
+                function () { advanceAfter(400); },
+                function () { state.blocks.title.style.bold = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：粗體'); advanceAfter(500); },
+                function () { state.blocks.title.style.italic = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：斜體'); advanceAfter(500); },
+                function () { state.blocks.title.style.underline = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：底線'); advanceAfter(500); }
+            ];
+            var i = 0;
+            function tick() {
+                if (!state.demoRunning) return;
+                if (i >= actions.length) { state.demoRunning = false; speak('示範完成，學生可以再玩一次。'); return; }
+                try { actions[i](); } catch (err) {}
+                i += 1;
+                setTimeout(tick, 1100);
+            }
+            setTimeout(tick, 800);
         };
 
         window.resetToHome = function () {
             stopSpeak();
             state.mistakes = 0;
+            state.rawWrong = 0;
+            state.customSkills = null;
+            state.demoRunning = false;
             state.stepIndex = 0;
             state.selectedId = null;
             state.mode = 'learn';
