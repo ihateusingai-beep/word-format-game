@@ -1,0 +1,1564 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>將軍澳培智學校 - 電腦科：文書格式教學遊戲</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --secondary: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --bg-main: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --cny-red: #cc0000;
+            --cny-gold: #ffcc00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "MicroSoft YaHei", "PingFang TC", "Helvetica Neue", sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            width: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            text-align: center;
+            padding: 0.6rem 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+        }
+
+        header .logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.15);
+            flex-shrink: 0;
+        }
+
+        header .titles { text-align: left; }
+        header h1 {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            font-weight: 400;
+            margin-bottom: 0.1rem;
+        }
+        header h2 {
+            font-size: 1.55rem;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+        }
+
+        .main-container {
+            width: 96%;
+            max-width: 1024px;
+            height: calc(100dvh - 110px);
+            max-height: 768px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            padding: 0.4rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 4px solid #e2e8f0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fff;
+            padding: 0.5rem 0.9rem;
+            border-radius: 15px;
+            margin-bottom: 0.6rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 2px solid #cbd5e1;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        .stars-container { font-size: 1.4rem; color: #f59e0b; }
+        .current-tier-display {
+            font-size: 1rem;
+            font-weight: bold;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.35rem 0.7rem;
+            border-radius: 10px;
+        }
+
+        .tier-selection { text-align: center; justify-content: center; gap: 1rem; }
+        .tier-selection h3 { font-size: 1.8rem; color: var(--primary); }
+        .tier-buttons {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+        .btn-tier {
+            background: white;
+            border: 4px solid var(--primary);
+            border-radius: 16px;
+            padding: 1.2rem 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 130px;
+            justify-content: center;
+        }
+        .btn-tier:hover, .btn-tier:active {
+            transform: translateY(-3px);
+            background: #e0e7ff;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2);
+        }
+        .btn-tier .tier-title { font-size: 1.35rem; font-weight: bold; color: var(--primary); }
+        .btn-tier .tier-desc { font-size: 0.98rem; color: #475569; line-height: 1.35; }
+        .badge {
+            background: var(--warning);
+            color: white;
+            padding: 0.25rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .module-panel { display: none; height: 100%; }
+        .module-panel.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            overflow: auto;
+        }
+
+        .instruction-box {
+            background: #eff6ff;
+            border-left: 6px solid var(--primary);
+            padding: 0.7rem 1rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 0.55rem;
+            font-size: 1.12rem;
+            color: #1e40af;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-chips {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        .step-chip {
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .step-chip.done { background: #d1fae5; color: #065f46; }
+        .step-chip.now { background: #dbeafe; color: #1d4ed8; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
+        .step-chip.off { opacity: 0.35; }
+
+        .btn-action {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-action:active, .btn-action:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+        .btn-action.sec { background: #64748b; }
+        .btn-action.sec:hover { background: #475569; }
+        .btn-action.ok { background: #16a34a; }
+        .btn-action.ok:hover { background: #15803d; }
+        .btn-action.gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
+        .btn-action:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .sim-window {
+            background: #ffffff;
+            border: 3px solid #475569;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            margin-top: 0.15rem;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .sim-titlebar {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.02rem;
+            border-top-left-radius: 9px;
+            border-top-right-radius: 9px;
+            flex-shrink: 0;
+        }
+        .sim-menu {
+            background: #f1f5f9;
+            padding: 0.2rem 0.7rem;
+            display: flex;
+            gap: 0.3rem;
+            border-bottom: 2px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        .menu-item {
+            padding: 0.45rem 0.85rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #334155;
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+        }
+        .menu-item.active-tab {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0.45rem 0.6rem;
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+            flex-shrink: 0;
+            align-items: center;
+        }
+        .tb-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            align-items: center;
+            padding-right: 0.45rem;
+            border-right: 2px solid #e2e8f0;
+        }
+        .tb-group:last-child { border-right: none; }
+        .tb-label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #64748b;
+            margin-right: 0.15rem;
+        }
+        .tb-btn {
+            min-width: 44px;
+            min-height: 44px;
+            border: 3px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0.25rem 0.55rem;
+            color: #1e293b;
+        }
+        .tb-btn:hover, .tb-btn:active { border-color: var(--primary); background: #eff6ff; }
+        .tb-btn.on {
+            border-color: var(--primary);
+            background: #e0e7ff;
+            color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+        }
+        .tb-btn.pulse-hint { animation: pulse 1.5s infinite; }
+        .tb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid #94a3b8;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .color-swatch.on {
+            border-color: #0f172a;
+            box-shadow: 0 0 0 3px rgba(15,23,42,0.25);
+            transform: scale(1.08);
+        }
+        .color-swatch:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        .sim-body {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding: 0.7rem;
+            background: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .doc-canvas {
+            background: #fff;
+            border: 3px solid #94a3b8;
+            border-radius: 10px;
+            padding: 0.9rem 1rem;
+            min-height: 180px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            box-shadow: inset 0 0 0 1px #f1f5f9;
+        }
+        .doc-canvas.poster-mode {
+            background: linear-gradient(160deg, #fff7ed, #fef2f2 55%, #fffbeb);
+            border: 6px solid var(--cny-gold);
+            box-shadow: 0 6px 14px rgba(185, 28, 28, 0.2);
+        }
+
+        .text-block {
+            border: 3px dashed transparent;
+            border-radius: 10px;
+            padding: 0.45rem 0.6rem;
+            cursor: pointer;
+            transition: 0.15s;
+            line-height: 1.35;
+            word-break: break-word;
+        }
+        .text-block:hover { background: #f8fafc; }
+        .text-block.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.18);
+        }
+        .text-block .block-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: #64748b;
+            background: #e2e8f0;
+            border-radius: 6px;
+            padding: 0.1rem 0.4rem;
+            margin-right: 0.35rem;
+            vertical-align: middle;
+        }
+
+        .task-panel {
+            background: #fff;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.65rem 0.75rem;
+            flex-shrink: 0;
+        }
+        .task-panel h4 {
+            color: #1e40af;
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+        }
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.55rem;
+        }
+        .choice-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+        .choice-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+        .choice-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 0.7rem;
+            border: 3px solid #cbd5e1;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            min-height: 52px;
+            font-size: 1.02rem;
+            font-weight: bold;
+            text-align: left;
+            transition: 0.15s;
+        }
+        .choice-btn:hover, .choice-btn:active { border-color: var(--primary); background: #eff6ff; }
+        .choice-btn.selected {
+            border-color: var(--primary);
+            background: #e0e7ff;
+            color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79,70,229,0.2);
+        }
+        .choice-btn.pulse-hint { animation: pulse 1.5s infinite; }
+        .choice-letter {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            border-radius: 50%;
+            background: #1e40af;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 2px 0 #1e3a8a;
+        }
+        .choice-btn.selected .choice-letter { background: var(--primary); }
+
+        .checklist {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 0.35rem;
+        }
+        .check-item {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 0.3rem 0.7rem;
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: #475569;
+        }
+        .check-item.ok {
+            background: #d1fae5;
+            border-color: #34d399;
+            color: #065f46;
+        }
+
+        .feedback-banner {
+            display: none;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 0.45rem;
+            flex-shrink: 0;
+        }
+        .feedback-banner.success {
+            display: block;
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #34d399;
+        }
+        .feedback-banner.error {
+            display: block;
+            background: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #f87171;
+        }
+
+        .showcase-card, .cert-card {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            overflow: auto;
+        }
+        .showcase-card h3, .cert-card h2 {
+            color: var(--primary);
+            font-size: 1.7rem;
+        }
+        .showcase-meta, .cert-meta {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: #334155;
+        }
+        .cert-medal { font-size: 4.2rem; line-height: 1; }
+        .cert-title { font-size: 1.9rem; font-weight: 900; color: #1e5a8a; }
+        .name-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            align-items: center;
+            margin: 0.4rem 0;
+        }
+        .name-row input {
+            min-height: 48px;
+            border: 3px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0.5rem 0.8rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            width: min(240px, 70vw);
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-top: 0.55rem;
+        }
+        .mini-poster {
+            width: 100%;
+            max-width: 420px;
+            min-height: 150px;
+            border-radius: 12px;
+            border: 5px solid var(--cny-gold);
+            background: linear-gradient(160deg, #fff7ed, #fef2f2);
+            padding: 0.7rem;
+            text-align: center;
+        }
+
+        footer {
+            width: 100%;
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 0.45rem;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .pulse-hint { animation: pulse 1.5s infinite; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+
+        #cert-print-root { display: none; }
+        @media print {
+            @page { size: A4 landscape; margin: 12mm; }
+            html, body {
+                background: #fff !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            body * { display: none !important; }
+            #cert-print-root, #cert-print-root * {
+                display: block !important;
+                visibility: visible !important;
+            }
+            #cert-print-root {
+                position: fixed;
+                left: 0; top: 0;
+                width: 100%; height: 100%;
+                padding: 18mm 16mm;
+                box-sizing: border-box;
+                text-align: center;
+                font-family: "PingFang HK", "Noto Sans TC", "MicroSoft YaHei", sans-serif;
+                color: #1a3a5c;
+            }
+            #cert-print-root img {
+                display: inline-block !important;
+                width: 72px; height: 72px;
+                object-fit: contain;
+                margin: 0 auto 8px;
+            }
+            #cert-print-root .medal { font-size: 64px; line-height: 1; margin: 6px 0; }
+            #cert-print-root .title { font-size: 36px; font-weight: 900; color: #1e5a8a; margin: 8px 0; }
+            #cert-print-root .meta { font-size: 22px; font-weight: 800; color: #3a6f96; margin: 6px 0; }
+        }
+
+        @media (max-width: 768px) {
+            .tier-buttons { grid-template-columns: 1fr; }
+            .choice-grid, .choice-grid.cols-3, .choice-grid.cols-4 { grid-template-columns: 1fr; }
+            header h2 { font-size: 1.25rem; }
+            .instruction-box { font-size: 1rem; }
+            .main-container { height: calc(100dvh - 120px); }
+            .tb-group { border-right: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img class="logo" src="assets/puichi-logo.png" alt="將軍澳培智學校" width="48" height="48"
+             onerror="this.style.display='none'">
+        <div class="titles">
+            <h1>將軍澳培智學校 · 電腦科互動學習</h1>
+            <h2>文書格式教學遊戲</h2>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <div class="status-bar" id="statusBar" style="display:none;">
+            <div class="current-tier-display" id="tierDisplay">難度：初組</div>
+            <div class="stars-container" id="starsDisplay">☆☆☆</div>
+            <button class="btn-action sec" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:40px;" onclick="resetToHome()">重新選擇組別</button>
+        </div>
+
+        <!-- STEP 0: Tier -->
+        <div class="card tier-selection" id="tierSelectCard">
+            <h3>請選擇學習組別</h3>
+            <div class="tier-buttons">
+                <div class="btn-tier" onclick="selectTier(1)">
+                    <span class="badge">初組</span>
+                    <span class="tier-title">大細 · 粗斜底線</span>
+                    <span class="tier-desc">改文字大小<br>設定粗體／斜體／底線</span>
+                </div>
+                <div class="btn-tier" onclick="selectTier(2)">
+                    <span class="badge" style="background:#059669;">中組</span>
+                    <span class="tier-title">+ 顏色 · 字樣</span>
+                    <span class="tier-desc">改文字顏色<br>設定文字樣式</span>
+                </div>
+                <div class="btn-tier" onclick="selectTier(3)">
+                    <span class="badge" style="background:#7c3aed;">高組</span>
+                    <span class="tier-title">全套 · 對齊</span>
+                    <span class="tier-desc">置中／向左／向右<br>完成新年海報</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- LEARN MODULE -->
+        <div class="card module-panel" id="learnPanel">
+            <div class="instruction-box" id="learnInstruction">任務：選文字，再改格式</div>
+            <div class="step-chips" id="stepChips"></div>
+
+            <div class="sim-window">
+                <div class="sim-titlebar">
+                    <span>📄 文書處理軟件 - 新年練習</span>
+                    <span>×</span>
+                </div>
+                <div class="sim-menu">
+                    <div class="menu-item">檔案</div>
+                    <div class="menu-item active-tab">常用</div>
+                    <div class="menu-item">插入</div>
+                </div>
+                <div class="toolbar" id="toolbar"></div>
+                <div class="sim-body">
+                    <div class="doc-canvas" id="docCanvas"></div>
+                    <div class="task-panel" id="taskPanel"></div>
+                </div>
+            </div>
+            <div class="feedback-banner" id="learnFeedback"></div>
+        </div>
+
+        <!-- BOSS POSTER -->
+        <div class="card module-panel" id="bossPanel">
+            <div class="instruction-box" id="bossInstruction">任務：用所學格式製作農曆新年海報</div>
+            <div class="sim-window">
+                <div class="sim-titlebar">
+                    <span>📄 文書處理軟件 - 農曆新年海報</span>
+                    <span>×</span>
+                </div>
+                <div class="sim-menu">
+                    <div class="menu-item">檔案</div>
+                    <div class="menu-item active-tab">常用</div>
+                </div>
+                <div class="toolbar" id="bossToolbar"></div>
+                <div class="sim-body">
+                    <div class="doc-canvas poster-mode" id="bossCanvas"></div>
+                    <div class="task-panel">
+                        <h4>海報完成條件</h4>
+                        <div class="checklist" id="bossChecklist"></div>
+                        <div class="action-row">
+                            <button class="btn-action ok" id="btnBossDone" type="button" disabled onclick="finishBoss()">✅ 海報完成，去展示</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="feedback-banner" id="bossFeedback"></div>
+        </div>
+
+        <!-- Showcase -->
+        <div class="card module-panel" id="showcasePanel">
+            <div class="showcase-card">
+                <h3>📢 展示你的新年海報</h3>
+                <p class="showcase-meta" id="showcaseTierText">組別：—</p>
+                <p class="showcase-meta">請向老師簡單介紹你改過的文字格式</p>
+                <div class="mini-poster" id="showcasePoster"></div>
+                <div class="name-row">
+                    <label for="studentName" style="font-weight:800;">姓名（可選）</label>
+                    <input id="studentName" type="text" maxlength="20" placeholder="同學／花名">
+                </div>
+                <button class="btn-action gold pulse-hint" type="button" onclick="goToCert()">🌟 完成學習！領取證書</button>
+            </div>
+        </div>
+
+        <!-- Cert -->
+        <div class="card module-panel" id="victoryPanel">
+            <div class="cert-card">
+                <img src="assets/puichi-logo.png" alt="將軍澳培智學校" width="72" height="72"
+                     style="width:72px;height:72px;object-fit:contain;"
+                     onerror="this.style.display='none'">
+                <div class="cert-medal" id="endMedal">🥇</div>
+                <div class="cert-title" id="endTitle">金獎證書</div>
+                <div class="cert-meta" id="endName">同學</div>
+                <div class="cert-meta" id="endDetail">已掌握文書格式技巧</div>
+                <div class="cert-meta">文書格式教學 · 將軍澳培智學校電腦科</div>
+                <div class="action-row no-print">
+                    <button class="btn-action" type="button" onclick="printCert()">列印證書</button>
+                    <button class="btn-action sec" type="button" onclick="resetToHome()">再玩一次</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.0-pages</footer>
+    <div id="cert-print-root" aria-hidden="true"></div>
+
+    <script>
+    (function () {
+        'use strict';
+
+        document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+        document.addEventListener('selectstart', function (e) {
+            var t = e.target;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+            e.preventDefault();
+        });
+
+        var LETTERS = ['A', 'B', 'C', 'D'];
+        var SIZE_MAP = {
+            small: { label: '小', px: '18px' },
+            medium: { label: '中', px: '28px' },
+            large: { label: '大', px: '40px' },
+            xlarge: { label: '特大', px: '52px' }
+        };
+        var COLORS = [
+            { id: 'black', label: '黑色', value: '#1e293b' },
+            { id: 'red', label: '紅色', value: '#cc0000' },
+            { id: 'gold', label: '金色', value: '#b45309' },
+            { id: 'green', label: '綠色', value: '#15803d' }
+        ];
+        var FONTS = [
+            { id: 'sans', label: '黑體', family: '"MicroSoft YaHei","PingFang TC",sans-serif' },
+            { id: 'serif', label: '楷體', family: '"KaiTi","STKaiti","Songti TC",serif' },
+            { id: 'round', label: '圓體', family: '"Yuanti SC","PingFang TC",sans-serif' }
+        ];
+        var ALIGN = [
+            { id: 'left', label: '向左', css: 'left' },
+            { id: 'center', label: '置中', css: 'center' },
+            { id: 'right', label: '向右', css: 'right' }
+        ];
+
+        var tierConfigs = {
+            1: {
+                name: '初組',
+                steps: ['size', 'styleBIU', 'boss'],
+                needColor: false,
+                needFont: false,
+                needAlign: false,
+                bossNeed: { size: true, biu: true, color: false, font: false, align: false }
+            },
+            2: {
+                name: '中組',
+                steps: ['size', 'color', 'styleBIU', 'font', 'boss'],
+                needColor: true,
+                needFont: true,
+                needAlign: false,
+                bossNeed: { size: true, biu: true, color: true, font: true, align: false }
+            },
+            3: {
+                name: '高組',
+                steps: ['size', 'color', 'styleBIU', 'font', 'align', 'boss'],
+                needColor: true,
+                needFont: true,
+                needAlign: true,
+                bossNeed: { size: true, biu: true, color: true, font: true, align: true }
+            }
+        };
+
+        var state = {
+            tier: 1,
+            mistakes: 0,
+            stepIndex: 0,
+            steps: [],
+            selectedId: null,
+            mode: 'learn', // learn | boss
+            blocks: {},
+            bossBlocks: {},
+            taskDone: false,
+            styleTargets: { bold: false, italic: false, underline: false }
+        };
+
+        function $(id) { return document.getElementById(id); }
+
+        function showPanel(id) {
+            ['tierSelectCard', 'learnPanel', 'bossPanel', 'showcasePanel', 'victoryPanel'].forEach(function (pid) {
+                var el = $(pid);
+                if (!el) return;
+                if (pid === 'tierSelectCard') {
+                    el.style.display = (pid === id) ? 'flex' : 'none';
+                    el.classList.toggle('active', pid === id);
+                } else {
+                    el.classList.toggle('active', pid === id);
+                }
+            });
+        }
+
+        function updateStars() {
+            var m = state.mistakes;
+            var stars = m === 0 ? '★★★' : (m <= 2 ? '★★☆' : '★☆☆');
+            $('starsDisplay').textContent = stars + '（錯 ' + m + '）';
+        }
+
+        function feedback(elId, ok, msg) {
+            var el = $(elId);
+            el.className = 'feedback-banner ' + (ok ? 'success' : 'error');
+            el.textContent = msg;
+        }
+
+        function clearFeedback(elId) {
+            var el = $(elId);
+            el.className = 'feedback-banner';
+            el.textContent = '';
+        }
+
+        function defaultBlockStyle() {
+            return {
+                size: 'medium',
+                color: 'black',
+                bold: false,
+                italic: false,
+                underline: false,
+                font: 'sans',
+                align: 'left'
+            };
+        }
+
+        function makeLearnBlocks() {
+            return {
+                title: {
+                    id: 'title',
+                    tag: '標題',
+                    text: '農曆新年快樂',
+                    style: defaultBlockStyle()
+                },
+                sub: {
+                    id: 'sub',
+                    tag: '句子',
+                    text: '恭喜發財 萬事如意',
+                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
+                },
+                wish: {
+                    id: 'wish',
+                    tag: '祝福',
+                    text: '身體健康 學業進步',
+                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
+                }
+            };
+        }
+
+        function makeBossBlocks() {
+            return {
+                title: {
+                    id: 'title',
+                    tag: '標題',
+                    text: '農曆新年快樂',
+                    style: defaultBlockStyle()
+                },
+                sub: {
+                    id: 'sub',
+                    tag: '句子',
+                    text: '恭喜發財',
+                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
+                },
+                wish: {
+                    id: 'wish',
+                    tag: '祝福',
+                    text: '萬事如意',
+                    style: Object.assign(defaultBlockStyle(), { size: 'small', align: 'left' })
+                }
+            };
+        }
+
+        function applyStyleToEl(el, style) {
+            var sz = SIZE_MAP[style.size] || SIZE_MAP.medium;
+            var col = COLORS.find(function (c) { return c.id === style.color; }) || COLORS[0];
+            var fnt = FONTS.find(function (f) { return f.id === style.font; }) || FONTS[0];
+            el.style.fontSize = sz.px;
+            el.style.color = col.value;
+            el.style.fontWeight = style.bold ? '900' : '700';
+            el.style.fontStyle = style.italic ? 'italic' : 'normal';
+            el.style.textDecoration = style.underline ? 'underline' : 'none';
+            el.style.fontFamily = fnt.family;
+            el.style.textAlign = style.align || 'left';
+        }
+
+        function currentBlocks() {
+            return state.mode === 'boss' ? state.bossBlocks : state.blocks;
+        }
+
+        function getSelected() {
+            var blocks = currentBlocks();
+            return state.selectedId ? blocks[state.selectedId] : null;
+        }
+
+        function selectBlock(id) {
+            state.selectedId = id;
+            renderDoc();
+            renderToolbar();
+            if (state.mode === 'learn') renderTaskPanel();
+            if (state.mode === 'boss') updateBossChecklist();
+        }
+
+        function renderDoc() {
+            var canvasId = state.mode === 'boss' ? 'bossCanvas' : 'docCanvas';
+            var canvas = $(canvasId);
+            var blocks = currentBlocks();
+            canvas.innerHTML = '';
+            Object.keys(blocks).forEach(function (key) {
+                var b = blocks[key];
+                var div = document.createElement('div');
+                div.className = 'text-block' + (state.selectedId === b.id ? ' selected' : '');
+                div.setAttribute('data-id', b.id);
+                var tag = document.createElement('span');
+                tag.className = 'block-tag';
+                tag.textContent = b.tag;
+                var span = document.createElement('span');
+                span.textContent = b.text;
+                applyStyleToEl(span, b.style);
+                // keep tag readable
+                div.appendChild(tag);
+                div.appendChild(span);
+                // also apply align on container
+                div.style.textAlign = b.style.align || 'left';
+                div.onclick = function () { selectBlock(b.id); };
+                canvas.appendChild(div);
+            });
+        }
+
+        function stepMeta(step) {
+            var map = {
+                size: '字級',
+                color: '顏色',
+                styleBIU: '粗斜底線',
+                font: '字樣',
+                align: '對齊',
+                boss: '海報'
+            };
+            return map[step] || step;
+        }
+
+        function renderStepChips() {
+            var box = $('stepChips');
+            box.innerHTML = '';
+            state.steps.forEach(function (s, i) {
+                var chip = document.createElement('span');
+                chip.className = 'step-chip';
+                if (i < state.stepIndex) chip.classList.add('done');
+                else if (i === state.stepIndex) chip.classList.add('now');
+                chip.textContent = (i + 1) + '. ' + stepMeta(s);
+                box.appendChild(chip);
+            });
+        }
+
+        function currentStep() {
+            return state.steps[state.stepIndex];
+        }
+
+        function toolEnabled(kind) {
+            var step = currentStep();
+            if (state.mode === 'boss') {
+                var cfg = tierConfigs[state.tier];
+                if (kind === 'size') return true;
+                if (kind === 'color') return cfg.needColor;
+                if (kind === 'biu') return true;
+                if (kind === 'font') return cfg.needFont;
+                if (kind === 'align') return cfg.needAlign;
+                return false;
+            }
+            if (step === 'size') return kind === 'size';
+            if (step === 'color') return kind === 'color';
+            if (step === 'styleBIU') return kind === 'biu';
+            if (step === 'font') return kind === 'font';
+            if (step === 'align') return kind === 'align';
+            return false;
+        }
+
+        function renderToolbar() {
+            var bar = $(state.mode === 'boss' ? 'bossToolbar' : 'toolbar');
+            var sel = getSelected();
+            var st = sel ? sel.style : defaultBlockStyle();
+            var cfg = tierConfigs[state.tier];
+            var html = '';
+
+            // size
+            html += '<div class="tb-group"><span class="tb-label">字級</span>';
+            ['small', 'medium', 'large', 'xlarge'].forEach(function (k) {
+                var en = toolEnabled('size');
+                html += '<button type="button" class="tb-btn' + (st.size === k ? ' on' : '') + (en && currentStep() === 'size' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="size" data-val="' + k + '"' + (en ? '' : ' disabled') + '>' + SIZE_MAP[k].label + '</button>';
+            });
+            html += '</div>';
+
+            // color
+            if (cfg.needColor || state.mode === 'learn') {
+                html += '<div class="tb-group"><span class="tb-label">顏色</span>';
+                COLORS.forEach(function (c) {
+                    var en = toolEnabled('color');
+                    var show = cfg.needColor || (state.mode === 'learn' && currentStep() === 'color');
+                    if (!show && state.mode === 'learn' && currentStep() !== 'color') {
+                        // hide on 初 during learn non-color
+                        if (!cfg.needColor) return;
+                    }
+                    if (!cfg.needColor && state.mode === 'boss') return;
+                    if (!cfg.needColor && state.mode === 'learn' && currentStep() !== 'color') return;
+                    html += '<button type="button" class="color-swatch' + (st.color === c.id ? ' on' : '') + (en && currentStep() === 'color' && state.mode === 'learn' ? ' pulse-hint' : '') + '" style="background:' + c.value + '" title="' + c.label + '" data-act="color" data-val="' + c.id + '"' + (en ? '' : ' disabled') + '></button>';
+                });
+                html += '</div>';
+            }
+
+            // BIU
+            html += '<div class="tb-group"><span class="tb-label">樣式</span>';
+            [
+                { k: 'bold', t: 'B', title: '粗體' },
+                { k: 'italic', t: 'I', title: '斜體' },
+                { k: 'underline', t: 'U', title: '底線' }
+            ].forEach(function (x) {
+                var en = toolEnabled('biu');
+                html += '<button type="button" class="tb-btn' + (st[x.k] ? ' on' : '') + (en && currentStep() === 'styleBIU' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="' + x.k + '" title="' + x.title + '"' + (en ? '' : ' disabled') + '><b style="' + (x.k === 'italic' ? 'font-style:italic' : '') + (x.k === 'underline' ? 'text-decoration:underline' : '') + '">' + x.t + '</b></button>';
+            });
+            html += '</div>';
+
+            // font
+            if (cfg.needFont || (state.mode === 'learn' && currentStep() === 'font')) {
+                if (cfg.needFont || currentStep() === 'font') {
+                    html += '<div class="tb-group"><span class="tb-label">字樣</span>';
+                    FONTS.forEach(function (f) {
+                        var en = toolEnabled('font');
+                        html += '<button type="button" class="tb-btn' + (st.font === f.id ? ' on' : '') + (en && currentStep() === 'font' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="font" data-val="' + f.id + '"' + (en ? '' : ' disabled') + ' style="font-family:' + f.family + '">' + f.label + '</button>';
+                    });
+                    html += '</div>';
+                }
+            }
+
+            // align
+            if (cfg.needAlign || (state.mode === 'learn' && currentStep() === 'align')) {
+                if (cfg.needAlign || currentStep() === 'align') {
+                    html += '<div class="tb-group"><span class="tb-label">對齊</span>';
+                    ALIGN.forEach(function (a) {
+                        var en = toolEnabled('align');
+                        html += '<button type="button" class="tb-btn' + (st.align === a.id ? ' on' : '') + (en && currentStep() === 'align' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="align" data-val="' + a.id + '"' + (en ? '' : ' disabled') + '>' + a.label + '</button>';
+                    });
+                    html += '</div>';
+                }
+            }
+
+            bar.innerHTML = html;
+            bar.querySelectorAll('[data-act]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    onToolClick(btn.getAttribute('data-act'), btn.getAttribute('data-val'));
+                });
+            });
+        }
+
+        function onToolClick(act, val) {
+            var sel = getSelected();
+            if (!sel) {
+                feedback(state.mode === 'boss' ? 'bossFeedback' : 'learnFeedback', false, '請先點選一段文字！');
+                state.mistakes++;
+                updateStars();
+                return;
+            }
+
+            if (state.mode === 'learn') {
+                var step = currentStep();
+                if (step === 'size' && act === 'size') {
+                    // free apply then confirm via task choices preferred; still allow toolbar
+                    sel.style.size = val;
+                    renderDoc();
+                    renderToolbar();
+                    return;
+                }
+                if (step === 'color' && act === 'color') {
+                    sel.style.color = val;
+                    renderDoc();
+                    renderToolbar();
+                    return;
+                }
+                if (step === 'styleBIU' && (act === 'bold' || act === 'italic' || act === 'underline')) {
+                    sel.style[act] = !sel.style[act];
+                    renderDoc();
+                    renderToolbar();
+                    renderTaskPanel();
+                    return;
+                }
+                if (step === 'font' && act === 'font') {
+                    sel.style.font = val;
+                    renderDoc();
+                    renderToolbar();
+                    return;
+                }
+                if (step === 'align' && act === 'align') {
+                    sel.style.align = val;
+                    renderDoc();
+                    renderToolbar();
+                    return;
+                }
+                // wrong tool for step
+                feedback('learnFeedback', false, '現在請用任務區的正確步驟。');
+                state.mistakes++;
+                updateStars();
+                return;
+            }
+
+            // boss free form within tier tools
+            if (act === 'size') sel.style.size = val;
+            else if (act === 'color') sel.style.color = val;
+            else if (act === 'font') sel.style.font = val;
+            else if (act === 'align') sel.style.align = val;
+            else if (act === 'bold' || act === 'italic' || act === 'underline') sel.style[act] = !sel.style[act];
+            else return;
+            renderDoc();
+            renderToolbar();
+            updateBossChecklist();
+            clearFeedback('bossFeedback');
+        }
+
+        function shuffle(arr) {
+            var a = arr.slice();
+            for (var i = a.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var t = a[i]; a[i] = a[j]; a[j] = t;
+            }
+            return a;
+        }
+
+        function renderTaskPanel() {
+            var panel = $('taskPanel');
+            var step = currentStep();
+            var sel = getSelected();
+            state.taskDone = false;
+
+            if (step === 'size') {
+                $('learnInstruction').textContent = '任務 1：點選「標題」，把文字改成「大」';
+                var opts = shuffle([
+                    { id: 'large', label: '大', ok: true },
+                    { id: 'small', label: '小', ok: false },
+                    { id: 'medium', label: '中', ok: false },
+                    { id: 'xlarge', label: '特大', ok: false }
+                ]);
+                panel.innerHTML = '<h4>1. 先點畫布「標題」　2. 選擇正確字級</h4><div class="choice-grid" id="taskChoices"></div>';
+                fillChoices(opts, function (opt) {
+                    if (!sel || sel.id !== 'title') {
+                        feedback('learnFeedback', false, '請先點選「標題」文字！');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '不是這個字級，請選「大」。');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    sel.style.size = 'large';
+                    renderDoc();
+                    renderToolbar();
+                    feedback('learnFeedback', true, '做得好！標題已改成大字。');
+                    advanceAfter(700);
+                });
+                return;
+            }
+
+            if (step === 'color') {
+                $('learnInstruction').textContent = '任務 2：點選「標題」，把文字改成紅色';
+                var cops = shuffle([
+                    { id: 'red', label: '紅色', ok: true },
+                    { id: 'black', label: '黑色', ok: false },
+                    { id: 'green', label: '綠色', ok: false },
+                    { id: 'gold', label: '金色', ok: false }
+                ]);
+                panel.innerHTML = '<h4>選擇文字顏色（palette）</h4><div class="choice-grid" id="taskChoices"></div>';
+                fillChoices(cops, function (opt) {
+                    if (!sel || sel.id !== 'title') {
+                        feedback('learnFeedback', false, '請先點選「標題」文字！');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '顏色不對，請選紅色。');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    sel.style.color = 'red';
+                    renderDoc();
+                    renderToolbar();
+                    feedback('learnFeedback', true, '很好！標題變成紅色。');
+                    advanceAfter(700);
+                });
+                return;
+            }
+
+            if (step === 'styleBIU') {
+                // require bold + underline on title (italic optional demo via toolbar too)
+                state.styleTargets = { bold: false, italic: false, underline: false };
+                $('learnInstruction').textContent = '任務：為「標題」設定粗體、斜體、底線（三個都要開）';
+                panel.innerHTML = '<h4>點下面掣，為已選文字開關格式</h4><div class="choice-grid cols-3" id="taskChoices"></div><div class="checklist" id="biuCheck" style="margin-top:0.5rem;"></div><div class="action-row"><button class="btn-action ok" id="btnBiuNext" type="button" disabled>✅ 完成粗斜底線</button></div>';
+                var biuOpts = [
+                    { id: 'bold', label: '粗體 B' },
+                    { id: 'italic', label: '斜體 I' },
+                    { id: 'underline', label: '底線 U' }
+                ];
+                var box = $('taskChoices');
+                biuOpts.forEach(function (o, idx) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'choice-btn';
+                    btn.innerHTML = '<span class="choice-letter">' + LETTERS[idx] + '</span><span>' + o.label + '</span>';
+                    btn.onclick = function () {
+                        var s = getSelected();
+                        if (!s || s.id !== 'title') {
+                            feedback('learnFeedback', false, '請先點選「標題」！');
+                            state.mistakes++;
+                            updateStars();
+                            return;
+                        }
+                        s.style[o.id] = !s.style[o.id];
+                        renderDoc();
+                        renderToolbar();
+                        updateBiuCheck();
+                        clearFeedback('learnFeedback');
+                    };
+                    box.appendChild(btn);
+                });
+                $('btnBiuNext').onclick = function () {
+                    var s = getSelected() || state.blocks.title;
+                    if (!(s.style.bold && s.style.italic && s.style.underline)) {
+                        feedback('learnFeedback', false, '粗體、斜體、底線都要打開！');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    feedback('learnFeedback', true, '完成！已設定粗體、斜體、底線。');
+                    advanceAfter(700);
+                };
+                updateBiuCheck();
+                return;
+            }
+
+            if (step === 'font') {
+                $('learnInstruction').textContent = '任務：把「標題」字樣改成楷體';
+                var fops = shuffle([
+                    { id: 'serif', label: '楷體', ok: true },
+                    { id: 'sans', label: '黑體', ok: false },
+                    { id: 'round', label: '圓體', ok: false }
+                ]);
+                // pad to 4 with distractor
+                fops.push({ id: 'sans2', label: '預設', ok: false, mapTo: 'sans' });
+                panel.innerHTML = '<h4>選擇文字樣式</h4><div class="choice-grid" id="taskChoices"></div>';
+                fillChoices(fops.slice(0, 4), function (opt) {
+                    if (!sel || sel.id !== 'title') {
+                        feedback('learnFeedback', false, '請先點選「標題」！');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '請選「楷體」。');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    sel.style.font = 'serif';
+                    renderDoc();
+                    renderToolbar();
+                    feedback('learnFeedback', true, '完成！標題已用楷體。');
+                    advanceAfter(700);
+                });
+                return;
+            }
+
+            if (step === 'align') {
+                $('learnInstruction').textContent = '任務：把「標題」設定為置中';
+                var aops = shuffle([
+                    { id: 'center', label: '置中', ok: true },
+                    { id: 'left', label: '向左對齊', ok: false },
+                    { id: 'right', label: '向右對齊', ok: false },
+                    { id: 'left2', label: '左邊', ok: false, mapTo: 'left' }
+                ]);
+                panel.innerHTML = '<h4>選擇對齊方式</h4><div class="choice-grid" id="taskChoices"></div>';
+                fillChoices(aops, function (opt) {
+                    if (!sel || sel.id !== 'title') {
+                        feedback('learnFeedback', false, '請先點選「標題」！');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    if (!opt.ok) {
+                        feedback('learnFeedback', false, '請選「置中」。');
+                        state.mistakes++;
+                        updateStars();
+                        return;
+                    }
+                    sel.style.align = 'center';
+                    renderDoc();
+                    renderToolbar();
+                    feedback('learnFeedback', true, '完成！標題已置中。');
+                    advanceAfter(700);
+                });
+            }
+        }
+
+        function updateBiuCheck() {
+            var s = state.blocks.title.style;
+            var box = $('biuCheck');
+            if (!box) return;
+            box.innerHTML = '';
+            [
+                { k: 'bold', t: '粗體' },
+                { k: 'italic', t: '斜體' },
+                { k: 'underline', t: '底線' }
+            ].forEach(function (x) {
+                var sp = document.createElement('span');
+                sp.className = 'check-item' + (s[x.k] ? ' ok' : '');
+                sp.textContent = (s[x.k] ? '✓ ' : '○ ') + x.t;
+                box.appendChild(sp);
+            });
+            var btn = $('btnBiuNext');
+            if (btn) btn.disabled = !(s.bold && s.italic && s.underline);
+        }
+
+        function fillChoices(opts, onPick) {
+            var box = $('taskChoices');
+            box.innerHTML = '';
+            opts.forEach(function (opt, idx) {
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'choice-btn' + (opt.ok ? ' pulse-hint' : '');
+                btn.innerHTML = '<span class="choice-letter">' + LETTERS[idx % 4] + '</span><span>' + opt.label + '</span>';
+                btn.onclick = function () {
+                    box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+                    btn.classList.add('selected');
+                    onPick(opt);
+                };
+                box.appendChild(btn);
+            });
+        }
+
+        function advanceAfter(ms) {
+            if (state.taskDone) return;
+            state.taskDone = true;
+            setTimeout(function () {
+                state.stepIndex++;
+                var step = currentStep();
+                if (step === 'boss' || !step) {
+                    startBoss();
+                    return;
+                }
+                clearFeedback('learnFeedback');
+                state.selectedId = 'title';
+                renderStepChips();
+                renderDoc();
+                renderToolbar();
+                renderTaskPanel();
+            }, ms || 600);
+        }
+
+        function startBoss() {
+            state.mode = 'boss';
+            state.bossBlocks = makeBossBlocks();
+            // carry some learn styles as starting point lightly
+            state.selectedId = 'title';
+            showPanel('bossPanel');
+            $('bossInstruction').textContent = 'Boss：製作農曆新年海報（按清單完成格式）';
+            clearFeedback('bossFeedback');
+            renderDoc();
+            renderToolbar();
+            updateBossChecklist();
+        }
+
+        function bossStats() {
+            var blocks = state.bossBlocks;
+            var keys = Object.keys(blocks);
+            var hasLarge = keys.some(function (k) {
+                return blocks[k].style.size === 'large' || blocks[k].style.size === 'xlarge';
+            });
+            var hasBiu = keys.some(function (k) {
+                var s = blocks[k].style;
+                return s.bold || s.italic || s.underline;
+            });
+            var hasColor = keys.some(function (k) {
+                return blocks[k].style.color && blocks[k].style.color !== 'black';
+            });
+            var hasFont = keys.some(function (k) {
+                return blocks[k].style.font && blocks[k].style.font !== 'sans';
+            });
+            var hasAlign = keys.some(function (k) {
+                return blocks[k].style.align && blocks[k].style.align !== 'left';
+            });
+            return { hasLarge: hasLarge, hasBiu: hasBiu, hasColor: hasColor, hasFont: hasFont, hasAlign: hasAlign };
+        }
+
+        function updateBossChecklist() {
+            var need = tierConfigs[state.tier].bossNeed;
+            var st = bossStats();
+            var items = [];
+            if (need.size) items.push({ ok: st.hasLarge, t: '有大字標題' });
+            if (need.biu) items.push({ ok: st.hasBiu, t: '有粗／斜／底線' });
+            if (need.color) items.push({ ok: st.hasColor, t: '有改顏色' });
+            if (need.font) items.push({ ok: st.hasFont, t: '有改字樣' });
+            if (need.align) items.push({ ok: st.hasAlign, t: '有改對齊' });
+
+            var box = $('bossChecklist');
+            box.innerHTML = '';
+            var all = true;
+            items.forEach(function (it) {
+                if (!it.ok) all = false;
+                var sp = document.createElement('span');
+                sp.className = 'check-item' + (it.ok ? ' ok' : '');
+                sp.textContent = (it.ok ? '✓ ' : '○ ') + it.t;
+                box.appendChild(sp);
+            });
+            $('btnBossDone').disabled = !all;
+            if (all) {
+                feedback('bossFeedback', true, '海報條件已齊！可以去展示。');
+                $('btnBossDone').classList.add('pulse-hint');
+            } else {
+                $('btnBossDone').classList.remove('pulse-hint');
+            }
+        }
+
+        window.finishBoss = function () {
+            updateBossChecklist();
+            if ($('btnBossDone').disabled) {
+                feedback('bossFeedback', false, '請先完成海報條件。');
+                state.mistakes++;
+                updateStars();
+                return;
+            }
+            goToShowcase();
+        };
+
+        function goToShowcase() {
+            state.mode = 'boss';
+            showPanel('showcasePanel');
+            $('showcaseTierText').textContent = '組別：' + tierConfigs[state.tier].name + '　錯誤：' + state.mistakes + ' 次';
+            var poster = $('showcasePoster');
+            poster.innerHTML = '';
+            Object.keys(state.bossBlocks).forEach(function (key) {
+                var b = state.bossBlocks[key];
+                var p = document.createElement('div');
+                p.textContent = b.text;
+                applyStyleToEl(p, b.style);
+                p.style.margin = '0.25rem 0';
+                poster.appendChild(p);
+            });
+        }
+
+        window.goToCert = function () {
+            var name = ($('studentName').value || '').trim() || '同學';
+            var m = state.mistakes;
+            var medal, title;
+            if (m === 0) { medal = '🥇'; title = '金獎證書'; }
+            else if (m <= 2) { medal = '🥈'; title = '銀獎證書'; }
+            else { medal = '🥉'; title = '銅獎證書'; }
+            $('endMedal').textContent = medal;
+            $('endTitle').textContent = title;
+            $('endName').textContent = name;
+            $('endDetail').textContent = tierConfigs[state.tier].name + ' · 已掌握文書格式（大細／顏色／樣式等）';
+            showPanel('victoryPanel');
+        };
+
+        window.printCert = function () {
+            var root = $('cert-print-root');
+            var name = ($('endName').textContent || '同學');
+            root.innerHTML =
+                '<img src="assets/puichi-logo.png" alt="logo">' +
+                '<div class="medal">' + $('endMedal').textContent + '</div>' +
+                '<div class="title">' + $('endTitle').textContent + '</div>' +
+                '<div class="meta">' + name + '</div>' +
+                '<div class="meta">' + $('endDetail').textContent + '</div>' +
+                '<div class="meta">文書格式教學 · 將軍澳培智學校電腦科</div>' +
+                '<div class="meta">©2026 程棨彥老師</div>';
+            window.print();
+        };
+
+        window.selectTier = function (tier) {
+            state.tier = tier;
+            state.mistakes = 0;
+            state.stepIndex = 0;
+            state.steps = tierConfigs[tier].steps.slice();
+            state.blocks = makeLearnBlocks();
+            state.bossBlocks = makeBossBlocks();
+            state.selectedId = 'title';
+            state.mode = 'learn';
+            state.taskDone = false;
+            $('statusBar').style.display = 'flex';
+            $('tierDisplay').textContent = '難度：' + tierConfigs[tier].name;
+            updateStars();
+            showPanel('learnPanel');
+            clearFeedback('learnFeedback');
+            renderStepChips();
+            renderDoc();
+            renderToolbar();
+            renderTaskPanel();
+        };
+
+        window.resetToHome = function () {
+            state.mistakes = 0;
+            state.stepIndex = 0;
+            state.selectedId = null;
+            state.mode = 'learn';
+            $('statusBar').style.display = 'none';
+            $('studentName').value = '';
+            clearFeedback('learnFeedback');
+            clearFeedback('bossFeedback');
+            showPanel('tierSelectCard');
+        };
+
+        // boot
+        showPanel('tierSelectCard');
+    })();
+    </script>
+</body>
+</html>
