@@ -36,6 +36,7 @@
             width: 100%;
             height: 100%;
             height: 100dvh;
+            max-height: 100dvh;
             overflow: hidden;
             background-color: var(--bg-main);
             color: var(--text-main);
@@ -71,13 +72,12 @@
             width: 100%;
             max-width: 1100px;
             margin: 0 auto;
-            flex: 1 1 auto;
+            flex: 1 1 0;
             min-height: 0;
-            height: auto;
-            max-height: none;
+            height: 0; /* flex child fill remaining under header/footer */
             display: flex;
             flex-direction: column;
-            padding: 0.35rem 0.5rem;
+            padding: 0.3rem 0.45rem;
             overflow: hidden;
         }
 
@@ -741,7 +741,7 @@
         </div>
     </div>
 
-    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.1-noscroll</footer>
+    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.1b-noscroll</footer>
     <div id="cert-print-root" aria-hidden="true"></div>
 
     <script>
@@ -1020,66 +1020,61 @@
             var st = sel ? sel.style : defaultBlockStyle();
             var cfg = tierConfigs[state.tier];
             var html = '';
+            var step = state.mode === 'learn' ? currentStep() : null;
+            // learn: only current-step tools (save height). boss: tier tools.
+            var showSize = state.mode === 'boss' || step === 'size';
+            var showColor = (state.mode === 'boss' && cfg.needColor) || step === 'color';
+            var showBiu = state.mode === 'boss' || step === 'styleBIU';
+            var showFont = (state.mode === 'boss' && cfg.needFont) || step === 'font';
+            var showAlign = (state.mode === 'boss' && cfg.needAlign) || step === 'align';
 
-            // size
-            html += '<div class="tb-group"><span class="tb-label">字級</span>';
-            ['small', 'medium', 'large', 'xlarge'].forEach(function (k) {
-                var en = toolEnabled('size');
-                html += '<button type="button" class="tb-btn' + (st.size === k ? ' on' : '') + (en && currentStep() === 'size' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="size" data-val="' + k + '"' + (en ? '' : ' disabled') + '>' + SIZE_MAP[k].label + '</button>';
-            });
-            html += '</div>';
-
-            // color
-            if (cfg.needColor || state.mode === 'learn') {
-                html += '<div class="tb-group"><span class="tb-label">顏色</span>';
-                COLORS.forEach(function (c) {
-                    var en = toolEnabled('color');
-                    var show = cfg.needColor || (state.mode === 'learn' && currentStep() === 'color');
-                    if (!show && state.mode === 'learn' && currentStep() !== 'color') {
-                        // hide on 初 during learn non-color
-                        if (!cfg.needColor) return;
-                    }
-                    if (!cfg.needColor && state.mode === 'boss') return;
-                    if (!cfg.needColor && state.mode === 'learn' && currentStep() !== 'color') return;
-                    html += '<button type="button" class="color-swatch' + (st.color === c.id ? ' on' : '') + (en && currentStep() === 'color' && state.mode === 'learn' ? ' pulse-hint' : '') + '" style="background:' + c.value + '" title="' + c.label + '" data-act="color" data-val="' + c.id + '"' + (en ? '' : ' disabled') + '></button>';
+            if (showSize) {
+                html += '<div class="tb-group"><span class="tb-label">字級</span>';
+                ['small', 'medium', 'large', 'xlarge'].forEach(function (k) {
+                    var en = toolEnabled('size');
+                    html += '<button type="button" class="tb-btn' + (st.size === k ? ' on' : '') + (en && step === 'size' ? ' pulse-hint' : '') + '" data-act="size" data-val="' + k + '"' + (en ? '' : ' disabled') + '>' + SIZE_MAP[k].label + '</button>';
                 });
                 html += '</div>';
             }
 
-            // BIU
-            html += '<div class="tb-group"><span class="tb-label">樣式</span>';
-            [
-                { k: 'bold', t: 'B', title: '粗體' },
-                { k: 'italic', t: 'I', title: '斜體' },
-                { k: 'underline', t: 'U', title: '底線' }
-            ].forEach(function (x) {
-                var en = toolEnabled('biu');
-                html += '<button type="button" class="tb-btn' + (st[x.k] ? ' on' : '') + (en && currentStep() === 'styleBIU' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="' + x.k + '" title="' + x.title + '"' + (en ? '' : ' disabled') + '><b style="' + (x.k === 'italic' ? 'font-style:italic' : '') + (x.k === 'underline' ? 'text-decoration:underline' : '') + '">' + x.t + '</b></button>';
-            });
-            html += '</div>';
-
-            // font
-            if (cfg.needFont || (state.mode === 'learn' && currentStep() === 'font')) {
-                if (cfg.needFont || currentStep() === 'font') {
-                    html += '<div class="tb-group"><span class="tb-label">字樣</span>';
-                    FONTS.forEach(function (f) {
-                        var en = toolEnabled('font');
-                        html += '<button type="button" class="tb-btn' + (st.font === f.id ? ' on' : '') + (en && currentStep() === 'font' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="font" data-val="' + f.id + '"' + (en ? '' : ' disabled') + ' style="font-family:' + f.family + '">' + f.label + '</button>';
-                    });
-                    html += '</div>';
-                }
+            if (showColor) {
+                html += '<div class="tb-group"><span class="tb-label">顏色</span>';
+                COLORS.forEach(function (c) {
+                    var en = toolEnabled('color');
+                    html += '<button type="button" class="color-swatch' + (st.color === c.id ? ' on' : '') + (en && step === 'color' ? ' pulse-hint' : '') + '" style="background:' + c.value + '" title="' + c.label + '" data-act="color" data-val="' + c.id + '"' + (en ? '' : ' disabled') + '></button>';
+                });
+                html += '</div>';
             }
 
-            // align
-            if (cfg.needAlign || (state.mode === 'learn' && currentStep() === 'align')) {
-                if (cfg.needAlign || currentStep() === 'align') {
-                    html += '<div class="tb-group"><span class="tb-label">對齊</span>';
-                    ALIGN.forEach(function (a) {
-                        var en = toolEnabled('align');
-                        html += '<button type="button" class="tb-btn' + (st.align === a.id ? ' on' : '') + (en && currentStep() === 'align' && state.mode === 'learn' ? ' pulse-hint' : '') + '" data-act="align" data-val="' + a.id + '"' + (en ? '' : ' disabled') + '>' + a.label + '</button>';
-                    });
-                    html += '</div>';
-                }
+            if (showBiu) {
+                html += '<div class="tb-group"><span class="tb-label">樣式</span>';
+                [
+                    { k: 'bold', t: 'B', title: '粗體' },
+                    { k: 'italic', t: 'I', title: '斜體' },
+                    { k: 'underline', t: 'U', title: '底線' }
+                ].forEach(function (x) {
+                    var en = toolEnabled('biu');
+                    html += '<button type="button" class="tb-btn' + (st[x.k] ? ' on' : '') + (en && step === 'styleBIU' ? ' pulse-hint' : '') + '" data-act="' + x.k + '" title="' + x.title + '"' + (en ? '' : ' disabled') + '><b style="' + (x.k === 'italic' ? 'font-style:italic' : '') + (x.k === 'underline' ? 'text-decoration:underline' : '') + '">' + x.t + '</b></button>';
+                });
+                html += '</div>';
+            }
+
+            if (showFont) {
+                html += '<div class="tb-group"><span class="tb-label">字樣</span>';
+                FONTS.forEach(function (f) {
+                    var en = toolEnabled('font');
+                    html += '<button type="button" class="tb-btn' + (st.font === f.id ? ' on' : '') + (en && step === 'font' ? ' pulse-hint' : '') + '" data-act="font" data-val="' + f.id + '"' + (en ? '' : ' disabled') + ' style="font-family:' + f.family + '">' + f.label + '</button>';
+                });
+                html += '</div>';
+            }
+
+            if (showAlign) {
+                html += '<div class="tb-group"><span class="tb-label">對齊</span>';
+                ALIGN.forEach(function (a) {
+                    var en = toolEnabled('align');
+                    html += '<button type="button" class="tb-btn' + (st.align === a.id ? ' on' : '') + (en && step === 'align' ? ' pulse-hint' : '') + '" data-act="align" data-val="' + a.id + '"' + (en ? '' : ' disabled') + '>' + a.label + '</button>';
+                });
+                html += '</div>';
             }
 
             bar.innerHTML = html;
