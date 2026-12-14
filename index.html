@@ -545,6 +545,29 @@
             overflow: hidden;
         }
 
+
+        .mute-btn {
+            position: absolute;
+            right: 0.55rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.55);
+            background: #16a34a;
+            color: #fff;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+        .mute-btn.off { background: #64748b; }
+        header { position: relative; }
+
         footer {
             height: var(--footer-h);
             width: 100%;
@@ -633,6 +656,7 @@
             <h1>將軍澳培智學校 · 電腦科互動學習</h1>
             <h2>文書格式教學遊戲</h2>
         </div>
+        <button type="button" class="mute-btn" id="muteBtn" onclick="toggleSound()" title="廣東話朗讀開關" aria-label="廣東話朗讀開關">🔊</button>
     </header>
 
     <div class="main-container">
@@ -747,12 +771,74 @@
         </div>
     </div>
 
-    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.2-logo-cdn</footer>
+    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.3-tts-yue</footer>
     <div id="cert-print-root" aria-hidden="true"></div>
 
     <script>
     (function () {
         'use strict';
+
+        /* ── TTS-YUE-LOCK：廣東話；預設自動讀一次；可 toggle ── */
+        var soundOn = true;
+        var yueVoice = null;
+        function isYueVoice(v) {
+            if (!v) return false;
+            var s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
+            if (/yue\b|zh[-_]?yue|cantonese|zh[-_]hk|hong\s*kong|sinji|善怡/.test(s)) return true;
+            if (/google\s*粤|google.*\bhk\b|microsoft.*(hiuman|juujai|wanlung)|yue-hk/.test(s)) return true;
+            return false;
+        }
+        function detectYueVoice() {
+            if (!window.speechSynthesis) return;
+            var list = window.speechSynthesis.getVoices() || [];
+            var yue = list.filter(isYueVoice);
+            if (!yue.length) { yueVoice = null; return; }
+            yue.sort(function (a, b) {
+                function rank(v) {
+                    var s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
+                    var r = 10;
+                    if (/sinji|善怡/.test(s)) r += 6;
+                    if (/zh[-_]hk/.test(s)) r += 4;
+                    if (/yue|cantonese/.test(s)) r += 3;
+                    if (v.localService) r += 2;
+                    return r;
+                }
+                return rank(b) - rank(a);
+            });
+            yueVoice = yue[0];
+        }
+        if (window.speechSynthesis) {
+            detectYueVoice();
+            window.speechSynthesis.onvoiceschanged = detectYueVoice;
+        }
+        function speak(text) {
+            if (!soundOn || !text || !window.speechSynthesis) return;
+            try { window.speechSynthesis.resume(); } catch (e) {}
+            window.speechSynthesis.cancel();
+            var u = new SpeechSynthesisUtterance(String(text));
+            u.lang = 'zh-HK';
+            u.rate = 0.9;
+            u.pitch = 1.0;
+            if (!yueVoice) detectYueVoice();
+            if (yueVoice) u.voice = yueVoice;
+            window.speechSynthesis.speak(u);
+        }
+        function speakLater(text, ms) {
+            setTimeout(function () { speak(text); }, ms || 350);
+        }
+        function stopSpeak() {
+            if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        window.toggleSound = function () {
+            soundOn = !soundOn;
+            var btn = document.getElementById('muteBtn');
+            if (btn) {
+                btn.textContent = soundOn ? '🔊' : '🔇';
+                btn.classList.toggle('off', !soundOn);
+            }
+            if (!soundOn) stopSpeak();
+            else speak('廣東話朗讀已開');
+        };
 
         document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         document.addEventListener('selectstart', function (e) {
@@ -850,6 +936,8 @@
             var el = $(elId);
             el.className = 'feedback-banner ' + (ok ? 'success' : 'error');
             el.textContent = msg;
+            // delay so choice letter TTS finishes first
+            if (msg) speakLater(msg, 650);
         }
 
         function clearFeedback(elId) {
@@ -1186,7 +1274,7 @@
                         return;
                     }
                     if (!opt.ok) {
-                        feedback('learnFeedback', false, '不是這個字級，請選「大」。');
+                        feedback('learnFeedback', false, '唔係呢個字級，請選「大」。');
                         state.mistakes++;
                         updateStars();
                         return;
@@ -1197,6 +1285,7 @@
                     feedback('learnFeedback', true, '做得好！標題已改成大字。');
                     advanceAfter(700);
                 });
+                readQuestionAndAnswersOnce('任務：點選標題，把文字改成大。選項有', opts.map(function (o) { return o.label; }));
                 return;
             }
 
@@ -1217,7 +1306,7 @@
                         return;
                     }
                     if (!opt.ok) {
-                        feedback('learnFeedback', false, '顏色不對，請選紅色。');
+                        feedback('learnFeedback', false, '顏色唔啱，請選紅色。');
                         state.mistakes++;
                         updateStars();
                         return;
@@ -1225,9 +1314,10 @@
                     sel.style.color = 'red';
                     renderDoc();
                     renderToolbar();
-                    feedback('learnFeedback', true, '很好！標題變成紅色。');
+                    feedback('learnFeedback', true, '好嘢！標題變成紅色。');
                     advanceAfter(700);
                 });
+                readQuestionAndAnswersOnce('任務：點選標題，把文字改成紅色。選項有', cops.map(function (o) { return o.label; }));
                 return;
             }
 
@@ -1274,7 +1364,16 @@
                     feedback('learnFeedback', true, '完成！已設定粗體、斜體、底線。');
                     advanceAfter(700);
                 };
+                // BIU choice buttons speak label
+                box.querySelectorAll('.choice-btn').forEach(function (btn, idx) {
+                    var old = btn.onclick;
+                    btn.addEventListener('click', function () {
+                        var labs = ['粗體', '斜體', '底線'];
+                        speak(LETTERS[idx] + '，' + labs[idx]);
+                    });
+                });
                 updateBiuCheck();
+                readQuestionAndAnswersOnce('任務：為標題設定粗體、斜體、底線，三個都要開。選項有', ['粗體', '斜體', '底線']);
                 return;
             }
 
@@ -1288,7 +1387,8 @@
                 // pad to 4 with distractor
                 fops.push({ id: 'sans2', label: '預設', ok: false, mapTo: 'sans' });
                 panel.innerHTML = '<h4>選擇文字樣式</h4><div class="choice-grid" id="taskChoices"></div>';
-                fillChoices(fops.slice(0, 4), function (opt) {
+                var fontOpts = fops.slice(0, 4);
+                fillChoices(fontOpts, function (opt) {
                     if (!sel || sel.id !== 'title') {
                         feedback('learnFeedback', false, '請先點選「標題」！');
                         state.mistakes++;
@@ -1307,6 +1407,7 @@
                     feedback('learnFeedback', true, '完成！標題已用楷體。');
                     advanceAfter(700);
                 });
+                readQuestionAndAnswersOnce('任務：把標題字樣改成楷體。選項有', fontOpts.map(function (o) { return o.label; }));
                 return;
             }
 
@@ -1338,6 +1439,7 @@
                     feedback('learnFeedback', true, '完成！標題已置中。');
                     advanceAfter(700);
                 });
+                readQuestionAndAnswersOnce('任務：把標題設定為置中。選項有', aops.map(function (o) { return o.label; }));
             }
         }
 
@@ -1371,10 +1473,20 @@
                 btn.onclick = function () {
                     box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
                     btn.classList.add('selected');
+                    speak(LETTERS[idx % 4] + '，' + opt.label);
                     onPick(opt);
                 };
                 box.appendChild(btn);
             });
+        }
+
+        function readQuestionAndAnswersOnce(questionText, answerLabels) {
+            if (!soundOn) return;
+            var parts = [questionText || ''];
+            (answerLabels || []).forEach(function (lab, i) {
+                parts.push(LETTERS[i % 4] + '，' + lab);
+            });
+            speakLater(parts.filter(Boolean).join('。'), 400);
         }
 
         function advanceAfter(ms) {
@@ -1407,6 +1519,7 @@
             renderDoc();
             renderToolbar();
             updateBossChecklist();
+            speakLater('而家做農曆新年海報。請按右邊清單，改好文字格式。', 400);
         }
 
         function bossStats() {
@@ -1474,6 +1587,7 @@
         function goToShowcase() {
             state.mode = 'boss';
             showPanel('showcasePanel');
+            speakLater('展示你的新年海報。可以填姓名，之後攞證書。', 300);
             $('showcaseTierText').textContent = '組別：' + tierConfigs[state.tier].name + '　錯誤：' + state.mistakes + ' 次';
             var poster = $('showcasePoster');
             poster.innerHTML = '';
@@ -1499,6 +1613,7 @@
             $('endName').textContent = name;
             $('endDetail').textContent = tierConfigs[state.tier].name + ' · 已掌握文書格式（大細／顏色／樣式等）';
             showPanel('victoryPanel');
+            speakLater(title + '。' + name + '，已掌握文書格式。', 350);
         };
 
         window.printCert = function () {
@@ -1516,6 +1631,7 @@
         };
 
         window.selectTier = function (tier) {
+            stopSpeak();
             state.tier = tier;
             state.mistakes = 0;
             state.stepIndex = 0;
@@ -1534,9 +1650,11 @@
             renderDoc();
             renderToolbar();
             renderTaskPanel();
+            speakLater(tierConfigs[tier].name + '，開始學習文書格式。', 200);
         };
 
         window.resetToHome = function () {
+            stopSpeak();
             state.mistakes = 0;
             state.stepIndex = 0;
             state.selectedId = null;
@@ -1546,10 +1664,12 @@
             clearFeedback('learnFeedback');
             clearFeedback('bossFeedback');
             showPanel('tierSelectCard');
+            speakLater('請選擇學習組別。初組、中組、或者高組。', 400);
         };
 
         // boot
         showPanel('tierSelectCard');
+        speakLater('請選擇學習組別。初組、中組、或者高組。', 600);
     })();
     </script>
 </body>
