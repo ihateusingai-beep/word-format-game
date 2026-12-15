@@ -5,17 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>將軍澳培智學校 - 電腦科：文書格式教學遊戲</title>
     <style>
+        /* =====================================================================
+           色彩與全域版面設定（高對比、大觸控目標、Word 常用功能區風格）
+           ===================================================================== */
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
+            --word-blue: #2b579a;
+            --word-blue-dark: #1e3f73;
+            --ribbon-bg: #f3f2f1;
+            --ribbon-group-bg: #ffffff;
+            --ribbon-border: #d2d0ce;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
             --secondary: #059669;
             --warning: #d97706;
             --danger: #dc2626;
-            --bg-main: #f0f9ff;
+            --bg-main: #dbeafe;
             --card-bg: #ffffff;
-            --text-main: #1e293b;
-            --cny-red: #cc0000;
-            --cny-gold: #ffcc00;
+            --text-main: #0f172a;
+            --cny-gold: #eab308;
             --header-h: 52px;
             --footer-h: 28px;
         }
@@ -24,7 +31,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: "MicroSoft YaHei", "PingFang TC", "Helvetica Neue", sans-serif;
+            font-family: "Microsoft YaHei", "PingFang HK", "Noto Sans TC", "Helvetica Neue", sans-serif;
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
@@ -43,356 +50,1153 @@
             display: flex;
             flex-direction: column;
         }
+
         body {
             position: fixed;
             inset: 0;
-            width: 100%;
             overscroll-behavior: none;
         }
 
+        /* =====================================================================
+           頂部標題列與廣東話朗讀按鈕
+           ===================================================================== */
         header {
             height: var(--header-h);
             width: 100%;
-            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
-            color: white;
+            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+            color: #ffffff;
             padding: 0.25rem 0.7rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
             flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.55rem;
+            position: relative;
+            z-index: 40;
         }
+
         header .logo {
-            width: 36px; height: 36px;
+            width: 36px;
+            height: 36px;
             object-fit: contain;
             border-radius: 6px;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.18);
             flex-shrink: 0;
         }
-        header .titles { text-align: left; line-height: 1.15; }
-        header h1 { font-size: 0.72rem; opacity: 0.9; font-weight: 400; }
-        header h2 { font-size: 1.15rem; letter-spacing: 0.5px; text-shadow: 1px 1px 0 rgba(0,0,0,0.25); }
 
+        header .titles {
+            text-align: left;
+            line-height: 1.15;
+        }
+
+        header h1 {
+            font-size: 0.72rem;
+            opacity: 0.92;
+            font-weight: 500;
+        }
+
+        header h2 {
+            font-size: 1.12rem;
+            letter-spacing: 0.4px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .mute-btn {
+            position: absolute;
+            right: 0.55rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            background: #16a34a;
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            z-index: 50;
+        }
+
+        .mute-btn.off {
+            background: #64748b;
+        }
+
+        /* =====================================================================
+           主容器與卡片（注意：允許下拉選單在視窗內向下展開而不被裁切）
+           ===================================================================== */
         .main-container {
             width: 100%;
-            max-width: 1100px;
+            max-width: 1260px;
             margin: 0 auto;
             flex: 1 1 0;
             min-height: 0;
-            height: 0; /* flex child fill remaining under header/footer */
+            height: 0;
             display: flex;
             flex-direction: column;
-            padding: 0.3rem 0.45rem;
+            padding: 0.28rem 0.45rem;
             overflow: hidden;
         }
 
         .card {
             background: var(--card-bg);
             border-radius: 14px;
-            padding: 0.55rem 0.7rem;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.07);
-            border: 3px solid #e2e8f0;
+            padding: 0.5rem 0.65rem;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            border: 3px solid #cbd5e1;
             flex: 1 1 auto;
             min-height: 0;
-            height: auto;
             display: flex;
             flex-direction: column;
             position: relative;
-            overflow: hidden;
+            overflow: visible;
         }
 
+        /* 狀態列 */
         .status-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 0.4rem;
-            background: #fff;
-            padding: 0.28rem 0.55rem;
+            background: #ffffff;
+            padding: 0.24rem 0.55rem;
             border-radius: 10px;
-            margin-bottom: 0.35rem;
-            border: 2px solid #cbd5e1;
+            margin-bottom: 0.3rem;
+            border: 2px solid #94a3b8;
             flex-shrink: 0;
             flex-wrap: nowrap;
         }
-        .stars-container { font-size: 1.05rem; color: #f59e0b; white-space: nowrap; }
+
+        .stars-container {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #d97706;
+            white-space: nowrap;
+        }
+
         .current-tier-display {
             font-size: 0.9rem;
-            font-weight: bold;
-            background: #e0e7ff;
-            color: var(--primary);
+            font-weight: 900;
+            background: #dbeafe;
+            color: #1e3a8a;
             padding: 0.2rem 0.55rem;
             border-radius: 8px;
             white-space: nowrap;
         }
 
-        .tier-selection { text-align: center; justify-content: center; gap: 0.6rem; }
-        .tier-selection h3 { font-size: 1.45rem; color: var(--primary); flex-shrink: 0; }
+        /* 組別選擇畫面 */
+
+        /* Theme home + seasonal chrome */
+        .theme-selection { text-align: center; justify-content: center; gap: 0.5rem; overflow: hidden; }
+        .theme-selection h3 { font-size: 1.35rem; color: #1e3a8a; flex-shrink: 0; }
+        .theme-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; width: 100%; max-width: 720px; margin: 0 auto; flex: 1; align-content: center; min-height: 0; }
+        .btn-theme {
+            background: #fff; border: 4px solid #94a3b8; border-radius: 18px; padding: 0.85rem 0.7rem;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 0.35rem; min-height: 150px; box-shadow: 0 6px 14px rgba(15,23,42,0.08); transition: transform .12s ease, border-color .12s;
+        }
+        .btn-theme:hover, .btn-theme:focus { transform: scale(1.02); outline: none; }
+        .btn-theme.xmas { border-color: #16a34a; background: linear-gradient(165deg, #ecfdf5, #fff 55%, #fef2f2); }
+        .btn-theme.cny { border-color: #dc2626; background: linear-gradient(165deg, #fef2f2, #fff 55%, #fff7ed); }
+        .btn-theme .theme-emoji { font-size: 2.8rem; line-height: 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
+        .btn-theme .theme-title { font-size: 1.35rem; font-weight: 900; color: #0f172a; }
+        .btn-theme .theme-desc { font-size: 0.92rem; font-weight: 700; color: #475569; line-height: 1.25; }
+        .theme-note { font-size: 0.88rem; color: #64748b; font-weight: 700; }
+        .back-theme-btn { font-size: 0.85rem !important; padding: 0.35rem 0.65rem !important; min-height: 40px !important; }
+        .emoji { font-style: normal; margin-right: 0.2em; }
+        body[data-theme="xmas"] { --bg-main: #ecfdf5; --season-accent: #16a34a; --season-hot: #dc2626; }
+        body[data-theme="cny"] { --bg-main: #fef2f2; --season-accent: #dc2626; --season-hot: #eab308; }
+        body[data-theme="xmas"] header { background: linear-gradient(135deg, #14532d, #16a34a 55%, #b91c1c); }
+        body[data-theme="cny"] header { background: linear-gradient(135deg, #7f1d1d, #dc2626 55%, #eab308); }
+        body[data-theme="xmas"] .doc-canvas.poster-mode { background: linear-gradient(160deg, #f0fdf4, #fff 50%, #fef2f2); border-color: #16a34a; }
+        body[data-theme="cny"] .doc-canvas.poster-mode { background: linear-gradient(160deg, #fffdf9, #fff7ed 60%, #fef2f2); border-color: #f59e0b; }
+        .tier-selection .back-row { display:flex; justify-content:flex-start; width:100%; flex-shrink:0; }
+        @media (max-width: 700px) {
+            .theme-buttons { grid-template-columns: 1fr; }
+            .btn-theme { min-height: 110px; flex-direction: row; justify-content: flex-start; padding: 0.65rem 0.9rem; gap: 0.75rem; }
+            .btn-theme .theme-emoji { font-size: 2.2rem; }
+        }
+
+        .tier-selection {
+            text-align: center;
+            justify-content: center;
+            gap: 0.55rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tier-selection h3 {
+            font-size: 1.4rem;
+            color: #1e3a8a;
+            flex-shrink: 0;
+        }
+
         .tier-buttons {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.7rem;
+            gap: 0.65rem;
             width: 100%;
             min-height: 0;
             flex: 1;
             align-content: center;
         }
+
         .btn-tier {
-            background: white;
-            border: 4px solid var(--primary);
+            background: #ffffff;
+            border: 4px solid #2563eb;
             border-radius: 14px;
-            padding: 0.9rem 0.55rem;
+            padding: 0.85rem 0.5rem;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.35rem;
-            min-height: 110px;
+            gap: 0.3rem;
+            min-height: 106px;
             justify-content: center;
-        }
-        .btn-tier:hover, .btn-tier:active {
-            transform: translateY(-2px);
-            background: #e0e7ff;
-        }
-        .btn-tier .tier-title { font-size: 1.2rem; font-weight: bold; color: var(--primary); }
-        .btn-tier .tier-desc { font-size: 0.9rem; color: #475569; line-height: 1.3; }
-        .badge {
-            background: var(--warning);
-            color: white;
-            padding: 0.18rem 0.55rem;
-            border-radius: 16px;
-            font-size: 0.85rem;
-            font-weight: bold;
+            transition: transform 0.15s ease, background 0.15s ease;
         }
 
-        .module-panel { display: none; }
+        .btn-tier:hover, .btn-tier:active {
+            transform: translateY(-2px);
+            background: #eff6ff;
+        }
+
+        .btn-tier .tier-title {
+            font-size: 1.18rem;
+            font-weight: 900;
+            color: #1e3a8a;
+        }
+
+        .btn-tier .tier-desc {
+            font-size: 0.9rem;
+            color: #475569;
+            line-height: 1.3;
+            font-weight: 600;
+        }
+
+        .badge {
+            background: #d97706;
+            color: #ffffff;
+            padding: 0.16rem 0.55rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        .tier-note {
+            font-size: 0.95rem;
+            color: #334155;
+            font-weight: 800;
+        }
+
+        .skill-pick {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.38rem;
+            justify-content: center;
+            padding: 0.4rem;
+            background: #f8fafc;
+            border: 2px dashed #94a3b8;
+            border-radius: 12px;
+        }
+
+        .skill-pick label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            padding: 0.35rem 0.6rem;
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            min-height: 44px;
+            cursor: pointer;
+        }
+
+        .skill-pick input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .skill-pick label.on {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1e40af;
+        }
+
+        .teacher-row {
+            display: flex;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* 面板切換 */
+        .module-panel {
+            display: none;
+        }
+
         .module-panel.active {
             display: flex;
             flex-direction: column;
             min-height: 0;
-            overflow: hidden;
-            gap: 0.3rem;
+            height: 100%;
+            overflow: visible;
+            gap: 0.28rem;
         }
 
+        /* 任務提示框 */
         .instruction-box {
-            background: #eff6ff;
-            border-left: 5px solid var(--primary);
-            padding: 0.4rem 0.7rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            background: #fff7ed;
+            border-left: 8px solid #ea580c;
+            padding: 0.42rem 0.72rem;
             border-radius: 0 10px 10px 0;
-            font-size: 1rem;
-            color: #1e40af;
-            font-weight: 700;
             flex-shrink: 0;
             line-height: 1.25;
         }
 
-        .step-chips {
+        .instruction-box .hi {
+            color: #b91c1c;
+            background: #fef08a;
+            padding: 0 0.28rem;
+            border-radius: 6px;
+        }
+
+        /* 進度列 */
+        .progress-wrap {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #cbd5e1;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 2px solid #64748b;
+        }
+
+        .progress-bar > i {
+            display: block;
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #16a34a);
+            width: 0%;
+            transition: width 0.35s ease;
+        }
+
+        .progress-icons {
             display: flex;
             gap: 0.3rem;
             flex-wrap: wrap;
-            flex-shrink: 0;
         }
-        .step-chip {
+
+        .prog-step {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.22rem;
             padding: 0.18rem 0.5rem;
             border-radius: 999px;
-            font-weight: 800;
-            font-size: 0.78rem;
+            font-weight: 900;
+            font-size: 0.82rem;
             background: #e2e8f0;
-            color: #475569;
+            color: #334155;
+            border: 2px solid #94a3b8;
+            min-height: 30px;
         }
-        .step-chip.done { background: #d1fae5; color: #065f46; }
-        .step-chip.now { background: #dbeafe; color: #1d4ed8; box-shadow: 0 0 0 2px rgba(37,99,235,0.25); }
 
+        .prog-step .ico {
+            font-size: 0.92rem;
+        }
+
+        .prog-step.done {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #34d399;
+        }
+
+        .prog-step.now {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+
+        /* 按鈕樣式 */
         .btn-action {
             background: var(--primary);
-            color: white;
+            color: #ffffff;
             border: none;
-            padding: 0.55rem 1.1rem;
-            font-size: 1.05rem;
-            font-weight: bold;
+            padding: 0.52rem 1rem;
+            font-size: 1.02rem;
+            font-weight: 800;
             border-radius: 10px;
             cursor: pointer;
-            min-height: 44px;
+            min-height: 46px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 0.3rem;
         }
-        .btn-action:active, .btn-action:hover { background: var(--primary-hover); }
-        .btn-action.sec { background: #64748b; }
-        .btn-action.ok { background: #16a34a; }
-        .btn-action.gold { background: linear-gradient(135deg, #d97706, #f59e0b); }
-        .btn-action:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* ===== NO-SCROLL WORK AREA: canvas LEFT / tasks RIGHT ===== */
+        .btn-action:hover, .btn-action:active {
+            background: var(--primary-hover);
+        }
+
+        .btn-action.sec {
+            background: #64748b;
+        }
+
+        .btn-action.ok {
+            background: #16a34a;
+        }
+
+        .btn-action.gold {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* =====================================================================
+           工作區：左側 Word 視窗 + 右側答題/海報檢核區
+           （關鍵修正：.work-area 與 .sim-window 設 overflow: visible，防止下拉選單被裁切）
+           ===================================================================== */
         .work-area {
             flex: 1 1 auto;
             min-height: 0;
             display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.95fr);
+            grid-template-columns: minmax(0, 1.42fr) minmax(265px, 0.82fr);
             gap: 0.45rem;
-            overflow: hidden;
+            overflow: visible;
         }
 
         .sim-window {
             background: #ffffff;
-            border: 3px solid #475569;
+            border: 3px solid var(--word-blue);
             border-radius: 10px;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
             min-height: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
-            overflow: hidden;
+            overflow: visible;
+            position: relative;
         }
+
+        /* Word 視窗標題列 */
         .sim-titlebar {
-            background: #2563eb;
-            color: white;
-            padding: 0.28rem 0.65rem;
+            background: var(--word-blue);
+            color: #ffffff;
+            padding: 0.24rem 0.6rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-weight: bold;
-            font-size: 0.92rem;
+            font-weight: 800;
+            font-size: 0.88rem;
             flex-shrink: 0;
+            border-radius: 6px 6px 0 0;
         }
-        .sim-menu { display: none; } /* save vertical space */
 
-        .toolbar {
+        /* Word 常用分頁列 */
+        .word-tabs {
+            background: var(--word-blue-dark);
             display: flex;
-            flex-wrap: wrap;
+            align-items: flex-end;
             gap: 0.25rem;
-            padding: 0.28rem 0.4rem;
-            background: #f8fafc;
-            border-bottom: 2px solid #e2e8f0;
+            padding: 0.2rem 0.5rem 0;
             flex-shrink: 0;
-            align-items: center;
-            max-height: 84px;
-            overflow: hidden;
         }
-        .tb-group {
+
+        .word-tab {
+            padding: 0.24rem 0.8rem;
+            font-size: 0.86rem;
+            font-weight: 800;
+            border-radius: 6px 6px 0 0;
+            color: #dbeafe;
+            background: rgba(255, 255, 255, 0.12);
+            cursor: default;
+        }
+
+        .word-tab.active {
+            background: var(--ribbon-bg);
+            color: var(--word-blue);
+            border-bottom: 3px solid var(--word-blue);
+        }
+
+        .word-tab.muted {
+            opacity: 0.65;
+            font-size: 0.8rem;
+        }
+
+        /* =====================================================================
+           Microsoft Word「常用」功能區（Ribbon）：剪貼簿 / 字型 / 段落 / 樣式
+           ===================================================================== */
+        .word-ribbon {
             display: flex;
+            align-items: stretch;
             flex-wrap: wrap;
-            gap: 0.22rem;
-            align-items: center;
-            padding-right: 0.3rem;
-            border-right: 2px solid #e2e8f0;
+            gap: 0.3rem;
+            padding: 0.26rem 0.36rem;
+            background: var(--ribbon-bg);
+            border-bottom: 2px solid var(--ribbon-border);
+            flex-shrink: 0;
+            overflow: visible;
+            position: relative;
+            z-index: 60;
         }
-        .tb-group:last-child { border-right: none; }
-        .tb-label {
+
+        .ribbon-group {
+            background: var(--ribbon-group-bg);
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0.22rem 0.34rem 0.12rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+            position: relative;
+            overflow: visible;
+        }
+
+        .ribbon-group-body {
+            display: flex;
+            align-items: center;
+            gap: 0.24rem;
+            flex: 1;
+            overflow: visible;
+        }
+
+        .ribbon-group-footer {
+            text-align: center;
             font-size: 0.72rem;
             font-weight: 800;
+            color: #475569;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 0.14rem;
+            padding-top: 0.06rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* 剪貼簿群組裝飾按鈕 */
+        .clip-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 54px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f8fafc;
             color: #64748b;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.1rem 0.22rem;
+            cursor: default;
         }
-        .tb-btn {
-            min-width: 40px;
-            min-height: 40px;
-            border: 2px solid #cbd5e1;
-            border-radius: 8px;
-            background: #fff;
+
+        /* 字型群組佈局 */
+        .font-group-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+            overflow: visible;
+        }
+
+        .font-top-row, .font-bottom-row {
+            display: flex;
+            align-items: center;
+            gap: 0.24rem;
+            overflow: visible;
+        }
+
+        /* =====================================================================
+           自製 Word 下拉選單（Font Family / Font Size / Color Palette）
+           z-index 設為 9999，並確保祖先節點不裁切
+           ===================================================================== */
+        .word-dd-wrap {
+            position: relative;
+            display: inline-block;
+            overflow: visible;
+        }
+
+        .word-dd-trigger {
+            height: 40px;
+            padding: 0 0.45rem;
+            border: 2.5px solid #64748b;
+            border-radius: 7px;
+            background: #ffffff;
+            color: #0f172a;
+            font-size: 0.9rem;
             font-weight: 900;
-            font-size: 0.95rem;
             cursor: pointer;
-            padding: 0.15rem 0.4rem;
-            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+            white-space: nowrap;
         }
-        .tb-btn:hover, .tb-btn:active { border-color: var(--primary); background: #eff6ff; }
-        .tb-btn.on {
+
+        .word-dd-trigger:hover:not(:disabled),
+        .word-dd-trigger.open {
             border-color: var(--primary);
-            background: #e0e7ff;
-            color: var(--primary);
+            background: #eff6ff;
         }
-        .tb-btn.pulse-hint { animation: pulse 1.5s infinite; }
-        .tb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-        .color-swatch {
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            border: 2px solid #94a3b8;
-            cursor: pointer;
+
+        .word-dd-trigger:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            background: #f1f5f9;
+        }
+
+        .word-dd-trigger.font-dd {
+            min-width: 158px;
+            max-width: 192px;
+        }
+
+        .word-dd-trigger.size-dd {
+            min-width: 78px;
+        }
+
+        .word-dd-arrow {
+            font-size: 0.78rem;
+            color: #475569;
             flex-shrink: 0;
         }
-        .color-swatch.on {
-            border-color: #0f172a;
-            box-shadow: 0 0 0 2px rgba(15,23,42,0.25);
-        }
-        .color-swatch:disabled { opacity: 0.35; cursor: not-allowed; }
 
+        .word-dd-menu {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            background: #ffffff;
+            border: 3px solid #334155;
+            border-radius: 10px;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.32);
+            z-index: 9999;
+            padding: 0.4rem;
+            min-width: 225px;
+            display: none;
+        }
+
+        .word-dd-menu.open {
+            display: block;
+            animation: ddFadeIn 0.14s ease;
+        }
+
+        @keyframes ddFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dd-section-title {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.22rem 0.5rem;
+            border-radius: 6px;
+            margin-bottom: 0.25rem;
+        }
+
+        .dd-font-item {
+            width: 100%;
+            border: 2px solid transparent;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 0.42rem 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            cursor: pointer;
+            text-align: left;
+            min-height: 46px;
+            margin-bottom: 0.18rem;
+        }
+
+        .dd-font-item:hover, .dd-font-item.active {
+            background: #dbeafe;
+            border-color: #2563eb;
+        }
+
+        .dd-font-name {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .dd-font-role {
+            font-size: 0.8rem;
+            color: #2563eb;
+            font-weight: 800;
+        }
+
+        .dd-size-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.22rem;
+            min-width: 185px;
+        }
+
+        .dd-size-item {
+            width: 100%;
+            border: 2px solid #cbd5e1;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 0.4rem 0.65rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            min-height: 44px;
+            font-weight: 900;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        .dd-size-item:hover, .dd-size-item.active {
+            background: #dbeafe;
+            border-color: #2563eb;
+            color: #1d4ed8;
+        }
+
+        /* 格式工具按鈕（B / I / U / 對齊） */
+        .tb-btn {
+            min-width: 44px;
+            min-height: 44px;
+            height: 44px;
+            border: 2.5px solid #94a3b8;
+            border-radius: 8px;
+            background: #ffffff;
+            font-weight: 900;
+            font-size: 1.05rem;
+            cursor: pointer;
+            padding: 0.1rem 0.35rem;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease, background 0.12s ease;
+        }
+
+        .tb-btn:hover:not(:disabled), .tb-btn:active:not(:disabled) {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
+        .tb-btn.on {
+            border-color: var(--primary);
+            background: #dbeafe;
+            color: #1d4ed8;
+            box-shadow: inset 0 0 0 1.5px #2563eb;
+        }
+
+        .tb-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            background: #f1f5f9;
+        }
+
+        /* Word 標誌性「A + 底部色條 + ▾」字型色彩組合按鈕 */
+        .word-color-split {
+            display: inline-flex;
+            align-items: stretch;
+            height: 44px;
+            border: 2.5px solid #64748b;
+            border-radius: 8px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        .word-color-split.disabled {
+            opacity: 0.38;
+            pointer-events: none;
+            background: #f1f5f9;
+        }
+
+        .word-color-main {
+            border: none;
+            background: transparent;
+            padding: 0 0.45rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            min-width: 38px;
+        }
+
+        .word-color-main:hover {
+            background: #eff6ff;
+        }
+
+        .word-color-letter {
+            font-size: 1.15rem;
+            font-weight: 900;
+            line-height: 1;
+            color: #0f172a;
+        }
+
+        .word-color-bar {
+            width: 22px;
+            height: 5px;
+            border-radius: 2px;
+            margin-top: 2px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .word-color-caret {
+            border: none;
+            border-left: 1.5px solid #cbd5e1;
+            background: transparent;
+            padding: 0 0.34rem;
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .word-color-caret:hover {
+            background: #eff6ff;
+        }
+
+        /* Word 調色盤彈出面板 */
+        .color-palette-menu {
+            min-width: 288px;
+            padding: 0.45rem;
+        }
+
+        .palette-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #475569;
+            padding-bottom: 0.28rem;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 0.3rem;
+        }
+
+        .palette-auto-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.36rem 0.45rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 7px;
+            background: #ffffff;
+            font-size: 0.92rem;
+            font-weight: 900;
+            color: #0f172a;
+            cursor: pointer;
+            margin-bottom: 0.32rem;
+            min-height: 40px;
+        }
+
+        .palette-auto-btn:hover, .palette-auto-btn.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .palette-theme-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 3px;
+            margin-bottom: 0.35rem;
+        }
+
+        .palette-mini-cell {
+            height: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.16);
+            border-radius: 2px;
+            cursor: pointer;
+            padding: 0;
+        }
+
+        .palette-mini-cell:hover {
+            transform: scale(1.18);
+            z-index: 2;
+            outline: 2px solid #2563eb;
+        }
+
+        .palette-std-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.28rem;
+            margin-top: 0.22rem;
+        }
+
+        .palette-std-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.16rem;
+            padding: 0.3rem 0.15rem;
+            border: 2.5px solid #cbd5e1;
+            border-radius: 8px;
+            background: #ffffff;
+            cursor: pointer;
+            min-height: 52px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .palette-std-btn:hover, .palette-std-btn.active {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .palette-std-box {
+            width: 24px;
+            height: 20px;
+            border-radius: 4px;
+            border: 1.5px solid rgba(0, 0, 0, 0.25);
+        }
+
+        /* Word「樣式」群組 */
+        .style-gallery {
+            display: flex;
+            align-items: center;
+            gap: 0.22rem;
+        }
+
+        .style-tile {
+            width: 56px;
+            height: 52px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.15rem;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .style-tile:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .style-tile.active {
+            border: 2px solid #2563eb;
+            background: #eff6ff;
+        }
+
+        .style-tile-preview {
+            font-size: 0.84rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .style-tile-label {
+            font-size: 0.65rem;
+            color: #475569;
+            margin-top: 2px;
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           文件畫布區（Word 紙張、四角裁切標記 ∟ ┘、段落標記 ↵）
+           ===================================================================== */
         .sim-body {
             flex: 1 1 auto;
             min-height: 0;
             overflow: hidden;
-            padding: 0.4rem;
+            padding: 0.42rem 0.55rem;
             background: #e2e8f0;
             display: flex;
             flex-direction: column;
+            border-radius: 0 0 7px 7px;
+            z-index: 1;
         }
 
         .doc-canvas {
-            background: #fff;
-            border: 3px solid #94a3b8;
-            border-radius: 8px;
-            padding: 0.45rem 0.55rem;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 4px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+            padding: 0.9rem 1.25rem;
             flex: 1 1 auto;
             min-height: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.28rem;
+            gap: 0.32rem;
             justify-content: center;
             overflow: hidden;
+            position: relative;
         }
+
+        .page-crop-mark {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+            border-color: #94a3b8;
+            border-style: solid;
+            opacity: 0.85;
+        }
+
+        .page-crop-mark.tl {
+            top: 10px;
+            left: 12px;
+            border-width: 0 1.5px 1.5px 0;
+        }
+
+        .page-crop-mark.tr {
+            top: 10px;
+            right: 12px;
+            border-width: 0 0 1.5px 1.5px;
+        }
+
+        .page-crop-mark.bl {
+            bottom: 10px;
+            left: 12px;
+            border-width: 1.5px 1.5px 0 0;
+        }
+
+        .page-crop-mark.br {
+            bottom: 10px;
+            right: 12px;
+            border-width: 1.5px 0 0 1.5px;
+        }
+
         .doc-canvas.poster-mode {
-            background: linear-gradient(160deg, #fff7ed, #fef2f2 55%, #fffbeb);
-            border: 4px solid var(--cny-gold);
+            background: linear-gradient(160deg, #fffdf9, #fff7ed 60%, #fef2f2);
+            border: 3px solid #f59e0b;
+            position: relative;
+        }
+
+        .poster-deco {
+            position: absolute;
+            font-size: 1.65rem;
+            pointer-events: none;
+            opacity: 0.92;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.18));
         }
 
         .text-block {
-            border: 2px dashed transparent;
+            border: 2.5px dashed transparent;
             border-radius: 8px;
-            padding: 0.25rem 0.4rem;
+            padding: 0.3rem 0.5rem;
             cursor: pointer;
-            line-height: 1.25;
+            line-height: 1.28;
             word-break: break-word;
-            max-height: 32%;
+            min-height: 44px;
+            max-height: 34%;
             overflow: hidden;
+            position: relative;
+            z-index: 2;
         }
-        .text-block:hover { background: #f8fafc; }
+
+        .text-block:hover {
+            background: #f8fafc;
+        }
+
         .text-block.selected {
-            border-color: var(--primary);
-            background: #eef2ff;
-            box-shadow: 0 0 0 2px rgba(79,70,229,0.18);
+            border: 3px solid #2563eb;
+            background: #eff6ff;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22);
+            animation: selectPulse 1.2s ease-in-out infinite;
         }
+
         .text-block .block-tag {
             display: inline-block;
-            font-size: 0.68rem;
+            font-size: 0.7rem;
             font-weight: 900;
-            color: #64748b;
-            background: #e2e8f0;
+            color: #1e3a8a;
+            background: #dbeafe;
             border-radius: 5px;
-            padding: 0.05rem 0.3rem;
-            margin-right: 0.25rem;
+            padding: 0.05rem 0.32rem;
+            margin-right: 0.32rem;
             vertical-align: middle;
         }
 
-        /* Task dock ALWAYS visible — no scroll needed */
+        .para-mark {
+            display: inline-block;
+            color: #94a3b8;
+            font-weight: 400;
+            font-style: normal !important;
+            text-decoration: none !important;
+            font-size: 0.85em;
+            margin-left: 3px;
+            user-select: none;
+        }
+
+        @keyframes selectPulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.22); }
+            50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.1); }
+        }
+
+        .doc-canvas.flash-ok {
+            animation: flashOk 0.55s ease;
+        }
+
+        .doc-canvas.flash-bad {
+            animation: flashBad 0.55s ease;
+        }
+
+        @keyframes flashOk {
+            0%, 100% { outline: 0 solid #16a34a; }
+            45% { outline: 6px solid #16a34a; background: #dcfce7; }
+        }
+
+        @keyframes flashBad {
+            0%, 100% { transform: translateX(0); outline: 0; }
+            25%, 75% { transform: translateX(-6px); outline: 5px solid #dc2626; }
+            50% { transform: translateX(6px); outline: 5px solid #dc2626; }
+        }
+
+        /* =====================================================================
+           右側任務／海報條件 Dock
+           ===================================================================== */
         .task-dock {
             min-height: 0;
             height: 100%;
             display: flex;
             flex-direction: column;
-            background: #fff;
+            background: #ffffff;
             border: 3px solid #93c5fd;
             border-radius: 12px;
             padding: 0.45rem 0.55rem;
             overflow: hidden;
-            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+            z-index: 1;
         }
+
         .task-dock h4 {
-            color: #1e40af;
-            font-size: 0.95rem;
-            margin-bottom: 0.35rem;
+            color: #1e3a8a;
+            font-size: 0.96rem;
+            font-weight: 900;
+            margin-bottom: 0.25rem;
             flex-shrink: 0;
-            line-height: 1.2;
+            line-height: 1.25;
         }
+
         .task-dock .task-body {
             flex: 1 1 auto;
             min-height: 0;
@@ -405,92 +1209,154 @@
         .choice-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.4rem;
+            gap: 0.38rem;
             flex: 1 1 auto;
             min-height: 0;
             align-content: stretch;
         }
-        .choice-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-        .choice-grid.cols-4 { grid-template-columns: 1fr 1fr; }
+
         .choice-btn {
             display: flex;
             align-items: center;
-            gap: 0.4rem;
-            padding: 0.45rem 0.5rem;
-            border: 3px solid #cbd5e1;
+            gap: 0.45rem;
+            padding: 0.45rem 0.55rem;
+            border: 3.5px solid #cbd5e1;
             border-radius: 12px;
-            background: white;
+            background: #ffffff;
             cursor: pointer;
-            min-height: 52px;
-            font-size: 1rem;
-            font-weight: bold;
+            min-height: 54px;
+            font-size: 1.08rem;
+            font-weight: 800;
             text-align: left;
+            color: #0f172a;
         }
-        .choice-btn:hover, .choice-btn:active { border-color: var(--primary); background: #eff6ff; }
+
+        .choice-btn:hover, .choice-btn:active {
+            border-color: var(--primary);
+            background: #eff6ff;
+        }
+
         .choice-btn.selected {
             border-color: var(--primary);
-            background: #e0e7ff;
-            color: var(--primary);
+            background: #dbeafe;
+            color: #1e3a8a;
         }
-        .choice-btn.pulse-hint { animation: pulse 1.5s infinite; }
+
         .choice-letter {
-            width: 36px; height: 36px; min-width: 36px;
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
             border-radius: 50%;
             background: #1e40af;
-            color: #fff;
+            color: #ffffff;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.15rem;
+            font-size: 1.2rem;
             font-weight: 900;
             flex-shrink: 0;
-            box-shadow: 0 2px 0 #1e3a8a;
         }
-        .choice-btn.selected .choice-letter { background: var(--primary); }
+
+        .choice-btn.selected .choice-letter {
+            background: var(--primary);
+        }
+
+        .task-tools {
+            display: flex;
+            gap: 0.35rem;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+
+        .task-tools .btn-action {
+            flex: 1;
+            min-width: 110px;
+        }
 
         .checklist {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.3rem;
+            gap: 0.32rem;
             flex-shrink: 0;
         }
+
         .check-item {
             background: #f1f5f9;
-            border: 2px solid #cbd5e1;
+            border: 2px solid #94a3b8;
             border-radius: 999px;
-            padding: 0.22rem 0.55rem;
+            padding: 0.24rem 0.6rem;
             font-weight: 800;
-            font-size: 0.85rem;
-            color: #475569;
+            font-size: 0.88rem;
+            color: #334155;
         }
+
         .check-item.ok {
             background: #d1fae5;
-            border-color: #34d399;
+            border-color: #16a34a;
             color: #065f46;
         }
 
+        /* 回饋橫幅 */
         .feedback-banner {
             display: none;
-            padding: 0.35rem 0.65rem;
+            padding: 0.32rem 0.65rem;
             border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: bold;
+            font-size: 0.96rem;
+            font-weight: 900;
             text-align: center;
             flex-shrink: 0;
         }
+
         .feedback-banner.success {
             display: block;
             background: #d1fae5;
             color: #065f46;
             border: 2px solid #34d399;
+            animation: bounceIn 0.4s ease;
         }
+
         .feedback-banner.error {
             display: block;
             background: #fee2e2;
             color: #991b1b;
             border: 2px solid #f87171;
+            animation: shakeX 0.4s ease;
         }
 
+        @keyframes bounceIn {
+            0% { transform: scale(0.92); opacity: 0.6; }
+            60% { transform: scale(1.03); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-7px); }
+            75% { transform: translateX(7px); }
+        }
+
+        .pulse-hint {
+            animation: pulse 1.5s infinite;
+        }
+
+        .choice-btn.hint-flash {
+            animation: hintFlash 0.75s ease 3;
+            border-color: #f59e0b !important;
+            background: #fef3c7 !important;
+        }
+
+        @keyframes hintFlash {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.35); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65); }
+            70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+
+        /* 展示與證書畫面 */
         .showcase-card, .cert-card {
             text-align: center;
             display: flex;
@@ -503,10 +1369,29 @@
             overflow: hidden;
             flex: 1;
         }
-        .showcase-card h3, .cert-card h2 { color: var(--primary); font-size: 1.35rem; }
-        .showcase-meta, .cert-meta { font-size: 1rem; font-weight: 800; color: #334155; }
-        .cert-medal { font-size: 3.2rem; line-height: 1; }
-        .cert-title { font-size: 1.55rem; font-weight: 900; color: #1e5a8a; }
+
+        .showcase-card h3, .cert-card h2 {
+            color: #1e3a8a;
+            font-size: 1.35rem;
+        }
+
+        .showcase-meta, .cert-meta {
+            font-size: 1rem;
+            font-weight: 800;
+            color: #334155;
+        }
+
+        .cert-medal {
+            font-size: 3rem;
+            line-height: 1;
+        }
+
+        .cert-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #1e5a8a;
+        }
+
         .name-row {
             display: flex;
             flex-wrap: wrap;
@@ -514,377 +1399,252 @@
             justify-content: center;
             align-items: center;
         }
+
         .name-row input {
             min-height: 44px;
-            border: 3px solid #cbd5e1;
+            border: 3px solid #94a3b8;
             border-radius: 10px;
-            padding: 0.4rem 0.7rem;
-            font-size: 1.05rem;
+            padding: 0.35rem 0.65rem;
+            font-size: 1.02rem;
             font-weight: bold;
             width: min(220px, 60vw);
             user-select: text;
             -webkit-user-select: text;
         }
+
         .action-row {
             display: flex;
             flex-wrap: wrap;
             gap: 0.45rem;
             justify-content: center;
-            margin-top: 0.25rem;
             flex-shrink: 0;
         }
+
         .mini-poster {
             width: 100%;
-            max-width: 380px;
+            max-width: 420px;
             max-height: 28vh;
-            border-radius: 10px;
-            border: 4px solid var(--cny-gold);
-            background: linear-gradient(160deg, #fff7ed, #fef2f2);
-            padding: 0.45rem;
+            border-radius: 8px;
+            border: 3px solid #cbd5e1;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            padding: 0.75rem 1rem;
             text-align: center;
             overflow: hidden;
+            position: relative;
         }
 
-
-        .mute-btn {
-            position: absolute;
-            right: 0.55rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 42px; height: 42px;
-            border-radius: 50%;
-            border: 2px solid rgba(255,255,255,0.55);
-            background: #16a34a;
-            color: #fff;
-            font-size: 1.15rem;
-            font-weight: 900;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-            z-index: 20;
-        }
-        .mute-btn.off { background: #64748b; }
-        header { position: relative; }
-
-
-        /* v1.4 UX: bigger touch, stronger select, progress, anim */
-        :root { --bg-main: #dbeafe; --card-bg: #ffffff; --text-main: #0f172a; }
-        .instruction-box {
-            font-size: 1.18rem !important;
-            font-weight: 900 !important;
-            color: #1e3a8a !important;
-            background: #fff7ed !important;
-            border-left: 8px solid #ea580c !important;
-            padding: 0.55rem 0.8rem !important;
-        }
-        .instruction-box .hi { color: #b91c1c; background: #fef08a; padding: 0 0.25rem; border-radius: 6px; }
-        .tb-btn {
-            min-width: 52px !important;
-            min-height: 52px !important;
-            font-size: 1.15rem !important;
-            border-width: 3px !important;
-            border-radius: 12px !important;
-            margin: 0.1rem;
-        }
-        .color-swatch {
-            width: 48px !important;
-            height: 48px !important;
-            border-width: 3px !important;
-        }
-        .choice-btn {
-            min-height: 56px !important;
-            font-size: 1.12rem !important;
-            gap: 0.55rem !important;
-            border-width: 4px !important;
-            padding: 0.55rem 0.6rem !important;
-        }
-        .choice-letter {
-            width: 44px !important;
-            height: 44px !important;
-            min-width: 44px !important;
-            font-size: 1.3rem !important;
-        }
-        .btn-action { min-height: 52px !important; font-size: 1.12rem !important; padding: 0.65rem 1.2rem !important; }
-        .text-block {
-            border-width: 3px !important;
-            padding: 0.4rem 0.55rem !important;
-            min-height: 48px;
-        }
-        .text-block.selected {
-            border: 4px solid #4f46e5 !important;
-            background: #e0e7ff !important;
-            box-shadow: 0 0 0 4px rgba(79,70,229,0.35), 0 0 18px rgba(79,70,229,0.45) !important;
-            animation: selectPulse 1.1s ease-in-out infinite;
-        }
-        @keyframes selectPulse {
-            0%,100% { box-shadow: 0 0 0 4px rgba(79,70,229,0.35); }
-            50% { box-shadow: 0 0 0 8px rgba(79,70,229,0.15), 0 0 22px rgba(79,70,229,0.55); }
-        }
-        .doc-canvas.flash-ok { animation: flashOk 0.55s ease; }
-        .doc-canvas.flash-bad { animation: flashBad 0.55s ease; }
-        @keyframes flashOk {
-            0%,100% { outline: 0 solid #16a34a; }
-            40% { outline: 6px solid #16a34a; background: #dcfce7; }
-        }
-        @keyframes flashBad {
-            0%,100% { transform: translateX(0); outline: 0; }
-            20%,60% { transform: translateX(-6px); outline: 5px solid #dc2626; }
-            40%,80% { transform: translateX(6px); outline: 5px solid #dc2626; }
-        }
-        .feedback-banner.success { animation: bounceIn 0.45s ease; }
-        .feedback-banner.error { animation: shakeX 0.45s ease; }
-        @keyframes bounceIn {
-            0% { transform: scale(0.9); opacity: 0.5; }
-            60% { transform: scale(1.05); }
-            100% { transform: scale(1); opacity: 1; }
-        }
-        @keyframes shakeX {
-            0%,100% { transform: translateX(0); }
-            25% { transform: translateX(-8px); }
-            75% { transform: translateX(8px); }
-        }
-        .progress-wrap {
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-        .progress-bar {
-            height: 14px;
-            background: #cbd5e1;
-            border-radius: 999px;
-            overflow: hidden;
-            border: 2px solid #64748b;
-        }
-        .progress-bar > i {
-            display: block;
-            height: 100%;
-            background: linear-gradient(90deg, #2563eb, #22c55e);
-            width: 0%;
-            transition: width 0.35s ease;
-        }
-        .progress-icons {
-            display: flex;
-            gap: 0.35rem;
-            flex-wrap: wrap;
-        }
-        .prog-step {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            padding: 0.28rem 0.55rem;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 0.88rem;
-            background: #e2e8f0;
-            color: #334155;
-            border: 2px solid #94a3b8;
-            min-height: 36px;
-        }
-        .prog-step .ico { font-size: 1.15rem; }
-        .prog-step.done { background: #d1fae5; color: #065f46; border-color: #34d399; }
-        .prog-step.now { background: #dbeafe; color: #1d4ed8; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); animation: pulse 1.5s infinite; }
-        .task-tools {
-            display: flex;
-            gap: 0.35rem;
-            flex-wrap: wrap;
-            margin-top: 0.35rem;
-            flex-shrink: 0;
-        }
-        .task-tools .btn-action { flex: 1; min-width: 110px; }
-        .choice-btn.hint-flash {
-            animation: hintFlash 0.8s ease 3;
-            border-color: #f59e0b !important;
-            background: #fef3c7 !important;
-        }
-        @keyframes hintFlash {
-            0%,100% { transform: scale(1); }
-            50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(245,158,11,0.35); }
-        }
-        .poster-deco {
-            position: absolute;
-            font-size: 1.8rem;
-            pointer-events: none;
-            opacity: 0.9;
-            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
-        }
-        .doc-canvas.poster-mode { position: relative; }
-        .teacher-row {
-            display: flex;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 0.4rem;
-            flex-shrink: 0;
-        }
-        .skill-pick {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            justify-content: center;
-            margin-top: 0.5rem;
-            padding: 0.45rem;
-            background: #f8fafc;
-            border: 2px dashed #94a3b8;
-            border-radius: 12px;
-        }
-        .skill-pick label {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            padding: 0.4rem 0.65rem;
-            background: #fff;
-            border: 3px solid #cbd5e1;
-            border-radius: 12px;
-            font-weight: 800;
-            font-size: 0.95rem;
-            min-height: 48px;
-            cursor: pointer;
-        }
-        .skill-pick input { width: 22px; height: 22px; }
-        .skill-pick label.on { border-color: #4f46e5; background: #eef2ff; color: #3730a3; }
-        .tier-note { font-size: 0.95rem; color: #334155; font-weight: 700; margin-top: 0.2rem; }
-
+        /* 頁尾 */
         footer {
             height: var(--footer-h);
             width: 100%;
             background: #0f172a;
-            color: #94a3b8;
+            color: #cbd5e1;
             text-align: center;
-            padding: 0.2rem;
             font-size: 0.78rem;
             flex-shrink: 0;
             line-height: var(--footer-h);
         }
 
-        .pulse-hint { animation: pulse 1.5s infinite; }
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(79, 70, 229, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        /* 列印證書與列印海報共用根容器 */
+        #cert-print-root {
+            display: none;
         }
 
-        #cert-print-root { display: none; }
         @media print {
-            @page { size: A4 landscape; margin: 12mm; }
+            @page {
+                size: A4 portrait;
+                margin: 14mm;
+            }
             html, body {
-                background: #fff !important;
+                background: #ffffff !important;
                 height: auto !important;
                 overflow: visible !important;
+                position: static !important;
             }
-            body * { display: none !important; }
+            body * {
+                display: none !important;
+            }
             #cert-print-root, #cert-print-root * {
                 display: block !important;
                 visibility: visible !important;
             }
             #cert-print-root {
                 position: fixed;
-                left: 0; top: 0;
-                width: 100%; height: 100%;
-                padding: 18mm 16mm;
-                box-sizing: border-box;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                padding: 16mm 14mm;
                 text-align: center;
-                font-family: "PingFang HK", "Noto Sans TC", "MicroSoft YaHei", sans-serif;
-                color: #1a3a5c;
+                color: #0f172a;
+                box-sizing: border-box;
             }
             #cert-print-root img {
                 display: inline-block !important;
-                width: 72px; height: 72px;
+                width: 68px;
+                height: 68px;
                 object-fit: contain;
                 margin: 0 auto 8px;
             }
-            #cert-print-root .medal { font-size: 64px; line-height: 1; margin: 6px 0; }
-            #cert-print-root .title { font-size: 36px; font-weight: 900; color: #1e5a8a; margin: 8px 0; }
-            #cert-print-root .meta { font-size: 22px; font-weight: 800; color: #3a6f96; margin: 6px 0; }
+            #cert-print-root .medal {
+                font-size: 64px;
+                line-height: 1;
+                margin: 6px 0;
+            }
+            #cert-print-root .title {
+                font-size: 36px;
+                font-weight: 900;
+                color: #1e5a8a;
+                margin: 8px 0;
+            }
+            #cert-print-root .meta {
+                font-size: 22px;
+                font-weight: 800;
+                color: #3a6f96;
+                margin: 6px 0;
+            }
+            /* 列印海報專屬樣式（貼近 Word 文件紙張效果） */
+            #cert-print-root .poster-sheet {
+                width: 100%;
+                height: 100%;
+                border: 2px solid #94a3b8;
+                padding: 18mm 16mm;
+                position: relative;
+                display: flex !important;
+                flex-direction: column;
+                justify-content: space-between;
+                box-sizing: border-box;
+            }
+            #cert-print-root .poster-crop {
+                position: absolute;
+                width: 24px;
+                height: 24px;
+                border-color: #64748b;
+                border-style: solid;
+            }
+            #cert-print-root .poster-crop.tl { top: 10mm; left: 10mm; border-width: 0 2px 2px 0; }
+            #cert-print-root .poster-crop.tr { top: 10mm; right: 10mm; border-width: 0 0 2px 2px; }
+            #cert-print-root .poster-crop.bl { bottom: 10mm; left: 10mm; border-width: 2px 2px 0 0; }
+            #cert-print-root .poster-crop.br { bottom: 10mm; right: 10mm; border-width: 2px 0 0 2px; }
+            #cert-print-root .poster-body-lines {
+                flex: 1;
+                display: flex !important;
+                flex-direction: column;
+                justify-content: center;
+                gap: 14mm;
+            }
+            #cert-print-root .poster-footer-bar {
+                border-top: 1px solid #cbd5e1;
+                padding-top: 6mm;
+                font-size: 14pt;
+                color: #475569;
+                font-weight: 700;
+            }
         }
 
-        /* short height: keep 2-col if possible, shrink type */
-        @media (max-height: 700px) {
-            :root { --header-h: 44px; --footer-h: 24px; }
-            header h2 { font-size: 1rem; }
-            .instruction-box { font-size: 0.92rem; padding: 0.3rem 0.55rem; }
-            .tb-btn, .choice-letter { min-width: 34px; min-height: 34px; width: 34px; height: 34px; }
-            .choice-btn { min-height: 46px; font-size: 0.92rem; padding: 0.3rem 0.4rem; }
-            .doc-canvas { padding: 0.3rem; }
-        }
-
-        /* narrow: stack but task dock STILL visible bottom — no page scroll */
-        @media (max-width: 820px) {
+        /* 窄螢幕 / iPad 直向自適應 */
+        @media (max-width: 860px) {
             .work-area {
                 grid-template-columns: 1fr;
-                grid-template-rows: minmax(0, 0.95fr) minmax(0, 1.15fr);
+                grid-template-rows: minmax(0, 1.08fr) minmax(0, 1fr);
             }
-            .tier-buttons { grid-template-columns: 1fr; }
-            .choice-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
-            .btn-tier { min-height: 72px; padding: 0.55rem; }
-        }
-        @media (max-width: 520px) {
-            .choice-grid, .choice-grid.cols-3, .choice-grid.cols-4 {
-                grid-template-columns: 1fr 1fr;
+            .tier-buttons {
+                grid-template-columns: 1fr;
+            }
+            .btn-tier {
+                min-height: 72px;
+                padding: 0.5rem;
             }
         }
     </style>
 </head>
 <body>
+    <!-- 頂部學校標題列 -->
     <header>
-        <img class="logo" src="https://www.puichi.edu.hk/it-school/php/webcms/files/upload/tinymce//1a__pui_chi_logo_png_1791177564.png" alt="將軍澳培智學校" width="48" height="48"
+        <img class="logo"
+             src="https://www.puichi.edu.hk/it-school/php/webcms/files/upload/tinymce//1a__pui_chi_logo_png_1791177564.png"
+             alt="將軍澳培智學校"
+             width="48"
+             height="48"
              onerror="this.style.display='none'">
         <div class="titles">
             <h1>將軍澳培智學校 · 電腦科互動學習</h1>
-            <h2>文書格式教學遊戲</h2>
+            <h2>文書格式教學遊戲（Word 常用版面）</h2>
         </div>
         <button type="button" class="mute-btn" id="muteBtn" onclick="toggleSound()" title="廣東話朗讀開關" aria-label="廣東話朗讀開關">🔊</button>
     </header>
 
     <div class="main-container">
+        <!-- 遊戲狀態列 -->
         <div class="status-bar" id="statusBar" style="display:none;">
             <div class="current-tier-display" id="tierDisplay">難度：初組</div>
             <div class="stars-container" id="starsDisplay">☆☆☆</div>
-            <button class="btn-action" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:44px;background:#f59e0b;" onclick="showHint()">提示</button>
-            <button class="btn-action sec" style="padding:0.3rem 0.75rem;font-size:0.92rem;min-height:44px;" onclick="resetToHome()">重新選擇組別</button>
+            <button class="btn-action" style="padding:0.28rem 0.7rem;font-size:0.92rem;min-height:42px;background:#f59e0b;" type="button" onclick="showHint()">提示</button>
+            <button class="btn-action sec" style="padding:0.28rem 0.7rem;font-size:0.92rem;min-height:42px;" type="button" onclick="resetToHome()">重新選擇組別</button>
         </div>
 
-        <!-- STEP 0: Tier -->
-        <div class="card tier-selection" id="tierSelectCard">
-            <h3>請選擇學習組別</h3>
+        <!-- 步驟 0：選擇組別與自訂練習 -->
+        
+        <!-- STEP -1: Theme -->
+        <div class="card tier-selection theme-selection active" id="themeSelectCard" style="display:flex;">
+            <h3><span class="emoji">🎨</span>請選擇海報主題</h3>
+            <div class="theme-buttons">
+                <button type="button" class="btn-theme xmas" onclick="selectTheme('xmas')" aria-label="聖誕主題">
+                    <span class="theme-emoji" aria-hidden="true">🎄</span>
+                    <span class="theme-title">聖誕</span>
+                    <span class="theme-desc">聖誕快樂 · 平安喜樂<br>綠紅金海報</span>
+                </button>
+                <button type="button" class="btn-theme cny" onclick="selectTheme('cny')" aria-label="新年主題">
+                    <span class="theme-emoji" aria-hidden="true">🧧</span>
+                    <span class="theme-title">新年</span>
+                    <span class="theme-desc">農曆新年快樂 · 心想事成<br>紅金海報</span>
+                </button>
+            </div>
+            <p class="theme-note">揀主題後再選學習組別 · 文字旁有圖示幫手理解</p>
+        </div>
+
+        <div class="card tier-selection" id="tierSelectCard" style="display:none;">
+            <div class="back-row">
+                <button type="button" class="btn-action sec back-theme-btn" onclick="backToTheme()">← 重選主題</button>
+            </div>
+            <h3><span class="emoji">👥</span>請選擇學習組別</h3>
             <div class="tier-buttons">
                 <div class="btn-tier" onclick="selectTier(1)">
                     <span class="badge">初組</span>
-                    <span class="tier-title">大細 · 粗斜底線</span>
-                    <span class="tier-desc">改文字大小<br>粗／斜／底線（分步）</span>
+                    <span class="tier-title"><span class="emoji">🔤</span>大細 · 粗斜底線</span>
+                    <span class="tier-desc">字級下拉選單<br><b>B</b> 粗 · <i>I</i> 斜 · <u>U</u> 底</span>
                 </div>
                 <div class="btn-tier" onclick="selectTier(2)">
                     <span class="badge" style="background:#059669;">中組</span>
-                    <span class="tier-title">+ 顏色 · 字樣</span>
-                    <span class="tier-desc">改文字顏色<br>設定文字樣式</span>
+                    <span class="tier-title"><span class="emoji">🎨</span>+ 顏色 · 字型</span>
+                    <span class="tier-desc">文字顏色<br>新細明體／標楷體／正黑</span>
                 </div>
                 <div class="btn-tier" onclick="selectTier(3)">
                     <span class="badge" style="background:#7c3aed;">高組</span>
-                    <span class="tier-title">全套 · 對齊</span>
-                    <span class="tier-desc">置中／向左／向右<br>完成新年海報</span>
+                    <span class="tier-title"><span class="emoji">📐</span>全套 · 對齊</span>
+                    <span class="tier-desc">左／中／右對齊<br>完成節日海報挑戰</span>
                 </div>
             </div>
-            <p class="tier-note">老師可自訂練習項目（可唔跟組別）</p>
+            <p class="tier-note"><span class="emoji">👩‍🏫</span>老師可自訂練習項目（可不跟組別）</p>
             <div class="skill-pick" id="skillPick">
-                <label class="on"><input type="checkbox" data-skill="size" checked> 字級</label>
-                <label><input type="checkbox" data-skill="color"> 顏色</label>
-                <label class="on"><input type="checkbox" data-skill="bold" checked> 粗體</label>
-                <label class="on"><input type="checkbox" data-skill="italic" checked> 斜體</label>
-                <label class="on"><input type="checkbox" data-skill="underline" checked> 底線</label>
-                <label><input type="checkbox" data-skill="font"> 字樣</label>
-                <label><input type="checkbox" data-skill="align"> 對齊</label>
+                <label class="on"><input type="checkbox" data-skill="size" checked> 🔤 字級</label>
+                <label><input type="checkbox" data-skill="color"> 🎨 顏色</label>
+                <label class="on"><input type="checkbox" data-skill="bold" checked> <b>B</b> 粗體</label>
+                <label class="on"><input type="checkbox" data-skill="italic" checked> <i>I</i> 斜體</label>
+                <label class="on"><input type="checkbox" data-skill="underline" checked> <u>U</u> 底線</label>
+                <label><input type="checkbox" data-skill="font"> 🅵 字型</label>
+                <label><input type="checkbox" data-skill="align"> ☰ 對齊</label>
             </div>
             <div class="teacher-row">
                 <button type="button" class="btn-action sec" onclick="startCustomPath()">用上面勾選開始</button>
-                <button type="button" class="btn-action gold" onclick="runTeacherDemo()">老師示範</button>
+                <button type="button" class="btn-action gold" onclick="runTeacherDemo()">👩‍🏫 老師示範</button>
             </div>
         </div>
 
-        <!-- LEARN MODULE -->
+        <!-- 學習任務面板 -->
         <div class="card module-panel" id="learnPanel">
-            <div class="instruction-box" id="learnInstruction">任務：選文字，再改格式</div>
+            <div class="instruction-box" id="learnInstruction">任務：選取文字，再使用 Word「常用」工具列改格式</div>
             <div class="progress-wrap">
                 <div class="progress-bar" aria-hidden="true"><i id="progressFill"></i></div>
                 <div class="progress-icons" id="stepChips"></div>
@@ -892,38 +1652,50 @@
             <div class="work-area">
                 <div class="sim-window">
                     <div class="sim-titlebar">
-                        <span>📄 文書處理軟件 - 新年練習</span>
-                        <span>×</span>
+                        <span>📄 Microsoft Word - 新年格式練習</span>
+                        <span>— □ ×</span>
                     </div>
-                    <div class="toolbar" id="toolbar"></div>
+                    <div class="word-tabs">
+                        <span class="word-tab muted">檔案</span>
+                        <span class="word-tab active">常用</span>
+                        <span class="word-tab muted">插入</span>
+                        <span class="word-tab muted">版面配置</span>
+                    </div>
+                    <div class="word-ribbon" id="toolbar" role="toolbar" aria-label="Word 常用功能區"></div>
                     <div class="sim-body">
                         <div class="doc-canvas" id="docCanvas"></div>
                     </div>
                 </div>
-                <aside class="task-dock" aria-label="答題區">
+                <aside class="task-dock" aria-label="答題與操作區">
                     <div class="task-body" id="taskPanel"></div>
                 </aside>
             </div>
             <div class="feedback-banner" id="learnFeedback"></div>
         </div>
 
-        <!-- BOSS POSTER -->
+        <!-- Boss 海報挑戰面板 -->
         <div class="card module-panel" id="bossPanel">
-            <div class="instruction-box" id="bossInstruction">任務：用所學格式製作農曆新年海報</div>
+            <div class="instruction-box" id="bossInstruction">任務：運用 Word「常用」功能區製作<span id="bossThemeLabel">節日</span>海報</div>
             <div class="work-area">
                 <div class="sim-window">
                     <div class="sim-titlebar">
-                        <span>📄 文書處理軟件 - 農曆新年海報</span>
-                        <span>×</span>
+                        <span>📄 Microsoft Word - 農曆新年海報.docx</span>
+                        <span>— □ ×</span>
                     </div>
-                    <div class="toolbar" id="bossToolbar"></div>
+                    <div class="word-tabs">
+                        <span class="word-tab muted">檔案</span>
+                        <span class="word-tab active">常用</span>
+                        <span class="word-tab muted">插入</span>
+                        <span class="word-tab muted">版面配置</span>
+                    </div>
+                    <div class="word-ribbon" id="bossToolbar" role="toolbar" aria-label="海報 Word 常用功能區"></div>
                     <div class="sim-body">
                         <div class="doc-canvas poster-mode" id="bossCanvas"></div>
                     </div>
                 </div>
-                <aside class="task-dock" aria-label="海報條件">
+                <aside class="task-dock" aria-label="海報完成條件">
                     <div class="task-body">
-                        <h4>海報完成條件</h4>
+                        <h4><span class="emoji">✅</span>海報完成條件</h4>
                         <div class="checklist" id="bossChecklist"></div>
                         <div class="action-row">
                             <button class="btn-action ok" id="btnBossDone" type="button" disabled onclick="finishBoss()">✅ 海報完成，去展示</button>
@@ -934,50 +1706,60 @@
             <div class="feedback-banner" id="bossFeedback"></div>
         </div>
 
-        <!-- Showcase -->
+        <!-- 展示面板 -->
         <div class="card module-panel" id="showcasePanel">
             <div class="showcase-card">
-                <h3>📢 展示你的新年海報</h3>
+                <h3 id="showcaseTitle">📢 展示你的節日海報</h3>
                 <p class="showcase-meta" id="showcaseTierText">組別：—</p>
-                <p class="showcase-meta">請向老師簡單介紹你改過的文字格式</p>
+                <p class="showcase-meta">請向老師分享你使用了哪些 Word 格式設定！</p>
                 <div class="mini-poster" id="showcasePoster"></div>
                 <div class="name-row">
                     <label for="studentName" style="font-weight:800;">姓名（可選）</label>
                     <input id="studentName" type="text" maxlength="20" placeholder="同學／花名">
                 </div>
-                <button class="btn-action gold pulse-hint" type="button" onclick="goToCert()">🌟 完成學習！領取證書</button>
+                <div class="action-row">
+                    <button class="btn-action" type="button" onclick="printPoster()">🖨️ 列印海報</button>
+                    <button class="btn-action gold pulse-hint" type="button" onclick="goToCert()">🌟 完成學習！領取證書</button>
+                </div>
             </div>
         </div>
 
-        <!-- Cert -->
+        <!-- 證書面板 -->
         <div class="card module-panel" id="victoryPanel">
             <div class="cert-card">
-                <img src="https://www.puichi.edu.hk/it-school/php/webcms/files/upload/tinymce//1a__pui_chi_logo_png_1791177564.png" alt="將軍澳培智學校" width="72" height="72"
+                <img src="https://www.puichi.edu.hk/it-school/php/webcms/files/upload/tinymce//1a__pui_chi_logo_png_1791177564.png"
+                     alt="將軍澳培智學校"
+                     width="72"
+                     height="72"
                      style="width:72px;height:72px;object-fit:contain;"
                      onerror="this.style.display='none'">
                 <div class="cert-medal" id="endMedal">🥇</div>
                 <div class="cert-title" id="endTitle">金獎證書</div>
                 <div class="cert-meta" id="endName">同學</div>
-                <div class="cert-meta" id="endDetail">已掌握文書格式技巧</div>
+                <div class="cert-meta" id="endDetail">已掌握 Word 常用文書格式技巧</div>
                 <div class="cert-meta">文書格式教學 · 將軍澳培智學校電腦科</div>
                 <div class="action-row no-print">
-                    <button class="btn-action" type="button" onclick="printCert()">列印證書</button>
+                    <button class="btn-action ok" type="button" onclick="printPoster()">🖨️ 列印海報</button>
+                    <button class="btn-action" type="button" onclick="printCert()">🏆 列印證書</button>
                     <button class="btn-action sec" type="button" onclick="resetToHome()">再玩一次</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.4-ux</footer>
+    <footer>©2026 程棨彥老師｜將軍澳培智學校電腦科 · word-format-v1.5-theme</footer>
     <div id="cert-print-root" aria-hidden="true"></div>
 
     <script>
     (function () {
         'use strict';
 
-        /* ── TTS-YUE-LOCK：廣東話；預設自動讀一次；可 toggle ── */
+        /* =====================================================================
+           1. 廣東話語音朗讀（Web Speech API zh-HK 優先）與音效回饋
+           ===================================================================== */
         var soundOn = true;
         var yueVoice = null;
+
         function isYueVoice(v) {
             if (!v) return false;
             var s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
@@ -985,11 +1767,15 @@
             if (/google\s*粤|google.*\bhk\b|microsoft.*(hiuman|juujai|wanlung)|yue-hk/.test(s)) return true;
             return false;
         }
+
         function detectYueVoice() {
             if (!window.speechSynthesis) return;
             var list = window.speechSynthesis.getVoices() || [];
             var yue = list.filter(isYueVoice);
-            if (!yue.length) { yueVoice = null; return; }
+            if (!yue.length) {
+                yueVoice = null;
+                return;
+            }
             yue.sort(function (a, b) {
                 function rank(v) {
                     var s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
@@ -1004,28 +1790,37 @@
             });
             yueVoice = yue[0];
         }
+
         if (window.speechSynthesis) {
             detectYueVoice();
             window.speechSynthesis.onvoiceschanged = detectYueVoice;
         }
+
         function speak(text) {
             if (!soundOn || !text || !window.speechSynthesis) return;
-            try { window.speechSynthesis.resume(); } catch (e) {}
-            window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(String(text));
-            u.lang = 'zh-HK';
-            u.rate = 0.9;
-            u.pitch = 1.0;
-            if (!yueVoice) detectYueVoice();
-            if (yueVoice) u.voice = yueVoice;
-            window.speechSynthesis.speak(u);
+            try {
+                window.speechSynthesis.resume();
+                window.speechSynthesis.cancel();
+                var u = new SpeechSynthesisUtterance(String(text));
+                u.lang = 'zh-HK';
+                u.rate = 0.9;
+                u.pitch = 1.0;
+                if (!yueVoice) detectYueVoice();
+                if (yueVoice) u.voice = yueVoice;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
         }
+
         function speakLater(text, ms) {
             setTimeout(function () { speak(text); }, ms || 350);
         }
+
         function stopSpeak() {
-            if (window.speechSynthesis) try { window.speechSynthesis.cancel(); } catch (e) {}
+            if (window.speechSynthesis) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
         }
+
         window.toggleSound = function () {
             soundOn = !soundOn;
             var btn = document.getElementById('muteBtn');
@@ -1034,38 +1829,89 @@
                 btn.classList.toggle('off', !soundOn);
             }
             if (!soundOn) stopSpeak();
-            else speak('廣東話朗讀已開');
+            else speak('廣東話朗讀已開啟');
         };
+
+        var _audioCtx = null;
+        function playSfx(kind) {
+            if (!soundOn) return;
+            try {
+                var AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!_audioCtx) _audioCtx = new AC();
+                var ctx = _audioCtx;
+                if (ctx.state === 'suspended') ctx.resume();
+                var o = ctx.createOscillator();
+                var g = ctx.createGain();
+                o.connect(g);
+                g.connect(ctx.destination);
+                var now = ctx.currentTime;
+                if (kind === 'ok') {
+                    o.type = 'sine';
+                    o.frequency.setValueAtTime(523.25, now);
+                    o.frequency.setValueAtTime(783.99, now + 0.08);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+                    o.start(now);
+                    o.stop(now + 0.28);
+                } else {
+                    o.type = 'square';
+                    o.frequency.setValueAtTime(190, now);
+                    o.frequency.linearRampToValueAtTime(125, now + 0.18);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+                    o.start(now);
+                    o.stop(now + 0.24);
+                }
+            } catch (e) {}
+        }
 
         document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
         document.addEventListener('selectstart', function (e) {
             var t = e.target;
-            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+            if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
             e.preventDefault();
         });
 
+        /* =====================================================================
+           2. 格式選項定義與組別設定
+           ===================================================================== */
         var LETTERS = ['A', 'B', 'C', 'D'];
+
         var SIZE_MAP = {
-            small: { label: '小', px: '16px' },
-            medium: { label: '中', px: '22px' },
-            large: { label: '大', px: '30px' },
-            xlarge: { label: '特大', px: '38px' }
+            small: { num: '12', label: '12（小）', shortLabel: '12', px: '16px', printPt: '18pt' },
+            medium: { num: '16', label: '16（中）', shortLabel: '16', px: '22px', printPt: '24pt' },
+            large: { num: '28', label: '28（大）', shortLabel: '28', px: '32px', printPt: '38pt' },
+            xlarge: { num: '36', label: '36（特大）', shortLabel: '36', px: '40px', printPt: '48pt' }
         };
+
         var COLORS = [
-            { id: 'black', label: '黑色', value: '#1e293b' },
-            { id: 'red', label: '紅色', value: '#cc0000' },
-            { id: 'gold', label: '金色', value: '#b45309' },
-            { id: 'green', label: '綠色', value: '#15803d' }
+            { id: 'black', label: '自動（黑色）', shortLabel: '黑色', value: '#1e293b' },
+            { id: 'red', label: '紅色', shortLabel: '紅色', value: '#cc0000' },
+            { id: 'gold', label: '金色', shortLabel: '金色', value: '#b45309' },
+            { id: 'green', label: '綠色', shortLabel: '綠色', value: '#15803d' },
+            { id: 'blue', label: '藍色', shortLabel: '藍色', value: '#1d4ed8' }
         ];
+
+        var THEME_PALETTE_ROWS = [
+            ['#ffffff', '#000000', '#e7e6e6', '#44546a', '#4472c4', '#ed7d31', '#a5a5a5', '#ffc000', '#5b9bd5', '#70ad47'],
+            ['#f2f2f2', '#7f7f7f', '#d0cece', '#d6dce4', '#d9e1f2', '#fce4d6', '#ededed', '#fff2cc', '#ddebf7', '#e2efda'],
+            ['#d9d9d9', '#595959', '#aeaaaa', '#acb9ca', '#b4c6e7', '#f8cbad', '#dbdbdb', '#ffe699', '#bdd7ee', '#c6e0b4'],
+            ['#bfbfbf', '#3f3f3f', '#757171', '#8497b0', '#8ea9db', '#f4b084', '#c9c9c9', '#ffd966', '#9bc2e6', '#a9d08e']
+        ];
+
         var FONTS = [
-            { id: 'sans', label: '黑體', family: '"MicroSoft YaHei","PingFang TC",sans-serif' },
-            { id: 'serif', label: '楷體', family: '"KaiTi","STKaiti","Songti TC",serif' },
-            { id: 'round', label: '圓體', family: '"Yuanti SC","PingFang TC",sans-serif' }
+            { id: 'ming', label: '新細明體 (本文中文字型)', shortLabel: '新細明體', role: '(本文)', family: '"PMingLiU","MingLiU","Noto Serif TC","Songti TC",serif' },
+            { id: 'serif', label: '標楷體', shortLabel: '標楷體', role: '(標題)', family: '"DFKai-SB","BiauKai","KaiTi","STKaiti",serif' },
+            { id: 'sans', label: '微軟正黑體', shortLabel: '微軟正黑體', role: '(正文)', family: '"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif' }
         ];
+
         var ALIGN = [
-            { id: 'left', label: '向左', css: 'left' },
-            { id: 'center', label: '置中', css: 'center' },
-            { id: 'right', label: '向右', css: 'right' }
+            { id: 'left', label: '向左對齊', shortLabel: '向左', css: 'left' },
+            { id: 'center', label: '置中', shortLabel: '置中', css: 'center' },
+            { id: 'right', label: '向右對齊', shortLabel: '向右', css: 'right' }
         ];
 
         var tierConfigs = {
@@ -1096,7 +1942,9 @@
         };
 
         var FREE_MISTAKES = 2;
+
         var state = {
+            theme: null,
             tier: 1,
             mistakes: 0,
             rawWrong: 0,
@@ -1111,18 +1959,76 @@
             customSkills: null
         };
 
-        function $(id) { return document.getElementById(id); }
+        var THEMES = {
+            xmas: {
+                id: 'xmas',
+                name: '聖誕',
+                emoji: '🎄',
+                titleText: '聖誕快樂',
+                subText: '聖誕祝福你',
+                wishText: '平安喜樂',
+                posterName: '聖誕海報',
+                bossSpeak: '而家進入聖誕海報挑戰。請按右邊清單，用上面工具列改好格式。',
+                showcaseSpeak: '好叻呀！展示你嘅聖誕海報，可以按列印海報，或者輸入姓名後領取證書。',
+                showcaseTitle: '📢 展示你的聖誕海報',
+                decos: [
+                    { t: '🎄', top: '8px', left: '18px' },
+                    { t: '⭐', top: '8px', right: '18px' },
+                    { t: '🎁', bottom: '8px', left: '20px' },
+                    { t: '🔔', bottom: '8px', right: '20px' }
+                ]
+            },
+            cny: {
+                id: 'cny',
+                name: '新年',
+                emoji: '🧧',
+                titleText: '農曆新年快樂',
+                subText: '恭喜發財',
+                wishText: '心想事成',
+                posterName: '新年海報',
+                bossSpeak: '而家進入農曆新年海報挑戰。請按右邊清單，用上面工具列改好格式。',
+                showcaseSpeak: '好叻呀！展示你嘅新年海報，可以按列印海報，或者輸入姓名後領取證書。',
+                showcaseTitle: '📢 展示你的農曆新年海報',
+                decos: [
+                    { t: '🧧', top: '8px', left: '22px' },
+                    { t: '🏮', top: '8px', right: '22px' },
+                    { t: '福', bottom: '8px', left: '24px', fs: '1.4rem', color: '#dc2626' },
+                    { t: '✨', bottom: '8px', right: '24px' }
+                ]
+            }
+        };
+
+        function currentTheme() {
+            return THEMES[state.theme] || THEMES.cny;
+        }
+
+        function applyThemeChrome() {
+            var th = state.theme ? THEMES[state.theme] : null;
+            if (th) {
+                document.body.setAttribute('data-theme', th.id);
+            } else {
+                document.body.removeAttribute('data-theme');
+            }
+            var bl = document.getElementById('bossThemeLabel');
+            if (bl && th) bl.textContent = th.name;
+            var st = document.getElementById('showcaseTitle');
+            if (st && th) st.textContent = th.showcaseTitle;
+        }
+
+        function $(id) {
+            return document.getElementById(id);
+        }
 
         function showPanel(id) {
-            ['tierSelectCard', 'learnPanel', 'bossPanel', 'showcasePanel', 'victoryPanel'].forEach(function (pid) {
+            closeAllDropdowns();
+            ['themeSelectCard', 'tierSelectCard', 'learnPanel', 'bossPanel', 'showcasePanel', 'victoryPanel'].forEach(function (pid) {
                 var el = $(pid);
                 if (!el) return;
-                if (pid === 'tierSelectCard') {
-                    el.style.display = (pid === id) ? 'flex' : 'none';
-                    el.classList.toggle('active', pid === id);
-                } else {
-                    el.classList.toggle('active', pid === id);
+                var on = (pid === id);
+                if (pid === 'themeSelectCard' || pid === 'tierSelectCard') {
+                    el.style.display = on ? 'flex' : 'none';
                 }
+                el.classList.toggle('active', on);
             });
         }
 
@@ -1136,15 +2042,17 @@
 
         function feedback(elId, ok, msg) {
             var el = $(elId);
+            if (!el) return;
             el.className = 'feedback-banner ' + (ok ? 'success' : 'error');
             el.textContent = msg;
             flashCanvas(ok);
             playSfx(ok ? 'ok' : 'bad');
-            if (msg) speakLater(msg, 650);
+            if (msg) speakLater(msg, 550);
         }
 
         function clearFeedback(elId) {
             var el = $(elId);
+            if (!el) return;
             el.className = 'feedback-banner';
             el.textContent = '';
         }
@@ -1159,39 +2067,6 @@
             setTimeout(function () { c.classList.remove('flash-ok', 'flash-bad'); }, 600);
         }
 
-        var _audioCtx = null;
-        function playSfx(kind) {
-            if (!soundOn) return;
-            try {
-                var AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
-                if (!_audioCtx) _audioCtx = new AC();
-                var ctx = _audioCtx;
-                if (ctx.state === 'suspended') ctx.resume();
-                var o = ctx.createOscillator();
-                var g = ctx.createGain();
-                o.connect(g); g.connect(ctx.destination);
-                var now = ctx.currentTime;
-                if (kind === 'ok') {
-                    o.type = 'sine';
-                    o.frequency.setValueAtTime(523, now);
-                    o.frequency.setValueAtTime(784, now + 0.08);
-                    g.gain.setValueAtTime(0.0001, now);
-                    g.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
-                    o.start(now); o.stop(now + 0.3);
-                } else {
-                    o.type = 'square';
-                    o.frequency.setValueAtTime(180, now);
-                    o.frequency.linearRampToValueAtTime(120, now + 0.18);
-                    g.gain.setValueAtTime(0.0001, now);
-                    g.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
-                    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
-                    o.start(now); o.stop(now + 0.24);
-                }
-            } catch (e) {}
-        }
-
         function registerWrong() {
             state.rawWrong++;
             if (state.rawWrong > FREE_MISTAKES) {
@@ -1200,72 +2075,48 @@
             updateStars();
         }
 
+        /* =====================================================================
+           3. 文字區塊資料與渲染
+           ===================================================================== */
         function defaultBlockStyle() {
             return {
-                size: 'medium',
+                size: 'small',
                 color: 'black',
                 bold: false,
                 italic: false,
                 underline: false,
-                font: 'sans',
+                font: 'ming',
                 align: 'left'
             };
         }
 
         function makeLearnBlocks() {
+            var th = currentTheme();
             return {
-                title: {
-                    id: 'title',
-                    tag: '標題',
-                    text: '農曆新年快樂',
-                    style: defaultBlockStyle()
-                },
-                sub: {
-                    id: 'sub',
-                    tag: '句子',
-                    text: '恭喜發財 萬事如意',
-                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
-                },
-                wish: {
-                    id: 'wish',
-                    tag: '祝福',
-                    text: '身體健康 學業進步',
-                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
-                }
+                title: { id: 'title', tag: '標題', text: th.titleText, style: Object.assign(defaultBlockStyle(), { size: 'medium' }) },
+                sub: { id: 'sub', tag: '句子', text: th.subText, style: Object.assign(defaultBlockStyle(), { size: 'small' }) },
+                wish: { id: 'wish', tag: '祝福', text: th.wishText, style: Object.assign(defaultBlockStyle(), { size: 'small' }) }
             };
         }
 
         function makeBossBlocks() {
+            var th = currentTheme();
             return {
-                title: {
-                    id: 'title',
-                    tag: '標題',
-                    text: '農曆新年快樂',
-                    style: defaultBlockStyle()
-                },
-                sub: {
-                    id: 'sub',
-                    tag: '句子',
-                    text: '恭喜發財',
-                    style: Object.assign(defaultBlockStyle(), { size: 'small' })
-                },
-                wish: {
-                    id: 'wish',
-                    tag: '祝福',
-                    text: '萬事如意',
-                    style: Object.assign(defaultBlockStyle(), { size: 'small', align: 'left' })
-                }
+                title: { id: 'title', tag: '標題', text: th.titleText, style: Object.assign(defaultBlockStyle(), { size: 'medium' }) },
+                sub: { id: 'sub', tag: '句子', text: th.subText, style: Object.assign(defaultBlockStyle(), { size: 'small' }) },
+                wish: { id: 'wish', tag: '祝福', text: th.wishText, style: Object.assign(defaultBlockStyle(), { size: 'small', align: 'left' }) }
             };
         }
 
         function addPosterDecos(canvas) {
-            if (!canvas || state.mode !== 'boss') return;
-            var decos = [
-                { t: '\uD83E\uDDE7', top: '6px', left: '8px' },
-                { t: '\uD83C\uDFEE', top: '6px', right: '10px' },
-                { t: '\u798F', bottom: '8px', left: '12px', fs: '1.5rem', color: '#b91c1c' },
-                { t: '\uD83C\uDF38', bottom: '8px', right: '12px' }
-            ];
+            if (!canvas) return;
+            ['tl', 'tr', 'bl', 'br'].forEach(function (pos) {
+                var crop = document.createElement('div');
+                crop.className = 'page-crop-mark ' + pos;
+                canvas.appendChild(crop);
+            });
+            if (state.mode !== 'boss') return;
+            var decos = currentTheme().decos.slice();
             decos.forEach(function (d) {
                 var el = document.createElement('div');
                 el.className = 'poster-deco';
@@ -1281,13 +2132,13 @@
             });
         }
 
-        function applyStyleToEl(el, style) {
+        function applyStyleToEl(el, style, isPrint) {
             var sz = SIZE_MAP[style.size] || SIZE_MAP.medium;
             var col = COLORS.find(function (c) { return c.id === style.color; }) || COLORS[0];
             var fnt = FONTS.find(function (f) { return f.id === style.font; }) || FONTS[0];
-            el.style.fontSize = sz.px;
+            el.style.fontSize = isPrint ? sz.printPt : sz.px;
             el.style.color = col.value;
-            el.style.fontWeight = style.bold ? '900' : '700';
+            el.style.fontWeight = style.bold ? '900' : '600';
             el.style.fontStyle = style.italic ? 'italic' : 'normal';
             el.style.textDecoration = style.underline ? 'underline' : 'none';
             el.style.fontFamily = fnt.family;
@@ -1307,13 +2158,13 @@
             state.selectedId = id;
             renderDoc();
             renderToolbar();
-            if (state.mode === 'learn') renderTaskPanel();
             if (state.mode === 'boss') updateBossChecklist();
         }
 
         function renderDoc() {
             var canvasId = state.mode === 'boss' ? 'bossCanvas' : 'docCanvas';
             var canvas = $(canvasId);
+            if (!canvas) return;
             var blocks = currentBlocks();
             canvas.innerHTML = '';
             Object.keys(blocks).forEach(function (key) {
@@ -1326,11 +2177,13 @@
                 tag.textContent = b.tag;
                 var span = document.createElement('span');
                 span.textContent = b.text;
-                applyStyleToEl(span, b.style);
-                // keep tag readable
+                applyStyleToEl(span, b.style, false);
+                var para = document.createElement('span');
+                para.className = 'para-mark';
+                para.textContent = '↵';
+                span.appendChild(para);
                 div.appendChild(tag);
                 div.appendChild(span);
-                // also apply align on container
                 div.style.textAlign = b.style.align || 'left';
                 div.onclick = function () { selectBlock(b.id); };
                 canvas.appendChild(div);
@@ -1338,17 +2191,19 @@
             addPosterDecos(canvas);
         }
 
+        /* =====================================================================
+           4. 進度與權限判斷輔助函式（修復原版遺漏的 stepMeta / renderStepChips / currentStep / toolEnabled / getActiveNeed）
+           ===================================================================== */
         function stepMeta(step) {
             var map = {
-                size: { t: '字級', ico: 'A' },
-                color: { t: '顏色', ico: 'C' },
+                size: { t: '字級', ico: '🔤' },
+                color: { t: '顏色', ico: '🎨' },
                 bold: { t: '粗體', ico: 'B' },
                 italic: { t: '斜體', ico: 'I' },
                 underline: { t: '底線', ico: 'U' },
-                styleBIU: { t: '樣式', ico: 'S' },
-                font: { t: '字樣', ico: 'F' },
-                align: { t: '對齊', ico: '=' },
-                boss: { t: '海報', ico: 'P' }
+                font: { t: '字型', ico: 'F' },
+                align: { t: '對齊', ico: '☰' },
+                boss: { t: '海報', ico: (currentTheme().emoji || 'P') }
             };
             return map[step] || { t: step, ico: '*' };
         }
@@ -1376,6 +2231,27 @@
             return state.steps[state.stepIndex];
         }
 
+        function getActiveNeed() {
+            if (state.customSkills) {
+                return {
+                    needColor: state.customSkills.indexOf('color') >= 0,
+                    needFont: state.customSkills.indexOf('font') >= 0,
+                    needAlign: state.customSkills.indexOf('align') >= 0,
+                    bossNeed: {
+                        size: state.customSkills.indexOf('size') >= 0,
+                        biu: ['bold', 'italic', 'underline'].some(function (k) { return state.customSkills.indexOf(k) >= 0; }),
+                        color: state.customSkills.indexOf('color') >= 0,
+                        font: state.customSkills.indexOf('font') >= 0,
+                        align: state.customSkills.indexOf('align') >= 0,
+                        titleRed: state.customSkills.indexOf('color') >= 0,
+                        titleCenter: state.customSkills.indexOf('align') >= 0
+                    }
+                };
+            }
+            var c = tierConfigs[state.tier] || tierConfigs[1];
+            return { needColor: c.needColor, needFont: c.needFont, needAlign: c.needAlign, bossNeed: c.bossNeed };
+        }
+
         function toolEnabled(kind) {
             var step = currentStep();
             if (state.mode === 'boss') {
@@ -1389,107 +2265,229 @@
             }
             if (step === 'size') return kind === 'size';
             if (step === 'color') return kind === 'color';
-            if (step === 'bold') return kind === 'biu' || kind === 'bold';
-            if (step === 'italic') return kind === 'biu' || kind === 'italic';
-            if (step === 'underline') return kind === 'biu' || kind === 'underline';
-            if (step === 'styleBIU') return kind === 'biu';
+            if (step === 'bold') return kind === 'bold' || kind === 'biu';
+            if (step === 'italic') return kind === 'italic' || kind === 'biu';
+            if (step === 'underline') return kind === 'underline' || kind === 'biu';
             if (step === 'font') return kind === 'font';
             if (step === 'align') return kind === 'align';
             return false;
         }
 
-        function getActiveNeed() {
-            if (state.customSkills) {
-                return {
-                    needColor: state.customSkills.indexOf('color') >= 0,
-                    needFont: state.customSkills.indexOf('font') >= 0,
-                    needAlign: state.customSkills.indexOf('align') >= 0,
-                    bossNeed: {
-                        size: state.customSkills.indexOf('size') >= 0,
-                        biu: ['bold','italic','underline'].some(function (k) { return state.customSkills.indexOf(k) >= 0; }),
-                        color: state.customSkills.indexOf('color') >= 0,
-                        font: state.customSkills.indexOf('font') >= 0,
-                        align: state.customSkills.indexOf('align') >= 0,
-                        titleRed: state.customSkills.indexOf('color') >= 0,
-                        titleCenter: state.customSkills.indexOf('align') >= 0
-                    }
-                };
-            }
-            var c = tierConfigs[state.tier] || tierConfigs[1];
-            return { needColor: c.needColor, needFont: c.needFont, needAlign: c.needAlign, bossNeed: c.bossNeed };
-        }
-
-        function renderToolbar() {
-            var bar = $(state.mode === 'boss' ? 'bossToolbar' : 'toolbar');
-            var sel = getSelected();
-            var st = sel ? sel.style : defaultBlockStyle();
-            var cfg = getActiveNeed();
-            var html = '';
-            var step = state.mode === 'learn' ? currentStep() : null;
-            var need = cfg;
-            var showSize = state.mode === 'boss' || step === 'size';
-            var showColor = (state.mode === 'boss' && need.needColor) || step === 'color';
-            var showBiu = state.mode === 'boss' || step === 'styleBIU' || step === 'bold' || step === 'italic' || step === 'underline';
-            var showFont = (state.mode === 'boss' && need.needFont) || step === 'font';
-            var showAlign = (state.mode === 'boss' && need.needAlign) || step === 'align';
-
-            if (showSize) {
-                html += '<div class="tb-group"><span class="tb-label">字級</span>';
-                ['small', 'medium', 'large', 'xlarge'].forEach(function (k) {
-                    var en = toolEnabled('size');
-                    html += '<button type="button" class="tb-btn' + (st.size === k ? ' on' : '') + (en && step === 'size' ? ' pulse-hint' : '') + '" data-act="size" data-val="' + k + '"' + (en ? '' : ' disabled') + '>' + SIZE_MAP[k].label + '</button>';
-                });
-                html += '</div>';
-            }
-
-            if (showColor) {
-                html += '<div class="tb-group"><span class="tb-label">顏色</span>';
-                COLORS.forEach(function (c) {
-                    var en = toolEnabled('color');
-                    html += '<button type="button" class="color-swatch' + (st.color === c.id ? ' on' : '') + (en && step === 'color' ? ' pulse-hint' : '') + '" style="background:' + c.value + '" title="' + c.label + '" data-act="color" data-val="' + c.id + '"' + (en ? '' : ' disabled') + '></button>';
-                });
-                html += '</div>';
-            }
-
-            if (showBiu) {
-                html += '<div class="tb-group"><span class="tb-label">樣式</span>';
-                [
-                    { k: 'bold', t: 'B', title: '粗體' },
-                    { k: 'italic', t: 'I', title: '斜體' },
-                    { k: 'underline', t: 'U', title: '底線' }
-                ].forEach(function (x) {
-                    var en = toolEnabled('biu');
-                    html += '<button type="button" class="tb-btn' + (st[x.k] ? ' on' : '') + (en && step === 'styleBIU' ? ' pulse-hint' : '') + '" data-act="' + x.k + '" title="' + x.title + '"' + (en ? '' : ' disabled') + '><b style="' + (x.k === 'italic' ? 'font-style:italic' : '') + (x.k === 'underline' ? 'text-decoration:underline' : '') + '">' + x.t + '</b></button>';
-                });
-                html += '</div>';
-            }
-
-            if (showFont) {
-                html += '<div class="tb-group"><span class="tb-label">字樣</span>';
-                FONTS.forEach(function (f) {
-                    var en = toolEnabled('font');
-                    html += '<button type="button" class="tb-btn' + (st.font === f.id ? ' on' : '') + (en && step === 'font' ? ' pulse-hint' : '') + '" data-act="font" data-val="' + f.id + '"' + (en ? '' : ' disabled') + ' style="font-family:' + f.family + '">' + f.label + '</button>';
-                });
-                html += '</div>';
-            }
-
-            if (showAlign) {
-                html += '<div class="tb-group"><span class="tb-label">對齊</span>';
-                ALIGN.forEach(function (a) {
-                    var en = toolEnabled('align');
-                    html += '<button type="button" class="tb-btn' + (st.align === a.id ? ' on' : '') + (en && step === 'align' ? ' pulse-hint' : '') + '" data-act="align" data-val="' + a.id + '"' + (en ? '' : ' disabled') + '>' + a.label + '</button>';
-                });
-                html += '</div>';
-            }
-
-            bar.innerHTML = html;
-            bar.querySelectorAll('[data-act]').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    onToolClick(btn.getAttribute('data-act'), btn.getAttribute('data-val'));
-                });
+        /* =====================================================================
+           5. Microsoft Word「常用」功能區（Event Delegation 統一管理下拉與按鈕）
+           ===================================================================== */
+        function closeAllDropdowns() {
+            document.querySelectorAll('.word-dd-menu.open').forEach(function (m) {
+                m.classList.remove('open');
+            });
+            document.querySelectorAll('.word-dd-trigger.open').forEach(function (t) {
+                t.classList.remove('open');
             });
         }
 
+        function toggleDropdown(menuId, triggerEl) {
+            var menu = document.getElementById(menuId);
+            if (!menu) return;
+            var wasOpen = menu.classList.contains('open');
+            closeAllDropdowns();
+            if (!wasOpen) {
+                menu.classList.add('open');
+                if (triggerEl) triggerEl.classList.add('open');
+            }
+        }
+
+        // 全域事件委派：點擊下拉選單觸發器、下拉選項、工具按鈕或點擊外部關閉選單
+        document.addEventListener('click', function (e) {
+            var ddTrigger = e.target.closest('[data-dd]');
+            if (ddTrigger) {
+                e.stopPropagation();
+                if (ddTrigger.disabled) return;
+                toggleDropdown(ddTrigger.getAttribute('data-dd'), ddTrigger);
+                return;
+            }
+
+            var actBtn = e.target.closest('[data-act]');
+            if (actBtn) {
+                e.stopPropagation();
+                if (actBtn.disabled) return;
+                closeAllDropdowns();
+                onToolClick(actBtn.getAttribute('data-act'), actBtn.getAttribute('data-val'));
+                return;
+            }
+
+            if (!e.target.closest('.word-dd-wrap')) {
+                closeAllDropdowns();
+            }
+        });
+
+        function renderToolbar() {
+            var bar = $(state.mode === 'boss' ? 'bossToolbar' : 'toolbar');
+            if (!bar) return;
+            var sel = getSelected();
+            var st = sel ? sel.style : defaultBlockStyle();
+            var step = state.mode === 'learn' ? currentStep() : null;
+
+            var enSize = toolEnabled('size');
+            var enFont = toolEnabled('font');
+            var enColor = toolEnabled('color');
+            var enBold = toolEnabled('bold');
+            var enItalic = toolEnabled('italic');
+            var enUnderline = toolEnabled('underline');
+            var enAlign = toolEnabled('align');
+
+            var pulseSize = (state.mode === 'learn' && step === 'size' && enSize) ? ' pulse-hint' : '';
+            var pulseFont = (state.mode === 'learn' && step === 'font' && enFont) ? ' pulse-hint' : '';
+            var pulseColor = (state.mode === 'learn' && step === 'color' && enColor) ? ' pulse-hint' : '';
+            var pulseBold = (state.mode === 'learn' && step === 'bold' && enBold) ? ' pulse-hint' : '';
+            var pulseItalic = (state.mode === 'learn' && step === 'italic' && enItalic) ? ' pulse-hint' : '';
+            var pulseUnderline = (state.mode === 'learn' && step === 'underline' && enUnderline) ? ' pulse-hint' : '';
+            var pulseAlign = (state.mode === 'learn' && step === 'align' && enAlign) ? ' pulse-hint' : '';
+
+            var curFont = FONTS.find(function (f) { return f.id === st.font; }) || FONTS[0];
+            var curSize = SIZE_MAP[st.size] || SIZE_MAP.small;
+            var curColor = COLORS.find(function (c) { return c.id === st.color; }) || COLORS[0];
+
+            // 1. 剪貼簿群組
+            var html = '<div class="ribbon-group" aria-label="剪貼簿">' +
+                '<div class="ribbon-group-body">' +
+                    '<div class="clip-btn" title="貼上">📋<span>貼上</span></div>' +
+                '</div>' +
+                '<div class="ribbon-group-footer">剪貼簿</div>' +
+            '</div>';
+
+            // 2. 字型下拉選單項目
+            var fontItemsHtml = '<div class="dd-section-title">佈景主題字型</div>' +
+                FONTS.map(function (f) {
+                    var activeCls = st.font === f.id ? ' active' : '';
+                    return '<button type="button" class="dd-font-item' + activeCls + '" data-act="font" data-val="' + f.id + '">' +
+                        '<span class="dd-font-name" style="font-family:' + f.family + '">' + f.shortLabel + '</span>' +
+                        '<span class="dd-font-role">' + f.role + '</span>' +
+                    '</button>';
+                }).join('');
+
+            // 3. 字級下拉選單項目
+            var sizeItemsHtml = '<div class="dd-section-title">字型大小</div><div class="dd-size-grid">' +
+                ['small', 'medium', 'large', 'xlarge'].map(function (k) {
+                    var activeCls = st.size === k ? ' active' : '';
+                    return '<button type="button" class="dd-size-item' + activeCls + '" data-act="size" data-val="' + k + '">' +
+                        '<span>' + SIZE_MAP[k].label + '</span>' +
+                    '</button>';
+                }).join('') +
+            '</div>';
+
+            // 4. 文字色彩調色盤
+            var themeRowsHtml = THEME_PALETTE_ROWS.map(function (row) {
+                return row.map(function (hex) {
+                    var mapAct = (hex === '#000000') ? 'black' : (hex === '#ed7d31' || hex === '#ffc000') ? 'gold' : (hex === '#70ad47') ? 'green' : (hex === '#4472c4' || hex === '#5b9bd5') ? 'blue' : '';
+                    if (mapAct) {
+                        return '<button type="button" class="palette-mini-cell" style="background:' + hex + '" data-act="color" data-val="' + mapAct + '" title="選取色彩"></button>';
+                    }
+                    return '<div class="palette-mini-cell" style="background:' + hex + '"></div>';
+                }).join('');
+            }).join('');
+
+            var stdColorBtnsHtml = COLORS.map(function (c) {
+                var activeCls = st.color === c.id ? ' active' : '';
+                return '<button type="button" class="palette-std-btn' + activeCls + '" data-act="color" data-val="' + c.id + '">' +
+                    '<span class="palette-std-box" style="background:' + c.value + '"></span>' +
+                    '<span>' + c.shortLabel + '</span>' +
+                '</button>';
+            }).join('');
+
+            var colorMenuHtml = '<div class="palette-header-bar"><span>僅高對比色(H)</span><span>🔘 關閉</span></div>' +
+                '<button type="button" class="palette-auto-btn' + (st.color === 'black' ? ' active' : '') + '" data-act="color" data-val="black">' +
+                    '<span style="display:inline-block;width:20px;height:20px;background:#1e293b;border-radius:3px;"></span>' +
+                    '<span>自動 (A)（黑色）</span>' +
+                '</button>' +
+                '<div class="dd-section-title">佈景主題色彩</div>' +
+                '<div class="palette-theme-grid">' + themeRowsHtml + '</div>' +
+                '<div class="dd-section-title">標準色彩（點選套用）</div>' +
+                '<div class="palette-std-grid">' + stdColorBtnsHtml + '</div>';
+
+            var pfx = state.mode === 'boss' ? 'boss_' : 'learn_';
+
+            // 組合「字型」群組
+            html += '<div class="ribbon-group" aria-label="字型">' +
+                '<div class="ribbon-group-body">' +
+                    '<div class="font-group-col">' +
+                        '<div class="font-top-row">' +
+                            '<div class="word-dd-wrap">' +
+                                '<button type="button" id="' + pfx + 'fontBtn" class="word-dd-trigger font-dd' + pulseFont + '" data-dd="' + pfx + 'fontMenu" aria-label="字型下拉選單"' + (enFont ? '' : ' disabled') + '>' +
+                                    '<span style="overflow:hidden;text-overflow:ellipsis;font-family:' + curFont.family + '">' + curFont.label + '</span>' +
+                                    '<span class="word-dd-arrow">▾</span>' +
+                                '</button>' +
+                                '<div class="word-dd-menu" id="' + pfx + 'fontMenu">' + fontItemsHtml + '</div>' +
+                            '</div>' +
+                            '<div class="word-dd-wrap">' +
+                                '<button type="button" id="' + pfx + 'sizeBtn" class="word-dd-trigger size-dd' + pulseSize + '" data-dd="' + pfx + 'sizeMenu" aria-label="字級下拉選單"' + (enSize ? '' : ' disabled') + '>' +
+                                    '<span>' + curSize.num + '</span>' +
+                                    '<span class="word-dd-arrow">▾</span>' +
+                                '</button>' +
+                                '<div class="word-dd-menu" id="' + pfx + 'sizeMenu">' + sizeItemsHtml + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="font-bottom-row">' +
+                            '<button type="button" class="tb-btn' + (st.bold ? ' on' : '') + pulseBold + '" data-act="bold" title="粗體 (B)" aria-label="粗體"' + (enBold ? '' : ' disabled') + '><b>B</b></button>' +
+                            '<button type="button" class="tb-btn' + (st.italic ? ' on' : '') + pulseItalic + '" data-act="italic" title="斜體 (I)" aria-label="斜體"' + (enItalic ? '' : ' disabled') + '><i style="font-style:italic;font-family:Georgia,serif;">I</i></button>' +
+                            '<button type="button" class="tb-btn' + (st.underline ? ' on' : '') + pulseUnderline + '" data-act="underline" title="底線 (U)" aria-label="底線"' + (enUnderline ? '' : ' disabled') + '><span style="text-decoration:underline;">U</span></button>' +
+                            '<div class="word-dd-wrap">' +
+                                '<div class="word-color-split' + (enColor ? '' : ' disabled') + pulseColor + '">' +
+                                    '<button type="button" class="word-color-main" data-act="color" data-val="' + (st.color === 'black' ? 'red' : st.color) + '" title="套用字型色彩"' + (enColor ? '' : ' disabled') + '>' +
+                                        '<span class="word-color-letter">A</span>' +
+                                        '<span class="word-color-bar" style="background:' + (st.color === 'black' ? '#cc0000' : curColor.value) + '"></span>' +
+                                    '</button>' +
+                                    '<button type="button" id="' + pfx + 'colorBtn" class="word-color-caret" data-dd="' + pfx + 'colorMenu" aria-label="開啟文字色彩調色盤" title="更多色彩"' + (enColor ? '' : ' disabled') + '>▾</button>' +
+                                '</div>' +
+                                '<div class="word-dd-menu color-palette-menu" id="' + pfx + 'colorMenu">' + colorMenuHtml + '</div>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="ribbon-group-footer">字型</div>' +
+            '</div>';
+
+            // 5. 段落群組
+            var alignIcons = {
+                left: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="19" y2="18"/></svg>',
+                center: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
+                right: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="5" y1="18" x2="21" y2="18"/></svg>'
+            };
+
+            var alignBtnsHtml = ALIGN.map(function (a) {
+                var activeCls = st.align === a.id ? ' on' : '';
+                var disAttr = enAlign ? '' : ' disabled';
+                return '<button type="button" class="tb-btn' + activeCls + pulseAlign + '" data-act="align" data-val="' + a.id + '" title="' + a.label + '" aria-label="' + a.label + '"' + disAttr + '>' +
+                    alignIcons[a.id] +
+                '</button>';
+            }).join('');
+
+            html += '<div class="ribbon-group" aria-label="段落">' +
+                '<div class="ribbon-group-body">' +
+                    alignBtnsHtml +
+                '</div>' +
+                '<div class="ribbon-group-footer">段落</div>' +
+            '</div>';
+
+            // 6. 樣式群組（內文、無間距、標題 1）
+            var isHeading1 = (st.size === 'large' && st.color === 'blue' && st.bold);
+            var isNoSpace = (st.size === 'small' && !st.bold && st.color === 'black');
+            html += '<div class="ribbon-group" aria-label="樣式">' +
+                '<div class="ribbon-group-body">' +
+                    '<div class="style-gallery">' +
+                        '<button type="button" class="style-tile' + (!isHeading1 && !isNoSpace ? ' active' : '') + '" data-act="preset" data-val="normal" title="內文樣式"><span class="style-tile-preview">內文</span><span class="style-tile-label">內文</span></button>' +
+                        '<button type="button" class="style-tile' + (isNoSpace ? ' active' : '') + '" data-act="preset" data-val="nospace" title="無間距樣式"><span class="style-tile-preview" style="font-size:0.75rem;">無間距</span><span class="style-tile-label">無間距</span></button>' +
+                        '<button type="button" class="style-tile' + (isHeading1 ? ' active' : '') + '" data-act="preset" data-val="heading1" title="標題 1 樣式"><span class="style-tile-preview" style="color:#2b579a;font-weight:900;">標題 1</span><span class="style-tile-label">標題 1</span></button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="ribbon-group-footer">樣式</div>' +
+            '</div>';
+
+            bar.innerHTML = html;
+        }
+
+        /* =====================================================================
+           6. 格式操作邏輯與即時步驟辨識
+           ===================================================================== */
         function onToolClick(act, val) {
             var sel = getSelected();
             if (!sel) {
@@ -1500,80 +2498,99 @@
 
             if (state.mode === 'learn') {
                 var step = currentStep();
+
                 if (step === 'size' && act === 'size') {
                     sel.style.size = val;
                     renderDoc();
                     renderToolbar();
                     if (sel.id === 'title' && val === 'large') {
-                        feedback('learnFeedback', true, '做得好！標題已改成大字。');
+                        feedback('learnFeedback', true, '做得好！標題字級已改成「28（大）」。');
                         advanceAfter(700);
+                    } else {
+                        feedback('learnFeedback', false, '請把「標題」字級改為「28（大）」喔！');
                     }
                     return;
                 }
+
                 if (step === 'color' && act === 'color') {
                     sel.style.color = val;
                     renderDoc();
                     renderToolbar();
                     if (sel.id === 'title' && val === 'red') {
-                        feedback('learnFeedback', true, '好嘢！標題變成紅色。');
+                        feedback('learnFeedback', true, '好嘢！標題顏色已變成「紅色」。');
+                        advanceAfter(700);
+                    } else {
+                        feedback('learnFeedback', false, '請把「標題」顏色改成「紅色」喔！');
+                    }
+                    return;
+                }
+
+                if ((step === 'bold' || step === 'italic' || step === 'underline') && act === step) {
+                    sel.style[act] = !sel.style[act];
+                    renderDoc();
+                    renderToolbar();
+                    if (sel.id === 'title' && sel.style[act]) {
+                        feedback('learnFeedback', true, '完成！已為標題開啟「' + stepMeta(step).t + '」。');
                         advanceAfter(700);
                     }
                     return;
                 }
-                if ((step === 'bold' || step === 'italic' || step === 'underline' || step === 'styleBIU') &&
-                    (act === 'bold' || act === 'italic' || act === 'underline')) {
-                    if (step === 'bold' || step === 'italic' || step === 'underline') {
-                        if (act !== step) {
-                            feedback('learnFeedback', false, '而家只改「' + stepMeta(step).t + '」。');
-                            registerWrong();
-                            return;
-                        }
-                        sel.style[act] = true;
-                        renderDoc();
-                        renderToolbar();
-                        if (sel.id === 'title' && sel.style[act]) {
-                            feedback('learnFeedback', true, '完成！已設定' + stepMeta(step).t + '。');
-                            advanceAfter(700);
-                        }
-                        return;
-                    }
-                    sel.style[act] = !sel.style[act];
-                    renderDoc();
-                    renderToolbar();
-                    renderTaskPanel();
-                    return;
-                }
+
                 if (step === 'font' && act === 'font') {
                     sel.style.font = val;
                     renderDoc();
                     renderToolbar();
                     if (sel.id === 'title' && val === 'serif') {
-                        feedback('learnFeedback', true, '完成！標題已用楷體。');
+                        feedback('learnFeedback', true, '完成！標題字型已改成「標楷體」。');
                         advanceAfter(700);
+                    } else {
+                        feedback('learnFeedback', false, '請在字型下拉選單揀「標楷體」喔！');
                     }
                     return;
                 }
+
                 if (step === 'align' && act === 'align') {
                     sel.style.align = val;
                     renderDoc();
                     renderToolbar();
                     if (sel.id === 'title' && val === 'center') {
-                        feedback('learnFeedback', true, '完成！標題已置中。');
+                        feedback('learnFeedback', true, '完成！標題已設定為「置中」。');
                         advanceAfter(700);
+                    } else {
+                        feedback('learnFeedback', false, '請把「標題」改成「置中」喔！');
                     }
                     return;
                 }
-                feedback('learnFeedback', false, '而家請用任務區／工具列做呢一步。');
+
+                feedback('learnFeedback', false, '而家請專心完成「' + stepMeta(step).t + '」呢一步。');
                 registerWrong();
                 return;
             }
 
+            // 海報挑戰模式：自由套用各格式與樣式
             if (act === 'size') sel.style.size = val;
             else if (act === 'color') sel.style.color = val;
             else if (act === 'font') sel.style.font = val;
             else if (act === 'align') sel.style.align = val;
             else if (act === 'bold' || act === 'italic' || act === 'underline') sel.style[act] = !sel.style[act];
-            else return;
+            else if (act === 'preset') {
+                if (val === 'heading1') {
+                    sel.style.size = 'large';
+                    sel.style.color = 'blue';
+                    sel.style.bold = true;
+                } else if (val === 'nospace') {
+                    sel.style.size = 'small';
+                    sel.style.color = 'black';
+                    sel.style.bold = false;
+                } else {
+                    sel.style.size = 'medium';
+                    sel.style.color = 'black';
+                    sel.style.bold = false;
+                }
+            } else {
+                return;
+            }
+
             renderDoc();
             renderToolbar();
             updateBossChecklist();
@@ -1581,6 +2598,9 @@
             playSfx('ok');
         }
 
+        /* =====================================================================
+           7. 右側任務引導區（與 Word 功能區雙向同步）
+           ===================================================================== */
         function shuffle(arr) {
             var a = arr.slice();
             for (var i = a.length - 1; i > 0; i--) {
@@ -1592,14 +2612,18 @@
 
         function renderTaskPanel() {
             var panel = $('taskPanel');
+            if (!panel) return;
             var step = currentStep();
             state.taskDone = false;
-            if (!step || step === 'boss') { panel.innerHTML = ''; return; }
+            if (!step || step === 'boss') {
+                panel.innerHTML = '';
+                return;
+            }
 
             function requireTitle() {
                 var s = getSelected();
                 if (!s || s.id !== 'title') {
-                    feedback('learnFeedback', false, '請先點選「標題」文字！');
+                    feedback('learnFeedback', false, '請先點選文件入面嘅「標題」文字！');
                     registerWrong();
                     return null;
                 }
@@ -1607,15 +2631,16 @@
             }
 
             function mcBlock(titleHtml, opts, applyOk) {
-                panel.innerHTML = '<h4>' + titleHtml + '</h4><div class="choice-grid" id="taskChoices"></div>' +
+                panel.innerHTML = '<h4>' + titleHtml + '</h4>' +
+                    '<div class="choice-grid" id="taskChoices"></div>' +
                     '<div class="task-tools">' +
-                    '<button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">提示</button>' +
+                        '<button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">💡 提示</button>' +
                     '</div>';
                 fillChoices(opts, function (opt) {
                     var s = requireTitle();
                     if (!s) return;
                     if (!opt.ok) {
-                        feedback('learnFeedback', false, '再試一次，可撳「提示」。');
+                        feedback('learnFeedback', false, '再試一次，可以撳「提示」幫手。');
                         registerWrong();
                         return;
                     }
@@ -1628,32 +2653,32 @@
             }
 
             if (step === 'size') {
-                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，把文字改成<span class="hi">大</span>（可用工具列或選項）';
+                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，用上面<span class="hi">字級下拉選單</span>（或右邊選項）改成<span class="hi">28（大）</span>';
                 var opts = shuffle([
-                    { id: 'large', label: '大', ok: true },
-                    { id: 'small', label: '小', ok: false },
-                    { id: 'medium', label: '中', ok: false },
-                    { id: 'xlarge', label: '特大', ok: false }
+                    { id: 'large', label: '🔤 28（大）', ok: true },
+                    { id: 'small', label: '🔤 12（小）', ok: false },
+                    { id: 'medium', label: '🔤 16（中）', ok: false },
+                    { id: 'xlarge', label: '🔤 36（特大）', ok: false }
                 ]);
-                mcBlock('選擇正確字級（即時會變大細）', opts, function (s) {
+                mcBlock('🔤 字級設定（下拉／選項）', opts, function (s) {
                     s.style.size = 'large';
-                    feedback('learnFeedback', true, '做得好！標題已改成大字。');
+                    feedback('learnFeedback', true, '做得好！標題字級已改成「28（大）」。');
                     advanceAfter(700);
                 });
                 return;
             }
 
             if (step === 'color') {
-                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，改成<span class="hi">紅色</span>';
+                $('learnInstruction').innerHTML = '任務：點選<span class="hi">標題</span>，用字型色彩改成<span class="hi">紅色</span>';
                 var cops = shuffle([
-                    { id: 'red', label: '紅色', ok: true },
-                    { id: 'black', label: '黑色', ok: false },
-                    { id: 'green', label: '綠色', ok: false },
-                    { id: 'gold', label: '金色', ok: false }
+                    { id: 'red', label: '🔴 紅色', ok: true },
+                    { id: 'black', label: '⚫ 黑色', ok: false },
+                    { id: 'green', label: '🟢 綠色', ok: false },
+                    { id: 'gold', label: '🟡 金色', ok: false }
                 ]);
-                mcBlock('選擇文字顏色', cops, function (s) {
+                mcBlock('🎨 文字顏色設定', cops, function (s) {
                     s.style.color = 'red';
-                    feedback('learnFeedback', true, '好嘢！標題變成紅色。');
+                    feedback('learnFeedback', true, '好嘢！標題顏色已變成「紅色」。');
                     advanceAfter(700);
                 });
                 return;
@@ -1661,28 +2686,28 @@
 
             if (step === 'bold' || step === 'italic' || step === 'underline') {
                 var lab = stepMeta(step).t;
-                $('learnInstruction').innerHTML = '任務：只設定<span class="hi">' + lab + '</span>（撳工具列或下面掣）';
-                panel.innerHTML = '<h4>為「標題」打開「' + lab + '」</h4>' +
+                $('learnInstruction').innerHTML = '任務：為<span class="hi">標題</span>開啟<span class="hi">' + lab + '</span>（撳上面功能區掣或右邊選項）';
+                panel.innerHTML = '<h4>✨ 為「標題」設定「' + lab + '」</h4>' +
                     '<div class="choice-grid" id="taskChoices"></div>' +
-                    '<div class="task-tools"><button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">提示</button></div>';
+                    '<div class="task-tools"><button type="button" class="btn-action" style="background:#f59e0b;" onclick="showHint()">💡 提示</button></div>';
                 var only = shuffle([
                     { id: step, label: lab, ok: true },
-                    { id: 'x', label: '唔改', ok: false },
-                    { id: 'y', label: '其他', ok: false },
+                    { id: 'x', label: '唔設定', ok: false },
+                    { id: 'y', label: '其他格式', ok: false },
                     { id: 'z', label: '取消', ok: false }
                 ]);
                 fillChoices(only, function (opt) {
                     var s = requireTitle();
                     if (!s) return;
                     if (!opt.ok) {
-                        feedback('learnFeedback', false, '請打開「' + lab + '」。');
+                        feedback('learnFeedback', false, '請揀「' + lab + '」。');
                         registerWrong();
                         return;
                     }
                     s.style[step] = true;
                     renderDoc();
                     renderToolbar();
-                    feedback('learnFeedback', true, '完成！已設定' + lab + '。');
+                    feedback('learnFeedback', true, '完成！已為標題設定「' + lab + '」。');
                     advanceAfter(700);
                 });
                 readQuestionAndAnswersOnce('任務：為標題設定' + lab, only.map(function (o) { return o.label; }));
@@ -1690,30 +2715,30 @@
             }
 
             if (step === 'font') {
-                $('learnInstruction').innerHTML = '任務：把<span class="hi">標題</span>字樣改成<span class="hi">楷體</span>';
+                $('learnInstruction').innerHTML = '任務：用上面<span class="hi">字型下拉選單</span>把<span class="hi">標題</span>改為<span class="hi">標楷體</span>';
                 var fops = shuffle([
-                    { id: 'serif', label: '楷體', ok: true },
-                    { id: 'sans', label: '黑體', ok: false },
-                    { id: 'round', label: '圓體', ok: false },
-                    { id: 'sans2', label: '預設', ok: false }
+                    { id: 'serif', label: 'F 標楷體', ok: true },
+                    { id: 'ming', label: 'F 新細明體', ok: false },
+                    { id: 'sans', label: 'F 微軟正黑體', ok: false },
+                    { id: 'ming2', label: '預設字型', ok: false }
                 ]);
-                mcBlock('選擇文字樣式', fops, function (s) {
+                mcBlock('🅵 字型下拉選單設定', fops, function (s) {
                     s.style.font = 'serif';
-                    feedback('learnFeedback', true, '完成！標題已用楷體。');
+                    feedback('learnFeedback', true, '完成！標題字型已改成「標楷體」。');
                     advanceAfter(700);
                 });
                 return;
             }
 
             if (step === 'align') {
-                $('learnInstruction').innerHTML = '任務：把<span class="hi">標題</span>設定為<span class="hi">置中</span>';
+                $('learnInstruction').innerHTML = '任務：用段落功能區把<span class="hi">標題</span>設定為<span class="hi">置中</span>';
                 var aops = shuffle([
-                    { id: 'center', label: '置中', ok: true },
-                    { id: 'left', label: '向左對齊', ok: false },
-                    { id: 'right', label: '向右對齊', ok: false },
-                    { id: 'left2', label: '左邊', ok: false }
+                    { id: 'center', label: '☰ 置中', ok: true },
+                    { id: 'left', label: '☰ 向左對齊', ok: false },
+                    { id: 'right', label: '☰ 向右對齊', ok: false },
+                    { id: 'left2', label: '唔對齊', ok: false }
                 ]);
-                mcBlock('選擇對齊方式', aops, function (s) {
+                mcBlock('☰ 段落對齊設定', aops, function (s) {
                     s.style.align = 'center';
                     feedback('learnFeedback', true, '完成！標題已置中。');
                     advanceAfter(700);
@@ -1721,28 +2746,9 @@
             }
         }
 
-        function updateBiuCheck() {
-            var s = state.blocks.title.style;
-            var box = $('biuCheck');
-            if (!box) return;
-            box.innerHTML = '';
-            [
-                { k: 'bold', t: '粗體' },
-                { k: 'italic', t: '斜體' },
-                { k: 'underline', t: '底線' }
-            ].forEach(function (x) {
-                var sp = document.createElement('span');
-                sp.className = 'check-item' + (s[x.k] ? ' ok' : '');
-                sp.textContent = (s[x.k] ? '✓ ' : '○ ') + x.t;
-                box.appendChild(sp);
-            });
-            var btn = $('btnBiuNext');
-            if (btn) btn.disabled = !(s.bold && s.italic && s.underline);
-        }
-
         function fillChoices(opts, onPick) {
-            state._lastOpts = opts;
             var box = $('taskChoices');
+            if (!box) return;
             box.innerHTML = '';
             opts.forEach(function (opt, idx) {
                 var btn = document.createElement('button');
@@ -1762,24 +2768,20 @@
 
         window.showHint = function () {
             if (state.mode !== 'learn') {
-                speak('海報請跟右邊清單改格式。');
+                speak('請按右邊海報條件清單，用上面 Word 工具列改好格式。');
                 return;
             }
             var box = $('taskChoices');
-            if (!box) return;
-            var okBtn = box.querySelector('.choice-btn[data-ok="1"]');
-            if (okBtn) {
-                box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('hint-flash', 'pulse-hint'); });
-                okBtn.classList.add('hint-flash', 'pulse-hint');
-                speak('提示：揀 ' + (okBtn.textContent || '').replace(/\s+/g, ' '));
-            } else {
-                var bar = $('toolbar');
-                if (bar) {
-                    var pulse = bar.querySelector('.tb-btn, .color-swatch');
-                    if (pulse) pulse.classList.add('pulse-hint');
+            if (box) {
+                var okBtn = box.querySelector('.choice-btn[data-ok="1"]');
+                if (okBtn) {
+                    box.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('hint-flash', 'pulse-hint'); });
+                    okBtn.classList.add('hint-flash', 'pulse-hint');
+                    speak('提示：可以揀 ' + (okBtn.textContent || '').replace(/\s+/g, ' ') + '，或者用上面工具列。');
+                    return;
                 }
-                speak('提示：用上面工具列，改標題。');
             }
+            speak('提示：先點選標題，再用上面工具列。');
         };
 
         function readQuestionAndAnswersOnce(questionText, answerLabels) {
@@ -1807,54 +2809,36 @@
                 renderDoc();
                 renderToolbar();
                 renderTaskPanel();
-            }, ms || 600);
+            }, ms || 650);
         }
 
+        /* =====================================================================
+           8. Boss 海報挑戰、展示、證書與列印功能
+           ===================================================================== */
         function startBoss() {
             state.mode = 'boss';
             state.bossBlocks = makeBossBlocks();
-            // carry some learn styles as starting point lightly
             state.selectedId = 'title';
+            applyThemeChrome();
             showPanel('bossPanel');
-            $('bossInstruction').innerHTML = 'Boss：新年海報範本已備好。請改<span class="hi">標題</span>格式，跟右邊清單。';
+            var th = currentTheme();
+            $('bossInstruction').innerHTML = th.emoji + ' 海報挑戰：請點選文字，運用上方 Word「常用」工具列完成<span class="hi">右邊條件清單</span>！';
             clearFeedback('bossFeedback');
             renderDoc();
             renderToolbar();
             updateBossChecklist();
-            speakLater('而家做農曆新年海報。請按右邊清單，改好文字格式。', 400);
-        }
-
-        function bossStats() {
-            var blocks = state.bossBlocks;
-            var keys = Object.keys(blocks);
-            var hasLarge = keys.some(function (k) {
-                return blocks[k].style.size === 'large' || blocks[k].style.size === 'xlarge';
-            });
-            var hasBiu = keys.some(function (k) {
-                var s = blocks[k].style;
-                return s.bold || s.italic || s.underline;
-            });
-            var hasColor = keys.some(function (k) {
-                return blocks[k].style.color && blocks[k].style.color !== 'black';
-            });
-            var hasFont = keys.some(function (k) {
-                return blocks[k].style.font && blocks[k].style.font !== 'sans';
-            });
-            var hasAlign = keys.some(function (k) {
-                return blocks[k].style.align && blocks[k].style.align !== 'left';
-            });
-            return { hasLarge: hasLarge, hasBiu: hasBiu, hasColor: hasColor, hasFont: hasFont, hasAlign: hasAlign };
+            speakLater(th.bossSpeak, 400);
         }
 
         function updateBossChecklist() {
             var need = getActiveNeed().bossNeed;
             var title = state.bossBlocks.title.style;
             var items = [];
-            if (need.size) items.push({ ok: title.size === 'large' || title.size === 'xlarge', t: '標題要「大」' });
-            if (need.titleRed) items.push({ ok: title.color === 'red', t: '標題要「紅色」' });
-            if (need.biu) items.push({ ok: !!(title.bold || title.italic || title.underline), t: '標題有粗／斜／底線' });
-            if (need.font) items.push({ ok: title.font && title.font !== 'sans', t: '標題改字樣' });
-            if (need.titleCenter || need.align) items.push({ ok: title.align === 'center', t: '標題要「置中」' });
+            if (need.size) items.push({ ok: title.size === 'large' || title.size === 'xlarge', t: '🔤 標題字級要「28（大）」' });
+            if (need.titleRed) items.push({ ok: title.color === 'red', t: '🔴 標題顏色要「紅色」' });
+            if (need.biu) items.push({ ok: !!(title.bold || title.italic || title.underline), t: '✨ 標題有粗體／斜體／底線' });
+            if (need.font) items.push({ ok: title.font && title.font !== 'ming', t: 'F 標題改用「標楷體」' });
+            if (need.titleCenter || need.align) items.push({ ok: title.align === 'center', t: '☰ 標題要「置中」' });
 
             var box = $('bossChecklist');
             box.innerHTML = '';
@@ -1863,26 +2847,28 @@
                 if (!it.ok) all = false;
                 var sp = document.createElement('span');
                 sp.className = 'check-item' + (it.ok ? ' ok' : '');
-                sp.textContent = (it.ok ? 'OK ' : '. ') + it.t;
+                sp.textContent = (it.ok ? '✓ ' : '○ ') + it.t;
                 box.appendChild(sp);
             });
-            $('btnBossDone').disabled = !all;
+
+            var btn = $('btnBossDone');
+            btn.disabled = !all;
             if (all) {
-                if (!$('btnBossDone').dataset.ready) {
-                    $('btnBossDone').dataset.ready = '1';
-                    feedback('bossFeedback', true, '海報條件已齊！可以去展示。');
+                if (!btn.dataset.ready) {
+                    btn.dataset.ready = '1';
+                    feedback('bossFeedback', true, '全部海報條件已完成！可以撳掣去展示。');
                 }
-                $('btnBossDone').classList.add('pulse-hint');
+                btn.classList.add('pulse-hint');
             } else {
-                $('btnBossDone').dataset.ready = '';
-                $('btnBossDone').classList.remove('pulse-hint');
+                btn.dataset.ready = '';
+                btn.classList.remove('pulse-hint');
             }
         }
 
         window.finishBoss = function () {
             updateBossChecklist();
             if ($('btnBossDone').disabled) {
-                feedback('bossFeedback', false, '請先完成海報條件。');
+                feedback('bossFeedback', false, '仲未完成晒右邊嘅海報條件喔！');
                 registerWrong();
                 return;
             }
@@ -1891,17 +2877,23 @@
 
         function goToShowcase() {
             state.mode = 'boss';
+            applyThemeChrome();
             showPanel('showcasePanel');
-            speakLater('展示你的新年海報。可以填姓名，之後攞證書。', 300);
-            $('showcaseTierText').textContent = '組別：' + tierConfigs[state.tier].name + '　錯誤：' + state.mistakes + ' 次';
+            speakLater(currentTheme().showcaseSpeak, 300);
+            $('showcaseTierText').textContent = '組別：' + ($('tierDisplay').textContent.replace('難度：', '') || tierConfigs[state.tier].name) + '　錯誤：' + state.mistakes + ' 次';
             var poster = $('showcasePoster');
             poster.innerHTML = '';
+            ['tl', 'tr', 'bl', 'br'].forEach(function (pos) {
+                var crop = document.createElement('div');
+                crop.className = 'page-crop-mark ' + pos;
+                poster.appendChild(crop);
+            });
             Object.keys(state.bossBlocks).forEach(function (key) {
                 var b = state.bossBlocks[key];
                 var p = document.createElement('div');
                 p.textContent = b.text;
-                applyStyleToEl(p, b.style);
-                p.style.margin = '0.25rem 0';
+                applyStyleToEl(p, b.style, false);
+                p.style.margin = '0.2rem 0';
                 poster.appendChild(p);
             });
         }
@@ -1910,13 +2902,20 @@
             var name = ($('studentName').value || '').trim() || '同學';
             var m = state.mistakes;
             var medal, title;
-            if (m === 0) { medal = '🥇'; title = '金獎證書'; }
-            else if (m <= 2) { medal = '🥈'; title = '銀獎證書'; }
-            else { medal = '🥉'; title = '銅獎證書'; }
+            if (m === 0) {
+                medal = '🥇';
+                title = '金獎證書';
+            } else if (m <= 2) {
+                medal = '🥈';
+                title = '銀獎證書';
+            } else {
+                medal = '🥉';
+                title = '銅獎證書';
+            }
             $('endMedal').textContent = medal;
             $('endTitle').textContent = title;
             $('endName').textContent = name;
-            $('endDetail').textContent = ($('tierDisplay').textContent.replace('難度：','') || '練習') + ' · 已掌握文書格式';
+            $('endDetail').textContent = ($('tierDisplay').textContent.replace('難度：', '') || '練習') + ' · 已掌握 Word 常用文書格式技巧';
             showPanel('victoryPanel');
             speakLater(title + '。' + name + '，已掌握文書格式。', 350);
         };
@@ -1935,6 +2934,33 @@
             window.print();
         };
 
+        window.printPoster = function () {
+            var root = $('cert-print-root');
+            var name = ($('studentName').value || $('endName').textContent || '同學').trim() || '同學';
+            var linesHtml = Object.keys(state.bossBlocks).map(function (key) {
+                var b = state.bossBlocks[key];
+                var dummy = document.createElement('div');
+                applyStyleToEl(dummy, b.style, true);
+                return '<div style="' + dummy.getAttribute('style') + ';line-height:1.35;">' + b.text + '</div>';
+            }).join('');
+
+            root.innerHTML =
+                '<div class="poster-sheet">' +
+                    '<div class="poster-crop tl"></div>' +
+                    '<div class="poster-crop tr"></div>' +
+                    '<div class="poster-crop bl"></div>' +
+                    '<div class="poster-crop br"></div>' +
+                    '<div class="poster-body-lines">' + linesHtml + '</div>' +
+                    '<div class="poster-footer-bar">' +
+                        '製作學生：' + name + ' ｜ 將軍澳培智學校電腦科 · ©2026 程棨彥老師' +
+                    '</div>' +
+                '</div>';
+            window.print();
+        };
+
+        /* =====================================================================
+           9. 組別選擇、自訂練習與老師示範
+           ===================================================================== */
         function beginLearn(label, steps) {
             stopSpeak();
             state.mistakes = 0;
@@ -1949,7 +2975,9 @@
             state.taskDone = false;
             state.demoRunning = false;
             $('statusBar').style.display = 'flex';
-            $('tierDisplay').textContent = '難度：' + label;
+            applyThemeChrome();
+            var th = currentTheme();
+            $('tierDisplay').textContent = th.emoji + th.name + '｜難度：' + label;
             updateStars();
             showPanel('learnPanel');
             clearFeedback('learnFeedback');
@@ -1960,7 +2988,27 @@
             speakLater(label + '，開始學習文書格式。', 200);
         }
 
+        window.selectTheme = function (themeId) {
+            if (!THEMES[themeId]) return;
+            state.theme = themeId;
+            applyThemeChrome();
+            showPanel('tierSelectCard');
+            var th = THEMES[themeId];
+            speakLater('已選' + th.name + '主題。請選擇學習組別。初組、中組、或者高組。', 200);
+        };
+
+        window.backToTheme = function () {
+            stopSpeak();
+            state.theme = null;
+            state.customSkills = null;
+            applyThemeChrome();
+            $('statusBar').style.display = 'none';
+            showPanel('themeSelectCard');
+            speakLater('請選擇海報主題。聖誕，或者新年。', 200);
+        };
+
         window.selectTier = function (tier) {
+            if (!state.theme) { showPanel('themeSelectCard'); speak('請先選擇主題。'); return; }
             state.tier = tier;
             state.customSkills = null;
             syncSkillPickToTier(tier);
@@ -1969,9 +3017,9 @@
 
         function syncSkillPickToTier(tier) {
             var map = {
-                1: ['size','bold','italic','underline'],
-                2: ['size','color','bold','italic','underline','font'],
-                3: ['size','color','bold','italic','underline','font','align']
+                1: ['size', 'bold', 'italic', 'underline'],
+                2: ['size', 'color', 'bold', 'italic', 'underline', 'font'],
+                3: ['size', 'color', 'bold', 'italic', 'underline', 'font', 'align']
             };
             var want = map[tier] || map[1];
             document.querySelectorAll('#skillPick input[data-skill]').forEach(function (inp) {
@@ -1981,17 +3029,18 @@
         }
 
         window.startCustomPath = function () {
+            if (!state.theme) { showPanel('themeSelectCard'); speak('請先選擇主題。'); return; }
             var skills = [];
             document.querySelectorAll('#skillPick input[data-skill]').forEach(function (inp) {
                 if (inp.checked) skills.push(inp.getAttribute('data-skill'));
             });
             if (!skills.length) {
-                speak('請至少勾選一項。');
+                speak('請至少勾選一項練習項目。');
                 return;
             }
             state.tier = 1;
             state.customSkills = skills;
-            var order = ['size','color','bold','italic','underline','font','align'];
+            var order = ['size', 'color', 'bold', 'italic', 'underline', 'font', 'align'];
             var steps = order.filter(function (k) { return skills.indexOf(k) >= 0; });
             beginLearn('自訂練習', steps);
         };
@@ -2004,23 +3053,28 @@
         });
 
         window.runTeacherDemo = function () {
+            if (!state.theme) { state.theme = 'cny'; applyThemeChrome(); }
             state.customSkills = null;
             state.tier = 1;
             beginLearn('老師示範', ['size', 'bold', 'italic', 'underline', 'boss']);
             state.demoRunning = true;
-            speakLater('老師示範：請睇住標題同工具列。', 300);
+            speakLater('老師示範：請睇住標題同上方 Word 工具列。', 300);
             var actions = [
                 function () { state.selectedId = 'title'; renderDoc(); renderToolbar(); },
-                function () { state.blocks.title.style.size = 'large'; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：字級改大'); },
+                function () { state.blocks.title.style.size = 'large'; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：字級下拉改為「28（大）」'); },
                 function () { advanceAfter(400); },
-                function () { state.blocks.title.style.bold = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：粗體'); advanceAfter(500); },
-                function () { state.blocks.title.style.italic = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：斜體'); advanceAfter(500); },
-                function () { state.blocks.title.style.underline = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：底線'); advanceAfter(500); }
+                function () { state.blocks.title.style.bold = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：粗體 (B)'); advanceAfter(500); },
+                function () { state.blocks.title.style.italic = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：斜體 (I)'); advanceAfter(500); },
+                function () { state.blocks.title.style.underline = true; renderDoc(); renderToolbar(); feedback('learnFeedback', true, '示範：底線 (U)'); advanceAfter(500); }
             ];
             var i = 0;
             function tick() {
                 if (!state.demoRunning) return;
-                if (i >= actions.length) { state.demoRunning = false; speak('示範完成，學生可以再玩一次。'); return; }
+                if (i >= actions.length) {
+                    state.demoRunning = false;
+                    speak('示範完成，學生可以再玩一次。');
+                    return;
+                }
                 try { actions[i](); } catch (err) {}
                 i += 1;
                 setTimeout(tick, 1100);
@@ -2037,17 +3091,20 @@
             state.stepIndex = 0;
             state.selectedId = null;
             state.mode = 'learn';
+            state.theme = null;
+            applyThemeChrome();
             $('statusBar').style.display = 'none';
             $('studentName').value = '';
             clearFeedback('learnFeedback');
             clearFeedback('bossFeedback');
-            showPanel('tierSelectCard');
-            speakLater('請選擇學習組別。初組、中組、或者高組。', 400);
+            showPanel('themeSelectCard');
+            speakLater('請選擇海報主題。聖誕，或者新年。', 400);
         };
 
-        // boot
-        showPanel('tierSelectCard');
-        speakLater('請選擇學習組別。初組、中組、或者高組。', 600);
+        // 啟動首頁：先選主題
+        applyThemeChrome();
+        showPanel('themeSelectCard');
+        speakLater('請選擇海報主題。聖誕，或者新年。', 600);
     })();
     </script>
 </body>
